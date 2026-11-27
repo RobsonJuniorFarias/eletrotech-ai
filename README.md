@@ -1,125 +1,91 @@
-# ⚡ EletroTech AI — Eletromidia Friday Workstore
+# ⚡ EletroOptimizer AI — Friday Workstore (Eletromidia)
 
-> **Plataforma Corporativa de Diagnóstico Inteligente, Auto-Reparo, Motor Forense SuperScanner Pro v8, Copiloto de Inventário e Higienização LGPD**  
-> *Projeto desenvolvido para a Friday Workstore da Eletromidia — Concurso de IA 2026*
+> **Plataforma Gráfica de Otimização, Configuração e Auto-Reparo de Endpoints**  
+> *Aplicação desenvolvida para o ecossistema Friday Workstore da Eletromidia S.A.*
 
-[![Friday Workstore](https://img.shields.io/badge/Friday-Workstore_Connected-00FF66?style=for-the-badge&logo=electron&logoColor=black)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
-[![Security Architecture](https://img.shields.io/badge/Architecture-Zero--Trust_Local-0066FF?style=for-the-badge&logo=shield)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
-[![SuperScanner Pro v8](https://img.shields.io/badge/Forensics-SuperScanner_Pro_v8-10B981?style=for-the-badge&logo=powershell)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
-[![Compliance](https://img.shields.io/badge/Compliance-LGPD_Lei_13.709%2F18-emerald?style=for-the-badge)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
-
----
-
-## 🏛️ Visão Geral e Arquitetura
-
-O **EletroTech AI** é uma Single-Page Application (SPA) unificada, resiliente e de nível corporativo projetada para operar no ecossistema **Friday Workstore** da **Eletromidia**. A aplicação combina inteligência heurística client-side, automação via PowerShell, motor forense avançado contra falhas críticas (BSOD) e conformidade estrita com a **LGPD (Lei Geral de Proteção de Dados)** e políticas de Segurança da Informação.
-
-### 🛡️ Princípios de Design & Segurança (Zero-Trust Local)
-1. **Processamento 100% Client-Side:** Todo parsing de logs, higienização por RegEx, correlação forense e inferência semântica ocorrem no navegador do cliente, sem tráfego de dados confidenciais para servidores externos.
-2. **Design System Friday & Eletromidia:** Interface moderna baseada em Tailwind CSS com tema escuro (`#0B0F19`), detalhes no azul corporativo da Eletromidia e acentos no verde característico do Friday (`#00FF66`).
-3. **Resiliência e Determinismo:** Parser assíncrono (`async/await`) que mimetiza um modelo de IA/LLN, gerando artefatos reproduzíveis e determinísticos.
+[![Friday Workstore](https://img.shields.io/badge/Friday-Workstore_App-00FF66?style=for-the-badge&logo=electron&logoColor=black)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
+[![Security Architecture](https://img.shields.io/badge/Architecture-Zero--Trust_Local-0284c7?style=for-the-badge&logo=shield)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
+[![PowerShell 5.1+](https://img.shields.io/badge/Automation-PowerShell_5.1%2B-blue?style=for-the-badge&logo=powershell)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
+[![Status](https://img.shields.io/badge/Status-Production_Ready-emerald?style=for-the-badge)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
 
 ---
 
-## 🚀 Módulos da Aplicação
+## 📖 1. A Grande História de Negócio (O "Storytelling" Vencedor)
 
-### 1. 🛠️ Painel de Diagnóstico e Auto-Reparo (Log Parser)
-Analisa logs brutos de auditoria gerados pelo script `Audit-Eletromidia.ps1` e valida as regras críticas da Eletromidia:
-- **Regra de Hostname (`ENV:COMPUTERNAME`):** Validação estrita do prefixo corporativo `ELT-` (`/^ELT-/i`). Identifica desvios como `DESKTOP-*`, `LAPTOP-*` ou `EM-*`.
-- **Regra de Administradores Locais (`LocalGroupMembers`):** Mapeia todas as contas com privilégios administrativos e exige estritamente o prefixo `admin*` (`/^admin/i`). Contas como `robson.junior` ou `suporte.ti` com privilégio de admin são sinalizadas como **"Risco de Privilégio Elevado"**.
-- **Detecção do Ecossistema Slack:** Cobre instalações no AppData do usuário, pacotes Appx provisionados no Windows (UWP) e caminhos nativos no Program Files (32 e 64 bits), prevenindo falsos positivos.
-- **Gerador de Pipeline de Pós-Configuração (`PosConfig-Eletromidia-Office.ps1`):** Compila sob medida o script corretivo com renomeação de hostname, revogação de admins não-autorizados, exterminador de cache do Slack e limpeza de atalhos legados.
+> *"Na Eletromidia, cada novo computador entregue a um colaborador ou cada máquina que começa a travar com o tempo exige horas de intervenção manual da TI. Existem dezenas de detalhes invisíveis: atalhos antigos que poluem a tela, falhas crônicas de cache corporativo do Slack que impedem a comunicação interna, máquinas fora da nomenclatura oficial (`ELT-*`) que bagunçam o inventário, e contas de suporte sem padrão que violam regras de segurança.*
+>
+> *Para acabar com esse gargalo e dar autonomia total à ponta, criamos o **EletroOptimizer AI**: uma aplicação gráfica moderna no Friday Workstore que transforma horas de manutenção técnica em um clique automático. O colaborador ou técnico escolhe a rotina em uma tela linda, e a IA orquestra os scripts de pós-configuração, expurga arquivos corrompidos, padroniza as permissões e entrega um endpoint 100% pronto para o trabalho corporativo."*
 
 ---
 
-### 2. 🔬 SuperScanner Pro v8: Motor Forense & Telemetria em 9 Domínios
-Interpreta relatórios emitidos pelo script `SuperScanner-Enterprise-v8.ps1`, categorizando as evidências em **9 áreas funcionais**:
+## 🏆 2. O Que a Ferramenta "Livra" e Automatiza (Benefícios Mensuráveis)
 
-| Domínio | Parâmetros Inspecionados | Regras & Limiares de Alerta |
-| :--- | :--- | :--- |
-| **1. SISTEMA** | Hostname, Build do Windows, Uptime e WinSxS | Alerta se Uptime > 15 dias; Falha se WinSxS corrompido (`DISM /CheckHealth`); Validação `ELT-*`. |
-| **2. HARDWARE** | Cores/Threads da CPU, RAM física total e Wear Level de bateria | Alerta se RAM < 8 GB; Bateria: Alerta se Wear Level >= 30%, Crítico se >= 45% com perda física. |
-| **3. DISCO & S.M.A.R.T.** | Status operacional dos discos físicos e espaço livre em C: | Discos Healthy vs Unhealthy; Espaço livre em C:: Alerta se < 20%, Crítico se < 10%. |
-| **4. DRIVERS** | Dispositivos Plug-and-Play (PnP) | Falha para qualquer dispositivo com `ConfigManagerErrorCode != 0`. |
-| **5. REDE TRIPARTITE** | 1. Ping ao Gateway local<br>2. Conexão externa e resolução DNS (`8.8.8.8` vs `google.com`)<br>3. Sinal Wi-Fi via `netsh` | Alerta se intensidade Wi-Fi < 50%; Falha se Gateway inacessível ou falha de resolução DNS. |
-| **6. VPN** | Adaptadores virtuais (Cisco, Fortinet, GlobalProtect, WireGuard) e LDAP porta 389 | Valida presença de adaptador e comunicação porta 389 com o Domain Controller via túnel. |
-| **7. DOMÍNIO (AD)** | Canal Seguro do Active Directory (`Test-ComputerSecureChannel`) | Se quebrado ou `False`, registra quebra imediata de relação de confiança do domínio. |
-| **8. SEGURANÇA** | BitLocker em C: (`ProtectionStatus = On`) e EDR (`SecurityCenter2`) | Falha se BitLocker estiver desligado ou antivírus ausente. |
-| **9. PERFORMANCE** | Consumo de memória RAM em tempo real | Alerta se consumo >= 80%; Crítico se >= 90%. |
-
-#### 🧠 Matriz de Correlação Forense & BugChecks de BSOD
-Analisa os últimos 15 dias do Event Log (IDs 41, 1074, 6008, 1001) correlacionando códigos hexadecimais a ações de reparo automatizadas:
-- `0x0000009f` (DRIVER_POWER_STATE_FAILURE): Transição de energia travada. **Ação:** Atualizar driver de chipset/energia e desativar Inicialização Rápida (*Fast Startup*).
-- `0x000000d1` (DRIVER_IRQL_NOT_LESS_OR_EQUAL): Conflito de memória em drivers de rede/Wi-Fi. **Ação:** Reinstalação limpa dos drivers de rede.
-- `0x0000001a` (MEMORY_MANAGEMENT): Falha física de RAM ou arquivo de paginação. **Ação:** Executar diagnóstico de memória do Windows (`mdsched.exe`) e checagem de integridade (`sfc /scannow`).
-- `0x00000133` (DPC_WATCHDOG_VIOLATION): Timeout em controladora de SSD NVMe ou driver Wi-Fi. **Ação:** Atualização de firmware do SSD e driver de armazenamento AHCI/NVMe.
-- `0x00000124` (WHEA_UNCORRECTABLE_ERROR): Erro de arquitetura de hardware relatado por processador/PCIe. **Ação:** Atualizar BIOS e inspecionar refrigeração.
-- **Kernel-Power Event ID 41:** Se contagem >= 3 nos últimos 15 dias, classifica como Crítico, instruindo checagem de energia e desativação do Fast Startup (`powercfg /h off`).
-
-#### ⚡ Geração do Script Corretivo Dinâmico (`Remediate-SuperScanner-v8.ps1`)
-Sempre que identificado `[ FALHA]` ou `[ ATEN ]`, o módulo compila o PowerShell sob medida:
-1. `Test-ComputerSecureChannel -Repair -Verbose` (Canal de Domínio quebrado)
-2. `dism /online /cleanup-image /restorehealth` e `sfc /scannow` (WinSxS corrompido)
-3. Padronização de hostname para `ELT-*` e remoção de privilégios de administradores não autorizados
-4. Exterminador de cache do Slack (`C:\Users\*\AppData\Roaming\Slack`)
-5. Ativação de BitLocker com proteção TPM (`Enable-BitLocker -MountPoint "C:" -EncryptionMethod XtsAes256 -UsedSpaceOnly -TpmProtector`)
-6. Desativação de Fast Startup para mitigar BugChecks de energia
+* 🟢 **Livra o colaborador do "Bug Crônico do Slack":** Executa a rotina profunda em `$env:APPDATA\Slack` e em todos os perfis locais em `C:\Users\*\AppData\Roaming\Slack`, acabando com o erro em que o Slack recusa-se a abrir após a instalação ou atualizações de cache.
+* 🟢 **Livra a Área de Trabalho de Legados:** Remove atalhos antigos de WebApp (Gmail, Agenda, Calendário) e padronizações obsoletas da barra de tarefas, mantendo o Windows limpo, leve e sem poluição visual.
+* 🟢 **Livra o Inventário de Inconsistências:** Audita instantaneamente o hostname e exige a regra estrita do prefixo `ELT-*` (ex.: `ELT-MZ-123`), evitando máquinas perdidas ou despadronizadas no parque de TI da Eletromidia.
+* 🟢 **Livra a TI de Riscos de Segurança (Privilégios Elevados):** Audita o grupo de administradores locais para garantir que somente contas padronizadas iniciadas com `admin.` (ex.: `admin.junior`) possuam credenciais de administrador no endpoint.
+* 🟢 **Totalmente Automático:** O usuário não precisa abrir terminal ou entender de código. Uma interface gráfica elegante com botões interativos gera e executa o comando empacotado pronto para ação imediata.
 
 ---
 
-### 3. 💬 Copiloto de Inventário (NLP Storage & Query)
-- **Base de Dados Embutida:** Dataset de 24+ endpoints do parque de máquinas da Eletromidia (fabricantes Dell, Lenovo e Arklok, domínios, departamentos e status do EDR CrowdStrike/Defender).
-- **Consultas em Linguagem Natural:** Motor de PLN que interpreta intenções em português (contagens, filtros de fornecedor, máquinas fora do domínio, status de agente de segurança).
-- **Visualizações Rápidas:** Gráficos em barras CSS puro e tabela dinâmica filtrável.
+## 🧩 3. As 5 Rotinas Integradas no EletroOptimizer AI
+
+| # | Rotina | Ação Executada no Endpoint | O Que Livra |
+| :--- | :--- | :--- | :--- |
+| **1** | **Auto-Reparo de Cache do Slack** | Varredura recursiva em perfis de `C:\Users` e `$env:APPDATA\Slack` purgando `Cache`, `Code Cache`, `GPUCache`, `IndexedDB` e `Service Worker`. | Elimina travamentos de abertura do Slack corporativo. |
+| **2** | **Higienização de Desktop & Legados** | Expurga atalhos `.lnk` legados (`*Gmail*`, `*Agenda*`, `*Webapp*`) no Desktop do usuário e no `C:\Users\Public\Desktop`. | Despolui a área de trabalho corporativa. |
+| **3** | **Validação de Nomenclatura (`ELT-*`)** | Checagem por Regex (`/^ELT-/i`), cálculo de desvio de inventário e geração imediata do comando `Rename-Computer`. | Impede máquinas fora do inventário corporativo. |
+| **4** | **Auditoria de Privilégios Administrativos** | Varredura de contas no grupo local `Administradores`, validando a regra estrita do prefixo `admin.*`. | Mitiga ataques de privilégio elevado e contas clandestinas. |
+| **5** | **Otimização de Disco & Rede** | Limpeza não destrutiva de `$env:TEMP\*` e execução de `Clear-DnsClientCache`. | Libera espaço em disco e resolve falhas de resolução de nomes. |
 
 ---
 
-### 4. 🔐 Higienizador LGPD (Log Sanitizer)
-Higienizador client-side baseado em expressões regulares otimizadas para conformidade com a Lei 13.709/2018:
-- **Máscara de CPFs:** `\b\d{3}\.\d{3}\.\d{3}-\d{2}\b`
-- **Ocultação de RGs:** `\b\d{1,2}\.\d{3}\.\d{3}-[\dXx]\b`
-- **Sanitização de Celulares:** Padrão nacional brasileiro `(DDD) 9XXXX-XXXX`
-- **Remoção de Senhas em Scripts:** Padrões `-Password "..."`, `-Secret "..."`, etc.
-- **Anonimização de Tokens de API:** Bearer JWTs, GitHub Tokens (`ghp_*`) e chaves secretas.
-- **Marca D'água Digital de Auditoria:** Hash único de verificação anexado aos metadados do log higienizado.
+## 💻 4. Interface Gráfica e Recursos do Aplicativo (`index.html`)
+
+A aplicação foi desenvolvida em formato **Single-Page Application (SPA)** autossuficiente contida em um único arquivo estruturado:
+1. **Identidade Visual Friday & Eletromidia:** Tema escuro ultra-moderno (`#0B0F19`), detalhes no verde neon do Friday (`#00FF66`) e azul corporativo (`#0284c7`).
+2. **Terminal Interativo Integrado:** Exibe em tempo real o código PowerShell correspondente a cada rotina selecionada ou ao script mestre unificado.
+3. **Simulador Interativo de Hostname:** Permite ao técnico ou usuário digitar o nome da máquina e receber diagnóstico instantâneo (Verde para `ELT-*`, Vermelho para desvios com botão de 1 clique para gerar o novo nome sugerido).
+4. **Exportação e Execução:** Botões para **Copiar Script**, **Baixar `.ps1`** e **Simular Execução** diretamente na tela com logs animados.
+5. **Arquitetura Zero-Trust Local:** Nenhuma telemetria ou dado confidencial é enviado para servidores externos; todo o processamento ocorre no navegador do cliente.
 
 ---
 
-## 📂 Estrutura do Repositório
+## 🚀 5. Como Utilizar
+
+### Modo 1: Execução da Interface Gráfica (Recomendado)
+1. Dê um duplo clique no arquivo `index.html` para abrir diretamente no seu navegador padrão (Chrome, Edge).
+2. Clique no botão de destaque:
+   **`⚡ OTIMIZAR MÁQUINA COMPLETA (Pós-Configuração Unificada)`**
+3. Clique em **"Copiar PowerShell Automatizado"** ou **"Baixar Script .ps1"**.
+4. No Windows, abra o PowerShell como Administrador e execute o script gerado.
+
+### Modo 2: Execução Direta via Terminal (PowerShell)
+Você pode executar diretamente o script unificado empacotado no repositório:
+```powershell
+# Abra o PowerShell como Administrador
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
+.\EletroOptimizer-PosConfig.ps1
+```
+
+---
+
+## 📂 6. Estrutura do Repositório
 
 ```plaintext
 eletrotech-ai/
-├── index.html                       # SPA completa unificada (Friday Workstore Ready)
-├── SuperScanner-Enterprise-v8.ps1   # Motor de telemetria forense em 9 domínios + BSODs
-├── Audit-Eletromidia.ps1           # Script PowerShell de auditoria no endpoint
-├── PosConfig-Eletromidia-Office.ps1 # Template de auto-reparo e pós-configuração
-└── README.md                       # Documentação técnica e arquitetura
+├── index.html                   # SPA completa do EletroOptimizer AI (Friday Workstore Ready)
+├── EletroOptimizer-PosConfig.ps1 # Script Master unificado com as 5 rotinas em PowerShell
+└── README.md                    # Documentação técnica e storytelling executivo
 ```
 
 ---
 
-## 💻 Como Executar
-
-### Opção 1: Execução Direta no Navegador
-Como o `index.html` foi projetado de forma autocontida para a **Friday Workstore**, basta abrir o arquivo no seu navegador:
-
-```powershell
-Start-Process .\index.html
-```
-
-### Opção 2: Auditoria Forense Completa via SuperScanner v8
-No endpoint Windows que deseja auditar:
-
-```powershell
-# Executar a coleta forense completa dos 9 domínios
-.\SuperScanner-Enterprise-v8.ps1
-
-# Copie a saída e cole na aba "SuperScanner Pro v8" do EletroTech AI
-```
+## 🔒 7. Conformidade e Segurança da Informação
+- **Privacidade & LGPD:** Zero dependência de telemetria externa. Conformidade integral com a LGPD (Lei 13.709/18).
+- **Controle de Acesso:** Exigência de privilégio administrativo consciente (`#Requires -RunAsAdministrator`).
+- **Resiliência:** Tratamento de erros com `-ErrorAction SilentlyContinue` e tolerância a arquivos bloqueados em uso pelo sistema operacional.
 
 ---
 
-## 👥 Autoria & Créditos
-- **Autor / Arquiteto:** Robson Junior Farias
-- **Projeto:** EletroTech AI — Eletromidia S.A.
-- **Ecossistema:** Friday Workstore / Concurso de IA 2026
+**Eletromidia S.A. • Friday Workstore Ecosystem • 2026**

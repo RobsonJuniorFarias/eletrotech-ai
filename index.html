@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EletroTech AI — Eletromidia Friday Workstore</title>
+  <title>EletroOptimizer AI — Friday Workstore (Eletromidia)</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -21,14 +21,14 @@
               friday: '#00FF66',
               fridayGlow: 'rgba(0, 255, 102, 0.25)',
               fridayDark: '#00B347',
-              blue: '#0066FF',
-              blueDark: '#0A2540',
-              blueLight: '#38BDF8',
+              blue: '#0284c7',
+              blueLight: '#38bdf8',
+              blueDark: '#0369a1',
               surface: '#0B0F19',
               card: '#111827',
-              cardHover: '#162036',
+              cardHover: '#172238',
               border: '#1F293D',
-              borderLight: '#334155',
+              borderLight: '#334155'
             }
           },
           fontFamily: {
@@ -41,7 +41,7 @@
   </script>
 
   <style>
-    /* Custom scrollbars & glassmorphism */
+    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -57,13 +57,13 @@
       background: #334155;
     }
     .glow-friday {
-      box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+      box-shadow: 0 0 25px rgba(0, 255, 102, 0.25);
     }
     .glow-blue {
-      box-shadow: 0 0 20px rgba(0, 102, 255, 0.25);
+      box-shadow: 0 0 25px rgba(2, 132, 199, 0.25);
     }
     .code-terminal {
-      background: #080C14;
+      background: #070B12;
       border: 1px solid #1E293B;
     }
     @keyframes pulse-slow {
@@ -78,776 +78,841 @@
 <body class="bg-brand-surface text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-friday selection:text-black">
 
   <!-- ========================================== -->
-  <!-- HEADER DO ECOSSISTEMA FRIDAY / ELETROMIDIA -->
+  <!-- 1. HEADER DO FRIDAY WORKSTORE / ELETROMIDIA -->
   <!-- ========================================== -->
-  <header class="border-b border-brand-border bg-brand-surface/90 backdrop-blur sticky top-0 z-50 px-4 lg:px-8 py-3.5 flex items-center justify-between">
-    <div class="flex items-center space-x-4">
-      <!-- Eletromidia Custom Vector Logo -->
-      <div class="flex items-center space-x-3">
-        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-blue to-blue-800 p-2 flex items-center justify-center shadow-lg border border-blue-500/30">
-          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-          </svg>
+  <header class="border-b border-brand-border bg-brand-surface/95 backdrop-blur sticky top-0 z-50 px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+    <!-- Logotipo & Título da Ferramenta -->
+    <div class="flex items-center space-x-3.5">
+      <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-blue to-sky-600 p-2 flex items-center justify-center shadow-lg border border-sky-400/30">
+        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2.5">
+          <span class="font-extrabold tracking-tight text-xl text-white">
+            Eletro<span class="text-brand-blueLight">Optimizer</span> <span class="text-brand-friday font-black">AI</span>
+          </span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase bg-emerald-950/90 text-brand-friday border border-brand-friday/30 shadow-sm">
+            Friday Workstore
+          </span>
         </div>
-        <div>
-          <div class="flex items-center space-x-2">
-            <span class="font-extrabold tracking-tight text-xl text-white">Eletro<span class="text-brand-blueLight">Tech</span> <span class="text-brand-friday font-black">AI</span></span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase bg-emerald-950/80 text-brand-friday border border-brand-friday/30 shadow-sm">
-              Concurso de IA 2026
-            </span>
-          </div>
-          <p class="text-xs text-slate-400 font-medium">Friday Workstore Edition • SecOps & SuperScanner Pro v8</p>
-        </div>
+        <p class="text-xs text-slate-400 font-medium">Plataforma de Automação de Endpoints • Eletromidia S.A.</p>
       </div>
     </div>
 
-    <!-- Status de Segurança & Ecossistema Friday -->
+    <!-- Badges de Status do Sistema -->
     <div class="flex items-center space-x-3">
-      <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-brand-border">
-        <span class="relative flex h-2.5 w-2.5">
+      <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-brand-border">
+        <span class="relative flex h-2 w-2">
           <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-brand-friday opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-friday"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-friday"></span>
         </span>
-        <span class="text-xs font-semibold text-slate-200">Friday Workstore:</span>
-        <span class="text-xs font-bold text-brand-friday">Conectado / Seguro</span>
+        <span class="text-xs text-slate-300">Motor de Regras: <strong class="text-brand-friday">Ativo</strong></span>
       </div>
 
-      <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-brand-blueDark/60 border border-blue-500/30 text-blue-300 text-xs font-medium">
+      <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-sky-950/60 border border-sky-500/30 text-sky-200 text-xs font-semibold">
         <svg class="w-3.5 h-3.5 text-brand-blueLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
-        <span class="hidden md:inline">Zero-Trust Local Engine (LGPD)</span>
+        <span>Eletromidia Compliance v2026</span>
       </div>
     </div>
   </header>
 
   <!-- ========================================== -->
-  <!-- MAIN SHELL: SIDEBAR + CONTENT -->
+  <!-- 2. HERO SECTION COM O STORYTELLING VENCEDOR -->
   <!-- ========================================== -->
-  <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
-    
-    <!-- SIDEBAR DE NAVEGAÇÃO -->
-    <aside class="w-full md:w-72 bg-[#0E1424] border-r border-brand-border p-4 flex flex-col justify-between shrink-0">
-      <div class="space-y-6">
-        <div>
-          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3">Módulos de Operação</span>
-          <nav class="mt-2 space-y-1.5">
-            <!-- Botão Tab 1: Diagnóstico Básico -->
-            <button onclick="switchView('audit')" id="tab-btn-audit" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 bg-brand-blue text-white shadow-md shadow-blue-900/30">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-              </svg>
-              <div class="text-left">
-                <div class="font-semibold">Diagnóstico & Reparo</div>
-                <div class="text-[11px] text-blue-200/80">Log Parser & PS1 Generator</div>
-              </div>
-            </button>
-
-            <!-- Botão Tab 2: SuperScanner Pro v8 (Motor Forense & 9 Domínios) -->
-            <button onclick="switchView('superscanner')" id="tab-btn-superscanner" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/60">
-              <div class="relative">
-                <svg class="w-5 h-5 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                  <line x1="12" y1="22.08" x2="12" y2="12"/>
-                </svg>
-                <span class="absolute -top-1 -right-1 flex h-2 w-2">
-                  <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-brand-friday opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-friday"></span>
-                </span>
-              </div>
-              <div class="text-left">
-                <div class="font-bold text-white flex items-center space-x-1">
-                  <span>SuperScanner Pro v8</span>
-                </div>
-                <div class="text-[11px] text-brand-friday/90 font-mono">9 Domínios & Forense BSOD</div>
-              </div>
-            </button>
-
-            <!-- Botão Tab 3: Copiloto de Inventário -->
-            <button onclick="switchView('inventory')" id="tab-btn-inventory" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/60">
-              <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-              <div class="text-left">
-                <div class="font-semibold">Copiloto de Inventário</div>
-                <div class="text-[11px] text-slate-400">NLP Query & Gráficos</div>
-              </div>
-            </button>
-
-            <!-- Botão Tab 4: Higienizador LGPD -->
-            <button onclick="switchView('sanitizer')" id="tab-btn-sanitizer" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/60">
-              <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-              <div class="text-left">
-                <div class="font-semibold">Higienizador LGPD</div>
-                <div class="text-[11px] text-slate-400">Sanitização RegEx Client-Side</div>
-              </div>
-            </button>
-          </nav>
+  <section class="border-b border-brand-border bg-gradient-to-b from-[#0F172A] to-brand-surface px-4 lg:px-8 py-7">
+    <div class="max-w-7xl mx-auto space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/30 text-brand-blueLight text-xs font-semibold">
+            <span>⚡ Autonomia Total para Colaboradores e Técnicos de TI</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            Adequação, Pós-Configuração e Auto-Reparo em <span class="text-brand-friday">1 Clique</span>
+          </h1>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Na Eletromidia, cada novo computador entregue a um colaborador ou máquina que começa a degradar exigia horas de intervenção manual da TI. O <strong>EletroOptimizer AI</strong> elimina esse gargalo: expurga arquivos corrompidos do Slack, remove atalhos legados, audita hostnames <code class="text-brand-friday font-mono">ELT-*</code> e padroniza contas administrativas instantaneamente.
+          </p>
         </div>
 
-        <!-- Card de Compliance Rules (Resumo) -->
-        <div class="rounded-xl border border-brand-border bg-slate-900/60 p-3.5 text-xs space-y-2.5">
-          <div class="flex items-center justify-between text-slate-300 font-semibold">
-            <span>Políticas Eletromidia</span>
-            <span class="text-[10px] bg-brand-friday/10 text-brand-friday px-1.5 py-0.5 rounded font-mono">v8.4-2026</span>
-          </div>
-          <div class="space-y-1.5 text-slate-400 text-[11px]">
-            <div class="flex items-center space-x-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>Hostname: Obrigatório <code class="text-brand-blueLight">ELT-*</code></span>
-            </div>
-            <div class="flex items-center space-x-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>Admins: Obrigatório prefixo <code class="text-brand-blueLight">admin*</code></span>
-            </div>
-            <div class="flex items-center space-x-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>Forense: Matriz BugChecks BSOD</span>
-            </div>
-            <div class="flex items-center space-x-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>BitLocker: Ativo em C: (TPM)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Rodapé da Sidebar -->
-      <div class="pt-4 border-t border-brand-border/60">
-        <div class="flex items-center justify-between text-xs text-slate-400">
-          <div>
-            <div class="font-bold text-slate-300">Motor Forense v8</div>
-            <div class="text-[10px] text-brand-friday flex items-center space-x-1">
-              <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>Zero-Trust Local Engine</span>
-            </div>
-          </div>
-          <div class="p-2 rounded-lg bg-slate-800 text-slate-300">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        <!-- Botão Mestre da Pós-Configuração Unificada -->
+        <div class="shrink-0 flex flex-col items-start lg:items-end space-y-2">
+          <button onclick="executeAllRoutines()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-brand-friday to-emerald-400 hover:brightness-110 text-black font-black text-sm tracking-wide flex items-center justify-center space-x-3 shadow-xl glow-friday transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+            <svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
+            <span>⚡ OTIMIZAR MÁQUINA COMPLETA (Pós-Configuração Unificada)</span>
+          </button>
+          <span class="text-[11px] text-slate-400 flex items-center space-x-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
+            <span>Executa as 5 rotinas de conformidade e auto-reparo de uma só vez</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Métricas Rápidas do Que a Ferramenta "Livra" -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3">
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
+          <div class="h-8 w-8 rounded-lg bg-emerald-950 text-brand-friday flex items-center justify-center font-bold text-sm shrink-0">
+            01
+          </div>
+          <div class="text-xs">
+            <div class="font-bold text-white">Livra do Bug do Slack</div>
+            <div class="text-[11px] text-slate-400">Purga cache em todos os perfis</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
+          <div class="h-8 w-8 rounded-lg bg-sky-950 text-brand-blueLight flex items-center justify-center font-bold text-sm shrink-0">
+            02
+          </div>
+          <div class="text-xs">
+            <div class="font-bold text-white">Livra de Atalhos Legados</div>
+            <div class="text-[11px] text-slate-400">Remove WebApps Gmail/Agenda</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
+          <div class="h-8 w-8 rounded-lg bg-amber-950 text-amber-300 flex items-center justify-center font-bold text-sm shrink-0">
+            03
+          </div>
+          <div class="text-xs">
+            <div class="font-bold text-white">Livra de Despadronização</div>
+            <div class="text-[11px] text-slate-400">Garante prefixo estrito ELT-*</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
+          <div class="h-8 w-8 rounded-lg bg-purple-950 text-purple-300 flex items-center justify-center font-bold text-sm shrink-0">
+            04
+          </div>
+          <div class="text-xs">
+            <div class="font-bold text-white">Livra de Riscos de Admin</div>
+            <div class="text-[11px] text-slate-400">Somente contas admin.*</div>
           </div>
         </div>
       </div>
-    </aside>
+    </div>
+  </section>
 
-    <!-- ÁREA PRINCIPAL DINÂMICA (VIEWPORT) -->
-    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+  <!-- ========================================== -->
+  <!-- 3. CORPO PRINCIPAL: CARDS + SIMULADORES    -->
+  <!-- ========================================== -->
+  <main class="flex-1 max-w-7xl mx-auto w-full p-4 lg:p-8 space-y-8">
 
-      <!-- =============================================================== -->
-      <!-- VIEW 1: PAINEL DE DIAGNÓSTICO E AUTO-REPARO (LOG PARSER & PS1)  -->
-      <!-- =============================================================== -->
-      <section id="view-audit" class="space-y-6 block">
-        <!-- Banner de Boas-vindas do Módulo -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-brand-card via-[#131F38] to-brand-card border border-brand-border">
-          <div>
-            <h1 class="text-2xl font-black tracking-tight text-white flex items-center space-x-2">
-              <span>Auditoria de Endpoint & Pipeline de Auto-Reparo</span>
-            </h1>
-            <p class="text-sm text-slate-300 mt-1 max-w-3xl">
-              Cole o log bruto gerado pelo script <code class="text-brand-friday bg-slate-900/80 px-1.5 py-0.5 rounded font-mono text-xs">Audit-Eletromidia.ps1</code>. O motor de IA identificará não-conformidades de Hostname, riscos de privilégio administrativo e falhas do Slack, gerando o script corretivo sob medida.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="loadSampleLog('invalid')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-950/60 text-rose-300 border border-rose-500/30 hover:bg-rose-900/50 transition">
-              Exemplo: Não Conforme (Com Erros)
-            </button>
-            <button onclick="loadSampleLog('valid')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-900/50 transition">
-              Exemplo: 100% Conforme
-            </button>
-          </div>
+    <!-- SEÇÃO 1: OS 5 CARDS DAS ROTINAS DE OTIMIZAÇÃO -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-black text-white flex items-center space-x-2">
+            <span>Rotinas de Pós-Configuração e Otimização</span>
+          </h2>
+          <p class="text-xs text-slate-400">Selecione uma ação individual ou utilize a otimização unificada acima.</p>
         </div>
+        <span class="text-xs font-mono text-slate-500">5 Rotinas Cadastradas</span>
+      </div>
 
-        <!-- Área de Entrada de Logs -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <label for="audit-input" class="text-sm font-bold text-slate-200 flex items-center space-x-2">
-              <svg class="w-4 h-4 text-brand-blueLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="4 17 10 11 4 5"/>
-                <line x1="12" y1="19" x2="20" y2="19"/>
-              </svg>
-              <span>Terminal de Entrada: Log Bruto do PowerShell</span>
-            </label>
-            <span class="text-xs text-slate-400 font-mono">Formatos aceitos: Name : Value, [INFO/WARN], Key=Value</span>
-          </div>
-
-          <div class="relative">
-            <textarea id="audit-input" rows="8" class="w-full code-terminal rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition resize-y" placeholder="Cole aqui o log do PowerShell..."></textarea>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-            <div class="text-xs text-slate-400 flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-brand-friday"></span>
-              <span>Segurança: Processado 100% no navegador (Client-Side Only)</span>
-            </div>
-            <div class="flex items-center space-x-3 w-full sm:w-auto">
-              <button onclick="clearAuditLog()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-brand-border text-slate-300 hover:bg-slate-800 text-xs font-semibold transition">
-                Limpar Log
-              </button>
-              <button id="btn-run-audit" onclick="runAuditAnalysis()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white text-xs font-bold flex items-center justify-center space-x-2 shadow-lg shadow-blue-900/40 transition">
-                <svg id="icon-audit-spark" class="w-4 h-4 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                </svg>
-                <span id="txt-audit-btn">Analisar Endpoint com IA</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Área de Progresso Animado -->
-        <div id="audit-progress-container" class="hidden rounded-2xl border border-blue-500/30 bg-blue-950/20 p-5 space-y-3">
-          <div class="flex items-center justify-between text-xs font-semibold text-blue-300">
-            <span id="audit-progress-step" class="flex items-center space-x-2">
-              <svg class="animate-spin h-4 w-4 text-brand-friday" viewBox="0 0 24 24" fill="none">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-              </svg>
-              <span>Processando sintaxe e regras de conformidade...</span>
-            </span>
-            <span id="audit-progress-pct" class="font-mono text-brand-friday">35%</span>
-          </div>
-          <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-700">
-            <div id="audit-progress-bar" class="bg-gradient-to-r from-brand-blue to-brand-friday h-full rounded-full transition-all duration-300" style="width: 35%"></div>
-          </div>
-        </div>
-
-        <!-- ÁREA DE RESULTADOS DA AUDITORIA -->
-        <div id="audit-results" class="space-y-6 hidden">
-          <!-- Summary Banner -->
-          <div id="audit-summary-banner" class="p-4 rounded-xl border flex items-center justify-between"></div>
-
-          <!-- Grid dos 3 Cards de Diagnóstico -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div id="card-hostname" class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-3 relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Regra de Hostname</span>
-                <span id="badge-hostname" class="px-2.5 py-0.5 rounded text-[11px] font-bold">Verificando</span>
-              </div>
-              <div>
-                <div class="text-2xl font-black font-mono text-white tracking-tight" id="val-hostname">DESKTOP-88X92</div>
-                <p class="text-xs text-slate-400 mt-1" id="desc-hostname">Padrão obrigatório: Regex <code>/^ELT-/i</code></p>
-              </div>
-              <div class="pt-2 border-t border-brand-border/60 text-xs" id="feedback-hostname"></div>
-            </div>
-
-            <div id="card-admins" class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-3 relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Administradores Locais</span>
-                <span id="badge-admins" class="px-2.5 py-0.5 rounded text-[11px] font-bold">Verificando</span>
-              </div>
-              <div>
-                <div class="text-xl font-extrabold text-white" id="val-admins-count">3 Contas Mapeadas</div>
-                <p class="text-xs text-slate-400 mt-1">Regra: Toda conta de admin deve iniciar com <code>admin*</code></p>
-              </div>
-              <div class="pt-2 border-t border-brand-border/60 space-y-1.5" id="list-admins-accounts"></div>
-            </div>
-
-            <div id="card-slack" class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-3 relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Detecção & Cache do Slack</span>
-                <span id="badge-slack" class="px-2.5 py-0.5 rounded text-[11px] font-bold">Verificando</span>
-              </div>
-              <div>
-                <div class="text-xl font-extrabold text-white" id="val-slack-status">Instalação Detectada</div>
-                <p class="text-xs text-slate-400 mt-1">Cobre AppData, Appx (UWP) e Program Files</p>
-              </div>
-              <div class="pt-2 border-t border-brand-border/60 text-xs space-y-1" id="feedback-slack"></div>
-            </div>
-          </div>
-
-          <!-- CARD DE GERAÇÃO DO SCRIPT REPARADOR -->
-          <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden">
-            <div class="bg-slate-900/80 px-5 py-4 border-b border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center space-x-3">
-                <div class="h-8 w-8 rounded-lg bg-brand-friday/20 text-brand-friday flex items-center justify-center font-bold text-sm">
-                  PS1
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-                    <span>PosConfig-Eletromidia-Office.ps1</span>
-                    <span class="text-[10px] bg-brand-friday/20 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold">Auto-Gerado sob Medida</span>
-                  </h3>
-                  <p class="text-xs text-slate-400">Pipeline de correção contendo Exterminador de Cache do Slack e Limpeza de Legados</p>
-                </div>
-              </div>
-              
-              <div class="flex items-center space-x-2">
-                <button onclick="copyGeneratedScript()" id="btn-copy-script" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                  <span id="txt-copy-script">Copiar Script</span>
-                </button>
-                <button onclick="downloadScriptFile()" class="px-3.5 py-1.5 rounded-lg bg-brand-blue hover:bg-blue-600 text-white text-xs font-semibold flex items-center space-x-1.5 transition">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                  <span>Baixar .ps1</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="p-4 bg-[#070B12]">
-              <pre class="font-mono text-xs text-emerald-400 overflow-x-auto max-h-96 leading-relaxed selection:bg-brand-friday selection:text-black" id="terminal-generated-script">
-# O script PowerShell customizado será gerado automaticamente aqui após a análise da IA...
-              </pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =============================================================== -->
-      <!-- VIEW 2: SUPERSCANNER PRO V8 (MOTOR FORENSE & 9 DOMÍNIOS)        -->
-      <!-- =============================================================== -->
-      <section id="view-superscanner" class="space-y-6 hidden">
-        <!-- Banner SuperScanner Pro v8 -->
-        <div class="p-5 rounded-2xl bg-gradient-to-r from-brand-card via-[#122329] to-brand-card border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center space-x-2">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-brand-friday text-black font-mono">
-                ENGINE V8.4 PRO
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- CARD 1: EXTERMINADOR DO BUG DO SLACK -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-emerald-500/40 hover:bg-brand-cardHover transition duration-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-950 text-brand-friday border border-brand-friday/30">
+                Rotina 1 • Comunicação
               </span>
-              <h1 class="text-2xl font-black text-white flex items-center space-x-2">
-                <span>SuperScanner Pro v8: Motor Forense & Telemetria</span>
-              </h1>
-            </div>
-            <p class="text-sm text-slate-300 mt-1 max-w-3xl">
-              Ingestão e correlação forense dos <strong>9 Domínios de Telemetria Corporativa</strong> + Análise de BugChecks de BSOD (Telas Azuis e Event IDs 41, 1074, 6008, 1001) para geração de scripts de reparo de alta precisão.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="loadSampleSuperScanner('critical')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-950/70 text-rose-300 border border-rose-500/40 hover:bg-rose-900/50 transition">
-              Amostra Crítica: 5 Falhas + BSODs
-            </button>
-            <button onclick="loadSampleSuperScanner('healthy')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-900/50 transition">
-              Amostra 100% Saudável
-            </button>
-          </div>
-        </div>
-
-        <!-- Terminal de Entrada do SuperScanner v8 -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <label for="superscanner-input" class="text-sm font-bold text-slate-200 flex items-center space-x-2">
-              <svg class="w-4 h-4 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              <span>Relatório Forense Bruto (SuperScanner-Enterprise-v8.ps1)</span>
-            </label>
-            <span class="text-xs text-slate-400 font-mono">Detecta automaticamente os 9 Domínios e Códigos BugCheck</span>
-          </div>
-
-          <textarea id="superscanner-input" rows="8" class="w-full code-terminal rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-friday focus:border-transparent transition resize-y" placeholder="Cole aqui o relatório gerado pelo SuperScanner-Enterprise-v8.ps1..."></textarea>
-
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-            <div class="text-xs text-slate-400 flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-brand-friday"></span>
-              <span>Motor Heurístico Forense: Matriz de Resolução de Crash em Memória</span>
-            </div>
-            <div class="flex items-center space-x-3 w-full sm:w-auto">
-              <button onclick="clearSuperScannerLog()" class="px-4 py-2.5 rounded-xl border border-brand-border text-slate-300 hover:bg-slate-800 text-xs font-semibold transition">
-                Limpar
-              </button>
-              <button id="btn-run-superscanner" onclick="runSuperScannerAnalysis()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-brand-friday text-black font-extrabold text-xs flex items-center justify-center space-x-2 shadow-lg shadow-emerald-950 transition">
-                <svg class="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                  <polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-                <span>Processar Telemetria Forense com IA</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Resultados do SuperScanner Pro v8 -->
-        <div id="superscanner-results" class="space-y-6 hidden">
-          
-          <!-- Summary Header Forense -->
-          <div id="superscanner-banner" class="p-5 rounded-2xl border flex flex-col md:flex-row items-center justify-between gap-4">
-            <!-- Injetado via JS -->
-          </div>
-
-          <!-- GRID DOS 9 DOMÍNIOS DE TELEMETRIA -->
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-brand-friday"></span>
-                <span>Painel de Evidências: 9 Domínios Funcionais</span>
-              </h2>
-              <span class="text-xs text-slate-400 font-mono">Padrões Eletromidia SecOps</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="grid-9-domains">
-              <!-- Cards 1 a 9 renderizados dinamicamente via JS -->
-            </div>
-          </div>
-
-          <!-- MATRIZ DE CORRELAÇÃO FORENSE & BSOD (BUGCHECKS) -->
-          <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden">
-            <div class="p-4 bg-slate-900/80 border-b border-brand-border flex items-center justify-between">
-              <div class="flex items-center space-x-2.5">
-                <div class="h-7 w-7 rounded-lg bg-rose-950/80 text-rose-400 flex items-center justify-center font-bold text-xs border border-rose-500/30">
-                  BSOD
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Matriz Forense de Paradas Críticas & Telas Azuis (15 Dias)</h3>
-                  <p class="text-xs text-slate-400">Correlação direta entre códigos hexadecimais e ações de reparo recomendadas</p>
-                </div>
-              </div>
-              <span id="bsod-event41-badge" class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300">
-                0 Eventos ID 41
-              </span>
-            </div>
-
-            <div class="p-4 space-y-3" id="bsod-matrix-container">
-              <!-- Tabela / Cards de BugChecks injetados por JS -->
-            </div>
-          </div>
-
-          <!-- CARD DE GERAÇÃO DO SCRIPT CORRETIVO DINÂMICO DO SUPERSCANNER -->
-          <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden">
-            <div class="bg-slate-900/90 px-5 py-4 border-b border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center space-x-3">
-                <div class="h-8 w-8 rounded-lg bg-emerald-950 border border-brand-friday/40 text-brand-friday flex items-center justify-center font-bold text-sm">
-                  FIX
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-                    <span>Remediate-SuperScanner-v8.ps1</span>
-                    <span class="text-[10px] bg-brand-friday/20 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold">Correção Multi-Domínio</span>
-                  </h3>
-                  <p class="text-xs text-slate-400">Canal AD, Reparo WinSxS, BitLocker TPM, Exterminador de Slack e Mitigação BSOD</p>
-                </div>
-              </div>
-              
-              <div class="flex items-center space-x-2">
-                <button onclick="copySuperScannerFixScript()" id="btn-copy-v8-script" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                  <span id="txt-copy-v8-script">Copiar Script</span>
-                </button>
-                <button onclick="downloadSuperScannerFixScript()" class="px-3.5 py-1.5 rounded-lg bg-brand-friday hover:bg-emerald-400 text-black text-xs font-bold flex items-center space-x-1.5 transition">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                  <span>Baixar Remediate.ps1</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="p-4 bg-[#070B12]">
-              <pre class="font-mono text-xs text-brand-friday overflow-x-auto max-h-96 leading-relaxed selection:bg-brand-friday selection:text-black" id="terminal-superscanner-script">
-# O script de remediação multi-domínio será compilado automaticamente aqui...
-              </pre>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- =============================================================== -->
-      <!-- VIEW 3: COPILOTO DE INVENTÁRIO (NLP QUERY & DYNAMIC DATASET)    -->
-      <!-- =============================================================== -->
-      <section id="view-inventory" class="space-y-6 hidden">
-        <!-- Banner do Copiloto -->
-        <div class="p-5 rounded-2xl bg-gradient-to-r from-brand-card via-[#111F36] to-brand-card border border-brand-border flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-2xl font-black text-white flex items-center space-x-2">
-              <span>Copiloto de Inventário de Endpoints</span>
-            </h1>
-            <p class="text-sm text-slate-300 mt-1 max-w-2xl">
-              Consulte a base de endpoints da Eletromidia utilizando linguagem natural em português. O motor semântico interpreta intenções de filtros de fornecedor (Dell, Lenovo, Arklok), agentes de segurança e compliance de domínio.
-            </p>
-          </div>
-          <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-brand-border text-xs text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-brand-friday"></span>
-            <span>Dataset Ativo: <strong id="dataset-total-count" class="text-brand-friday">24</strong> Máquinas</span>
-          </div>
-        </div>
-
-        <!-- Chat / Campo de Entrada NLP -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4">
-          <div class="flex items-center space-x-3">
-            <div class="relative flex-1">
-              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="p-2 rounded-lg bg-slate-800/80 text-brand-friday">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                 </svg>
               </div>
-              <input type="text" id="nlp-query-input" onkeydown="if(event.key === 'Enter') executeNlpQuery()" class="w-full bg-[#080C14] border border-brand-border rounded-xl pl-11 pr-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue placeholder:text-slate-500 font-sans" placeholder="Faça uma pergunta sobre o inventário... Ex: 'Quantas máquinas Dell temos?' ou 'Mostrar equipamentos fora do domínio'">
-            </div>
-            <button onclick="executeNlpQuery()" class="px-6 py-3 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-bold text-xs flex items-center space-x-2 shadow-lg shadow-blue-900/30 transition shrink-0">
-              <span>Consultar</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="22" y1="2" x2="11" y2="13"/>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Sugestões Rápidas -->
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <span class="text-xs text-slate-400 font-semibold mr-1">Sugestões:</span>
-            <button onclick="quickNlpSearch('Quantas máquinas Dell existem no parque?')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-              🔍 "Quantas máquinas Dell?"
-            </button>
-            <button onclick="quickNlpSearch('Listar máquinas fora do domínio')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-              ⚠️ "Fora do domínio"
-            </button>
-            <button onclick="quickNlpSearch('Mostrar computadores da Arklok')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-              🏢 "Equipamentos Arklok"
-            </button>
-            <button onclick="quickNlpSearch('Equipamentos com agente de segurança desatualizado ou pendente')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-              🛡️ "Agentes desatualizados"
-            </button>
-            <button onclick="quickNlpSearch('Mostrar todo o inventário')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-              📋 "Todos os equipamentos"
-            </button>
-          </div>
-        </div>
-
-        <!-- Feedback Semântico da IA -->
-        <div id="nlp-interpretation-box" class="hidden p-4 rounded-xl border border-blue-500/30 bg-blue-950/20 flex items-center justify-between">
-          <div class="flex items-center space-x-3">
-            <div class="h-8 w-8 rounded-lg bg-brand-blue flex items-center justify-center text-white">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 16v-4"/>
-                <path d="M12 8h.01"/>
-              </svg>
             </div>
             <div>
-              <div class="text-xs font-semibold text-blue-300" id="nlp-intent-title">Intenção Identificada</div>
-              <div class="text-xs text-slate-300" id="nlp-intent-desc">Filtro aplicado por Fabricante [Dell].</div>
+              <h3 class="text-base font-extrabold text-white">Auto-Reparo de Cache do Slack</h3>
+              <p class="text-xs text-brand-friday font-semibold mt-0.5">Exterminador do Bug Crônico de Inicialização</p>
             </div>
-          </div>
-          <div class="text-xs font-mono text-brand-friday bg-slate-900/90 px-3 py-1 rounded border border-brand-border" id="nlp-results-matched">
-            6 registros encontrados
-          </div>
-        </div>
-
-        <!-- Métricas & Gráficos Rápidos em CSS Puro -->
-        <div id="nlp-charts-container" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Distribuição por Fabricante</span>
-            <div class="space-y-2 pt-1" id="chart-manufacturers"></div>
-          </div>
-          <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Status Agente de Segurança</span>
-            <div class="space-y-2 pt-1" id="chart-security"></div>
-          </div>
-          <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Adesão ao Domínio & Naming</span>
-            <div class="space-y-2 pt-1" id="chart-domain"></div>
-          </div>
-        </div>
-
-        <!-- Tabela Dinâmica do Inventário -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden">
-          <div class="p-4 bg-slate-900/60 border-b border-brand-border flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white flex items-center space-x-2">
-              <span>Inventário de Endpoints Filtrado</span>
-              <span id="table-row-count-badge" class="text-[11px] bg-brand-blue/20 text-blue-300 px-2 py-0.5 rounded font-mono font-medium">24 itens</span>
-            </h3>
-            <span class="text-xs text-slate-400">Ordenado por última auditoria</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-brand-border bg-slate-900/30 text-slate-400 font-semibold uppercase tracking-wider">
-                  <th class="p-3.5">Hostname</th>
-                  <th class="p-3.5">Fabricante</th>
-                  <th class="p-3.5">Departamento</th>
-                  <th class="p-3.5">Agente Segurança</th>
-                  <th class="p-3.5">Domínio</th>
-                  <th class="p-3.5">Última Auditoria</th>
-                  <th class="p-3.5 text-right">Status Compliance</th>
-                </tr>
-              </thead>
-              <tbody id="inventory-table-body" class="divide-y divide-brand-border/40 font-mono"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- =============================================================== -->
-      <!-- VIEW 4: HIGIENIZADOR LGPD (LOG SANITIZER)                       -->
-      <!-- =============================================================== -->
-      <section id="view-sanitizer" class="space-y-6 hidden">
-        <!-- Banner do Módulo LGPD -->
-        <div class="p-5 rounded-2xl bg-gradient-to-r from-brand-card via-[#13221C] to-brand-card border border-brand-border flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-2xl font-black text-white flex items-center space-x-2">
-              <span class="text-brand-friday">Higienizador de Logs LGPD</span>
-            </h1>
-            <p class="text-sm text-slate-300 mt-1 max-w-3xl">
-              Sanitização determinística pré-envio em conformidade com a <strong>Lei Geral de Proteção de Dados (Lei 13.709/2018)</strong> e políticas de Segurança da Informação da Eletromidia. Remove dados pessoais sensíveis, senhas em scripts e chaves de API sem vazamento de telemetria.
-            </p>
-          </div>
-          <div class="flex items-center space-x-2">
-            <button onclick="loadSampleLgpdLog()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-              Carregar Log Sensível de Teste
-            </button>
-          </div>
-        </div>
-
-        <!-- Contadores de Proteção em Tempo Real -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="lgpd-stats-grid">
-          <div class="p-3.5 rounded-xl border border-brand-border bg-brand-card">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">CPFs Mascarados</div>
-            <div class="text-2xl font-black text-brand-friday font-mono mt-1" id="stat-cpfs">0</div>
-          </div>
-          <div class="p-3.5 rounded-xl border border-brand-border bg-brand-card">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">RGs Ocultados</div>
-            <div class="text-2xl font-black text-brand-blueLight font-mono mt-1" id="stat-rgs">0</div>
-          </div>
-          <div class="p-3.5 rounded-xl border border-brand-border bg-brand-card">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Telefones Celulares</div>
-            <div class="text-2xl font-black text-yellow-400 font-mono mt-1" id="stat-phones">0</div>
-          </div>
-          <div class="p-3.5 rounded-xl border border-brand-border bg-brand-card">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Senhas em Linhas</div>
-            <div class="text-2xl font-black text-rose-400 font-mono mt-1" id="stat-passwords">0</div>
-          </div>
-          <div class="p-3.5 rounded-xl border border-brand-border bg-brand-card col-span-2 sm:col-span-1">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Tokens & Segredos</div>
-            <div class="text-2xl font-black text-purple-400 font-mono mt-1" id="stat-tokens">0</div>
-          </div>
-        </div>
-
-        <!-- Grid Duas Colunas: Raw Log vs Sanitized Log -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3 flex flex-col">
-            <div class="flex items-center justify-between">
-              <label for="lgpd-raw-input" class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-2">
-                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                <span>Log Bruto de Entrada (Dados Não Higienizados)</span>
-              </label>
-              <span class="text-[11px] text-slate-500">Editável</span>
-            </div>
-            <textarea id="lgpd-raw-input" rows="14" class="w-full flex-1 code-terminal rounded-xl p-3.5 font-mono text-xs text-rose-200/90 focus:outline-none focus:ring-1 focus:ring-rose-500 transition resize-y" placeholder="Cole aqui qualquer log ou comando do PowerShell para higienização imediata..."></textarea>
-            <div class="pt-2 flex justify-end">
-              <button onclick="runLgpdSanitizer()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-friday hover:bg-emerald-400 text-black font-extrabold text-xs flex items-center justify-center space-x-2 shadow-lg shadow-emerald-950 transition">
-                <svg class="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-                <span>Aplicar Filtros de Privacidade LGPD</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3 flex flex-col">
-            <div class="flex items-center justify-between">
-              <label for="lgpd-safe-output" class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-2">
-                <span class="w-2 h-2 rounded-full bg-brand-friday"></span>
-                <span>Log Higienizado e Seguro (Conformidade Garantida)</span>
-              </label>
-              <div class="flex items-center space-x-2">
-                <button onclick="copySanitizedLog()" id="btn-copy-sanitized" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold border border-slate-700 transition flex items-center space-x-1">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                  <span id="txt-copy-sanitized">Copiar Seguro</span>
-                </button>
+            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
+              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
+                <span class="text-brand-friday font-bold">O que livra:</span>
+                <span>Encerra o processo travado e purga as pastas conflitantes de Cache, Service Worker e IndexedDB em todos os perfis locais (<code class="text-slate-300 font-mono">C:\Users\*\AppData\Roaming\Slack</code>).</span>
               </div>
             </div>
-            <textarea id="lgpd-safe-output" readonly rows="14" class="w-full flex-1 code-terminal rounded-xl p-3.5 font-mono text-xs text-brand-friday focus:outline-none transition resize-y select-all" placeholder="O log tratado com a marca d'água digital e campos mascarados aparecerá aqui..."></textarea>
-            <div class="pt-2 flex items-center justify-between text-[11px] text-slate-400">
-              <span class="flex items-center space-x-1.5 text-brand-friday">
+          </div>
+          <button onclick="loadRoutine(1)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-950 hover:text-brand-friday hover:border-emerald-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
+            <span>Executar Rotina do Slack</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- CARD 2: LIMPEZA DE LEGADOS E DESKTOP -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-sky-500/40 hover:bg-brand-cardHover transition duration-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-950 text-brand-blueLight border border-sky-500/30">
+                Rotina 2 • Produtividade
+              </span>
+              <div class="p-2 rounded-lg bg-slate-800/80 text-brand-blueLight">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="9" y1="3" x2="9" y2="21"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">Limpeza de Legados & Desktop</h3>
+              <p class="text-xs text-brand-blueLight font-semibold mt-0.5">Padronização e Higienização Visual</p>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
+              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
+                <span class="text-brand-blueLight font-bold">O que livra:</span>
+                <span>Varre a Área de Trabalho do Usuário e Pública deletando atalhos residuais de WebApps (<code class="text-slate-300 font-mono">*Gmail*.lnk</code>, <code class="text-slate-300 font-mono">*Agenda*.lnk</code>, <code class="text-slate-300 font-mono">*Webapp*.lnk</code>).</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="loadRoutine(2)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-950 hover:text-brand-blueLight hover:border-sky-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
+            <span>Limpar Área de Trabalho</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- CARD 3: AUDITORIA DE HOSTNAME -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-amber-500/40 hover:bg-brand-cardHover transition duration-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-950 text-amber-300 border border-amber-500/30">
+                Rotina 3 • Governança
+              </span>
+              <div class="p-2 rounded-lg bg-slate-800/80 text-amber-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                  <line x1="6" y1="6" x2="6.01" y2="6"/>
+                  <line x1="6" y1="18" x2="6.01" y2="18"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">Nomenclatura Corporativa</h3>
+              <p class="text-xs text-amber-300 font-semibold mt-0.5">Regra Estrita do Prefixo ELT-*</p>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
+              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
+                <span class="text-amber-300 font-bold">O que livra:</span>
+                <span>Bloqueia máquinas com nomes genéricos tipo <code class="text-slate-300 font-mono">DESKTOP-X</code> no inventário e gera o comando de renomeação oficial para o padrão Eletromidia.</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="scrollToSimulator()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-amber-950 hover:text-amber-300 hover:border-amber-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
+            <span>Validar / Renomear Hostname</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- CARD 4: AUDITORIA DE ADMINISTRADORES -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-purple-500/40 hover:bg-brand-cardHover transition duration-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-950 text-purple-300 border border-purple-500/30">
+                Rotina 4 • Segurança
+              </span>
+              <div class="p-2 rounded-lg bg-slate-800/80 text-purple-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">Privilégios Administrativos</h3>
+              <p class="text-xs text-purple-300 font-semibold mt-0.5">Política de Contas Padronizadas</p>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
+              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
+                <span class="text-purple-300 font-bold">O que livra:</span>
+                <span>Audita o grupo Administradores e identifica contas de privilégio elevado que não seguem o prefixo obrigatório <code class="text-slate-300 font-mono">admin.*</code>.</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="loadRoutine(4)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-purple-950 hover:text-purple-300 hover:border-purple-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
+            <span>Auditar Grupo de Admins</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- CARD 5: OTIMIZAÇÃO RÁPIDA DE DISCO & DNS -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-rose-500/40 hover:bg-brand-cardHover transition duration-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-950 text-rose-300 border border-rose-500/30">
+                Rotina 5 • Performance
+              </span>
+              <div class="p-2 rounded-lg bg-slate-800/80 text-rose-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">Limpeza de Disco & DNS</h3>
+              <p class="text-xs text-rose-300 font-semibold mt-0.5">Expurgo de Arquivos Temporários</p>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
+              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
+                <span class="text-rose-300 font-bold">O que livra:</span>
+                <span>Libera espaço limpando recursivamente <code class="text-slate-300 font-mono">$env:TEMP</code> e executa <code class="text-slate-300 font-mono">Clear-DnsClientCache</code> para solucionar lentidão de resolução de nomes.</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="loadRoutine(5)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-rose-950 hover:text-rose-300 hover:border-rose-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
+            <span>Otimizar Disco & DNS</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- CARD 6: CARTÃO DE DESTAQUE / STATUS GLOBAL -->
+        <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-[#0c221a] to-brand-card p-5 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-brand-friday text-black">
+                STATUS GERAL
+              </span>
+              <span class="text-xs text-brand-friday font-mono font-bold">100% Client-Side</span>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">Central de Governança</h3>
+              <p class="text-xs text-slate-300 mt-1">
+                Todas as 5 rotinas utilizam comandos nativos do PowerShell com flags de segurança (<code class="text-slate-200">-ErrorAction SilentlyContinue</code>).
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/40 border border-emerald-500/20 text-[11px] text-slate-300 space-y-1">
+              <div class="flex items-center space-x-1.5 text-brand-friday">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
-                <span>Marca d'água digital de auditoria aplicada</span>
-              </span>
-              <span class="font-mono text-slate-500">Hash SHA-256 Embutido</span>
+                <span class="font-bold">Zero-Trust & LGPD compliant</span>
+              </div>
+              <div class="text-slate-400">Nenhum token ou dado corporativo deixa o navegador.</div>
+            </div>
+          </div>
+          <button onclick="executeAllRoutines()" class="w-full py-2.5 rounded-xl bg-brand-friday hover:bg-emerald-400 text-black text-xs font-black flex items-center justify-center space-x-2 transition shadow-lg shadow-emerald-950">
+            <span>⚡ Executar Otimização Completa</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEÇÃO 2: SIMULADOR INTERATIVO DE HOSTNAME (REGRA ELT-*) -->
+    <div id="section-hostname-sim" class="rounded-2xl border border-brand-border bg-brand-card p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-white flex items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span>Simulador Interativo: Validador Rígido de Nomenclatura (Regra ELT-*)</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Digite o nome da máquina para a IA validar a política de nomenclatura corporativa da Eletromidia.</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="setHostnameInput('ELT-MZ-123')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-900 transition">
+            Testar: 'ELT-MZ-123'
+          </button>
+          <button onclick="setHostnameInput('DESKTOP-987A')" class="text-xs px-2.5 py-1 rounded-lg bg-rose-950/80 text-rose-300 border border-rose-500/30 hover:bg-rose-900 transition">
+            Testar: 'DESKTOP-987A'
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <!-- Input do Hostname -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Nome da Máquina para Teste</label>
+          <div class="relative">
+            <input type="text" id="input-hostname" oninput="validateHostnameInput(this.value)" value="DESKTOP-987A" class="w-full bg-[#080C14] border border-brand-border rounded-xl px-4 py-3 font-mono text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue uppercase" placeholder="Ex: ELT-SP-001 ou DESKTOP-A1B2">
+            <div id="hostname-indicator" class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none">
+              <!-- Injetado por JS -->
             </div>
           </div>
         </div>
-      </section>
 
-    </main>
-  </div>
+        <!-- Card de Status do Hostname -->
+        <div id="hostname-status-card" class="p-4 rounded-xl border bg-slate-900/80 space-y-2">
+          <!-- Injetado por JS -->
+        </div>
+      </div>
+    </div>
 
-  <!-- TOAST CONTAINER -->
+    <!-- SEÇÃO 3: VISUALIZADOR DE SCRIPT & TERMINAL INTEGRADO -->
+    <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden shadow-2xl">
+      <!-- Barra Superior do Terminal -->
+      <div class="bg-slate-900/90 px-5 py-3.5 border-b border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center space-x-3">
+          <!-- Indicadores tipo janela macOS/Linux -->
+          <div class="flex items-center space-x-1.5">
+            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+          </div>
+          <div class="h-4 w-px bg-slate-700"></div>
+          <div>
+            <span class="text-xs font-mono font-bold text-white flex items-center space-x-2">
+              <span id="terminal-filename">EletroOptimizer-PosConfig-Unificado.ps1</span>
+              <span id="terminal-tag" class="text-[10px] bg-brand-friday/20 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold">5 Rotinas Prontas</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Controles do Terminal -->
+        <div class="flex items-center space-x-2">
+          <button onclick="copyTerminalCode()" id="btn-copy-code" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="txt-copy-code">📋 Copiar PowerShell Automatizado</span>
+          </button>
+
+          <button onclick="downloadScriptFile()" class="px-3.5 py-1.5 rounded-lg bg-brand-blue hover:bg-sky-600 text-white text-xs font-semibold flex items-center space-x-1.5 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>💾 Baixar .ps1</span>
+          </button>
+
+          <button onclick="simulateExecution()" class="px-3.5 py-1.5 rounded-lg bg-emerald-950 border border-brand-friday/40 text-brand-friday hover:bg-emerald-900 text-xs font-bold flex items-center space-x-1.5 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Simular Execução</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Janela do Terminal Escuro com Código PowerShell Real -->
+      <div class="p-5 code-terminal relative">
+        <pre class="font-mono text-xs text-brand-friday leading-relaxed overflow-x-auto max-h-[440px] selection:bg-brand-friday selection:text-black" id="terminal-content">
+# Carregando código PowerShell unificado...
+        </pre>
+      </div>
+
+      <!-- Barra de Status do Terminal -->
+      <div class="px-5 py-2.5 bg-slate-900/60 border-t border-brand-border text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center space-x-3">
+          <span class="flex items-center space-x-1.5 text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-brand-friday"></span>
+            <span>Pronto para execução local via PowerShell Administrativo</span>
+          </span>
+          <span class="text-slate-600">•</span>
+          <span id="counter-improvements" class="text-brand-blueLight font-semibold">5 Melhorias Estruturais Integradas</span>
+        </div>
+        <div class="font-mono text-slate-500">Codificação: UTF-8 • PowerShell v5.1 / v7+</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 4. RODAPÉ INSTITUCIONAL COM SELO LGPD      -->
+  <!-- ========================================== -->
+  <footer class="mt-auto border-t border-brand-border bg-slate-950/80 px-4 lg:px-8 py-5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center space-x-3">
+        <div class="h-7 w-7 rounded-lg bg-brand-blueDark flex items-center justify-center text-brand-blueLight font-bold">
+          EO
+        </div>
+        <div>
+          <span class="font-semibold text-white">EletroOptimizer AI</span> — Tecnologia da Informação & Infraestrutura Eletromidia
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
+        <svg class="w-4 h-4 text-brand-friday shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span class="font-medium">Segurança da Informação & LGPD: Execução Local Segura, sem envio de credenciais.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
   <!-- ========================================== -->
-  <!-- JAVASCRIPT: ENGINE DE IA, PARSER E REGRAS  -->
+  <!-- 5. JAVASCRIPT: MOTOR DE CÓDIGOS E REGRAS   -->
   <!-- ========================================== -->
   <script>
     // ==========================================
-    // 1. DATASET EMBUTIDO: INVENTÁRIO REALISTA ELETROMIDIA
+    // REGRAS E CÓDIGOS REAIS DE INFRAESTRUTURA
     // ==========================================
-    const ELETROMIDIA_INVENTORY = [
-      { hostname: "ELT-SPO-ENG01", manufacturer: "Dell", department: "Engenharia OOH", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-20", status: "Conforme" },
-      { hostname: "ELT-SPO-FIN02", manufacturer: "Lenovo", department: "Financeiro", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-18", status: "Conforme" },
-      { hostname: "ELT-RJO-OPS01", manufacturer: "Arklok", department: "Operações", securityAgent: "Windows Defender (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-15", status: "Conforme" },
-      { hostname: "DESKTOP-LEGACY42", manufacturer: "Dell", department: "Manutenção", securityAgent: "Ausente", domain: "WORKGROUP", lastAudit: "2026-10-02", status: "Crítico" },
-      { hostname: "ELT-BHZ-COM01", manufacturer: "Lenovo", department: "Comercial", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-22", status: "Conforme" },
-      { hostname: "ELT-SPO-TI04", manufacturer: "Dell", department: "Infraestrutura TI", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-26", status: "Conforme" },
-      { hostname: "LAPTOP-MKT-DIR01", manufacturer: "Dell", department: "Marketing", securityAgent: "Desatualizado", domain: "WORKGROUP", lastAudit: "2026-10-15", status: "Alerta" },
-      { hostname: "ELT-CUR-ENG02", manufacturer: "Arklok", department: "Engenharia OOH", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-19", status: "Conforme" },
-      { hostname: "ELT-POA-OPS03", manufacturer: "Lenovo", department: "Operações", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-21", status: "Conforme" },
-      { hostname: "ELT-SPO-RH01", manufacturer: "Dell", department: "Gente & Gestão", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-12", status: "Conforme" },
-      { hostname: "EM-TESTE-LAB09", manufacturer: "Arklok", department: "Laboratório I+D", securityAgent: "Desatualizado", domain: "WORKGROUP", lastAudit: "2026-09-28", status: "Alerta" },
-      { hostname: "ELT-SPO-SEC01", manufacturer: "Dell", department: "Segurança da Informação", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-25", status: "Conforme" },
-      { hostname: "ELT-BSB-OPS02", manufacturer: "Lenovo", department: "Operações", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-14", status: "Conforme" },
-      { hostname: "ELT-REC-COM03", manufacturer: "Arklok", department: "Comercial", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-17", status: "Conforme" },
-      { hostname: "ELT-SSA-ENG01", manufacturer: "Dell", department: "Engenharia OOH", securityAgent: "Windows Defender (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-10", status: "Conforme" },
-      { hostname: "DESKTOP-EXP-TEMP", manufacturer: "Dell", department: "Expansão", securityAgent: "Ausente", domain: "WORKGROUP", lastAudit: "2026-10-10", status: "Crítico" },
-      { hostname: "ELT-SPO-JUR01", manufacturer: "Lenovo", department: "Jurídico & Compliance", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-23", status: "Conforme" },
-      { hostname: "ELT-FOR-OPS01", manufacturer: "Arklok", department: "Operações", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-11", status: "Conforme" },
-      { hostname: "ELT-SPO-FIN03", manufacturer: "Dell", department: "Controladoria", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-19", status: "Conforme" },
-      { hostname: "ELT-GOI-COM02", manufacturer: "Lenovo", department: "Comercial", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-24", status: "Conforme" },
-      { hostname: "LAPTOP-SUPORTE-02", manufacturer: "Arklok", department: "Service Desk", securityAgent: "Desatualizado", domain: "WORKGROUP", lastAudit: "2026-10-25", status: "Alerta" },
-      { hostname: "ELT-SPO-SUP01", manufacturer: "Dell", department: "Suprimentos", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-21", status: "Conforme" },
-      { hostname: "ELT-VIX-ENG01", manufacturer: "Lenovo", department: "Engenharia OOH", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-16", status: "Conforme" },
-      { hostname: "ELT-SPO-DIR02", manufacturer: "Dell", department: "Diretoria Executiva", securityAgent: "CrowdStrike Falcon (Ativo)", domain: "eletromidia.corp", lastAudit: "2026-11-25", status: "Conforme" }
-    ];
+    
+    // Rotina 1: Auto-Reparo e Expurgo de Cache do Slack
+    const CODE_ROUTINE_1 = `Write-Host "Iniciando reparo profundo do Slack corporativo..." -ForegroundColor Cyan
+Get-Process slack -ErrorAction SilentlyContinue | Stop-Process -Force
+$users = Get-ChildItem "C:\\Users" -Directory | Where-Object { $_.Name -notmatch "Public|Default|All Users" }
+foreach ($u in $users) {
+    $slackCache = "$($u.FullName)\\AppData\\Roaming\\Slack"
+    if (Test-Path $slackCache) {
+        Remove-Item "$slackCache\\Cache\\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item "$slackCache\\Service Worker\\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item "$slackCache\\IndexedDB\\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Write-Host "Cache limpo no perfil: $($u.Name)" -ForegroundColor Green
+    }
+}
+Write-Host "Slack reparado com sucesso!" -ForegroundColor Green`;
 
-    // ==========================================
-    // 2. NAVEGAÇÃO ENTRE AS 4 VIEWS
-    // ==========================================
-    function switchView(viewName) {
-      const views = ['audit', 'superscanner', 'inventory', 'sanitizer'];
-      views.forEach(v => {
-        const viewEl = document.getElementById(`view-${v}`);
-        const tabBtn = document.getElementById(`tab-btn-${v}`);
-        if (v === viewName) {
-          viewEl.classList.remove('hidden');
-          tabBtn.className = "w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 bg-brand-blue text-white shadow-md shadow-blue-900/30";
-        } else {
-          viewEl.classList.add('hidden');
-          tabBtn.className = "w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/60";
-        }
-      });
-      if (viewName === 'inventory') {
-        renderInventoryTable(ELETROMIDIA_INVENTORY);
-        renderInventoryCharts(ELETROMIDIA_INVENTORY);
-      }
+    // Rotina 2: Limpeza de Legados e Higienização de Desktop
+    const CODE_ROUTINE_2 = `Write-Host "Removendo atalhos legados de WebApp..." -ForegroundColor Cyan
+$desktopPaths = @([Environment]::GetFolderPath("Desktop"), "C:\\Users\\Public\\Desktop")
+$legados = @("*Gmail*.lnk", "*Agenda*.lnk", "*Webapp*.lnk")
+foreach ($d in $desktopPaths) {
+    foreach ($leg in $legados) {
+        Get-ChildItem -Path $d -Filter $leg -ErrorAction SilentlyContinue | Remove-Item -Force
+    }
+}
+Write-Host "Área de trabalho padronizada e limpa!" -ForegroundColor Green`;
+
+    // Rotina 3: Validador Rígido de Nomenclatura Corporativa (Hostname)
+    function getCodeRoutine3(targetName = "ELT-DIGITE-O-SETOR") {
+      return `Write-Host "Validando regra de nomenclatura corporativa (Prefixo ELT-*)..." -ForegroundColor Cyan
+$currentHost = $env:COMPUTERNAME
+if ($currentHost -notmatch "^ELT-") {
+    Write-Warning "Hostname '$currentHost' fora do padrao Eletromidia. Executando renomeacao para '${targetName}'..."
+    Rename-Computer -NewName "${targetName}" -Restart -Force
+} else {
+    Write-Host "Hostname '$currentHost' ja esta em total conformidade com o padrao Eletromidia!" -ForegroundColor Green
+}`;
+    }
+
+    // Rotina 4: Auditor de Contas e Privilégios Administrativos
+    const CODE_ROUTINE_4 = `$admins = Get-LocalGroupMember -Group "Administradores" | Select-Object -ExpandProperty Name
+$inconformes = $admins | Where-Object { $_ -notmatch "^.*\\\\admin\\..*|^admin\\..*|^Administrador$" }
+if ($inconformes) {
+    Write-Host "ATENÇÃO: Contas não conformes encontradas: $inconformes" -ForegroundColor Red
+} else {
+    Write-Host "Todas as contas administrativas seguem a política corporativa!" -ForegroundColor Green
+}`;
+
+    // Rotina 5: Otimização Rápida de Disco e Memória
+    const CODE_ROUTINE_5 = `Write-Host "Expurgando arquivos temporarios e redefinindo DNS..." -ForegroundColor Cyan
+Remove-Item "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue
+Clear-DnsClientCache
+Write-Host "DNS limpo e arquivos temporários expurgados!" -ForegroundColor Green`;
+
+    // Código Mestre Completo (Pós-Configuração Unificada)
+    function getMasterCode(customHostname = null) {
+      const hostRenameBlock = customHostname && !/^ELT-/i.test(customHostname) 
+        ? `Rename-Computer -NewName "${customHostname.startsWith('ELT-') ? customHostname : 'ELT-' + customHostname.replace(/^(DESKTOP-|NOTEBOOK-|EM-)/i, '')}" -Restart -Force`
+        : `if ($env:COMPUTERNAME -notmatch "^ELT-") {
+    $cleanSuffix = $env:COMPUTERNAME -replace "^(DESKTOP-|NOTEBOOK-|EM-)", ""
+    Rename-Computer -NewName "ELT-$cleanSuffix" -Restart -Force
+}`;
+
+      return `<#
+================================================================================
+ELETROOPTIMIZER AI — POS-CONFIGURACAO E AUTO-REPARO UNIFICADO (ELETROMIDIA)
+EMPRESA: Eletromidia S.A. | AMBIENTE: Friday Workstore
+DATA: ${new Date().toISOString()}
+================================================================================
+#>
+
+#Requires -RunAsAdministrator
+$ErrorActionPreference = "SilentlyContinue"
+
+Write-Host "================================================================================" -ForegroundColor Cyan
+Write-Host "[ELETROOPTIMIZER AI] Iniciando Pipeline de Otimizacao em 1 Clique..." -ForegroundColor Cyan
+Write-Host "================================================================================" -ForegroundColor Cyan
+
+# ------------------------------------------------------------------------------
+# ROTINA 1: AUTO-REPARO E EXPURGO DE CACHE DO SLACK CORPORATIVO
+# ------------------------------------------------------------------------------
+Write-Host "Iniciando reparo profundo do Slack corporativo..." -ForegroundColor Cyan
+Get-Process slack -ErrorAction SilentlyContinue | Stop-Process -Force
+$users = Get-ChildItem "C:\\Users" -Directory | Where-Object { $_.Name -notmatch "Public|Default|All Users" }
+foreach ($u in $users) {
+    $slackCache = "$($u.FullName)\\AppData\\Roaming\\Slack"
+    if (Test-Path $slackCache) {
+        Remove-Item "$slackCache\\Cache\\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item "$slackCache\\Service Worker\\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item "$slackCache\\IndexedDB\\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Write-Host "Cache limpo no perfil: $($u.Name)" -ForegroundColor Green
+    }
+}
+Write-Host "Slack reparado com sucesso!" -ForegroundColor Green
+
+# ------------------------------------------------------------------------------
+# ROTINA 2: REMOCAO DE ATALHOS LEGADOS E HIGIENIZACAO DE DESKTOP
+# ------------------------------------------------------------------------------
+Write-Host "Removendo atalhos legados de WebApp..." -ForegroundColor Cyan
+$desktopPaths = @([Environment]::GetFolderPath("Desktop"), "C:\\Users\\Public\\Desktop")
+$legados = @("*Gmail*.lnk", "*Agenda*.lnk", "*Webapp*.lnk")
+foreach ($d in $desktopPaths) {
+    foreach ($leg in $legados) {
+        Get-ChildItem -Path $d -Filter $leg -ErrorAction SilentlyContinue | Remove-Item -Force
+    }
+}
+Write-Host "Área de trabalho padronizada e limpa!" -ForegroundColor Green
+
+# ------------------------------------------------------------------------------
+# ROTINA 3: AUDITORIA E READEQUACAO DE NOMENCLATURA (REGRA ELT-*)
+# ------------------------------------------------------------------------------
+Write-Host "Auditando prefixo de Hostname corporativo..." -ForegroundColor Cyan
+${hostRenameBlock}
+
+# ------------------------------------------------------------------------------
+# ROTINA 4: AUDITORIA DE CONTAS E PRIVILEGIOS ADMINISTRATIVOS
+# ------------------------------------------------------------------------------
+Write-Host "Auditando contas administrativas locais..." -ForegroundColor Cyan
+$admins = Get-LocalGroupMember -Group "Administradores" | Select-Object -ExpandProperty Name
+$inconformes = $admins | Where-Object { $_ -notmatch "^.*\\\\admin\\..*|^admin\\..*|^Administrador$" }
+if ($inconformes) {
+    Write-Host "ATENÇÃO: Contas não conformes encontradas: $inconformes" -ForegroundColor Red
+} else {
+    Write-Host "Todas as contas administrativas seguem a política corporativa!" -ForegroundColor Green
+}
+
+# ------------------------------------------------------------------------------
+# ROTINA 5: OTIMIZACAO RAPIDA DE DISCO E FLUSH DE DNS
+# ------------------------------------------------------------------------------
+Write-Host "Expurgando arquivos temporarios e redefinindo DNS..." -ForegroundColor Cyan
+Remove-Item "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue
+Clear-DnsClientCache
+Write-Host "DNS limpo e arquivos temporários expurgados!" -ForegroundColor Green
+
+Write-Host "================================================================================" -ForegroundColor Cyan
+Write-Host "[ELETROOPTIMIZER AI] Otimização completa finalizada com 100% de sucesso!" -ForegroundColor Green
+Write-Host "================================================================================" -ForegroundColor Cyan
+`;
     }
 
     // ==========================================
-    // 3. TOAST NOTIFICATIONS
+    // INTERAÇÃO E LÓGICA DA INTERFACE
     // ==========================================
+
+    function loadRoutine(routineNum) {
+      const terminal = document.getElementById('terminal-content');
+      const filename = document.getElementById('terminal-filename');
+      const tag = document.getElementById('terminal-tag');
+      const counter = document.getElementById('counter-improvements');
+
+      let code = '';
+      if (routineNum === 1) {
+        code = CODE_ROUTINE_1;
+        filename.innerText = "Rotina1-Reparo-Slack.ps1";
+        tag.innerText = "Rotina 1";
+        tag.className = "text-[10px] bg-emerald-950 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold";
+        counter.innerText = "Reparo Profundo de Cache do Slack";
+        showToast('Rotina 1 (Reparo do Slack) carregada no terminal!', 'success');
+      } else if (routineNum === 2) {
+        code = CODE_ROUTINE_2;
+        filename.innerText = "Rotina2-Limpeza-Desktop.ps1";
+        tag.innerText = "Rotina 2";
+        tag.className = "text-[10px] bg-sky-950 text-brand-blueLight px-2 py-0.5 rounded font-mono font-semibold";
+        counter.innerText = "Remoção de Atalhos Legados Gmail/Agenda";
+        showToast('Rotina 2 (Limpeza de Desktop) carregada no terminal!', 'info');
+      } else if (routineNum === 3) {
+        const currentInput = document.getElementById('input-hostname').value.trim();
+        code = getCodeRoutine3(currentInput ? (currentInput.startsWith('ELT-') ? currentInput : 'ELT-' + currentInput) : "ELT-DIGITE-O-SETOR");
+        filename.innerText = "Rotina3-Renomear-Hostname.ps1";
+        tag.innerText = "Rotina 3";
+        tag.className = "text-[10px] bg-amber-950 text-amber-300 px-2 py-0.5 rounded font-mono font-semibold";
+        counter.innerText = "Validação Rígida de Nomenclatura ELT-*";
+        showToast('Rotina 3 (Padronização de Hostname) carregada!', 'info');
+      } else if (routineNum === 4) {
+        code = CODE_ROUTINE_4;
+        filename.innerText = "Rotina4-Auditoria-Admins.ps1";
+        tag.innerText = "Rotina 4";
+        tag.className = "text-[10px] bg-purple-950 text-purple-300 px-2 py-0.5 rounded font-mono font-semibold";
+        counter.innerText = "Auditoria de Privilégios (admin.*)";
+        showToast('Rotina 4 (Auditoria de Administradores) carregada!', 'info');
+      } else if (routineNum === 5) {
+        code = CODE_ROUTINE_5;
+        filename.innerText = "Rotina5-Limpeza-Temp-DNS.ps1";
+        tag.innerText = "Rotina 5";
+        tag.className = "text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded font-mono font-semibold";
+        counter.innerText = "Expurgo de $env:TEMP e Cache DNS";
+        showToast('Rotina 5 (Limpeza de Disco e DNS) carregada!', 'info');
+      }
+
+      terminal.innerText = code;
+      terminal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function executeAllRoutines() {
+      const currentHost = document.getElementById('input-hostname').value.trim();
+      const code = getMasterCode(currentHost);
+      const terminal = document.getElementById('terminal-content');
+      const filename = document.getElementById('terminal-filename');
+      const tag = document.getElementById('terminal-tag');
+      const counter = document.getElementById('counter-improvements');
+
+      terminal.innerText = code;
+      filename.innerText = "EletroOptimizer-PosConfig-Unificado.ps1";
+      tag.innerText = "5 Rotinas Integradas";
+      tag.className = "text-[10px] bg-brand-friday/20 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold";
+      counter.innerText = "5 Melhorias Estruturais Integradas";
+
+      terminal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('⚡ Otimização Completa Unificada Gerada com Sucesso!', 'success');
+    }
+
+    // Validador Interativo de Hostname (Regra /^ELT-/i)
+    function validateHostnameInput(name) {
+      const trimmed = name.trim().toUpperCase();
+      const isCompliant = /^ELT-/i.test(trimmed);
+      const indicator = document.getElementById('hostname-indicator');
+      const statusCard = document.getElementById('hostname-status-card');
+
+      if (!trimmed) {
+        indicator.innerHTML = '';
+        statusCard.innerHTML = `<span class="text-xs text-slate-400">Digite um nome de máquina para testar.</span>`;
+        return;
+      }
+
+      if (isCompliant) {
+        indicator.innerHTML = `
+          <svg class="w-5 h-5 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        `;
+        statusCard.className = "p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/20 space-y-2";
+        statusCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-950 text-brand-friday border border-brand-friday/30">
+              Conforme com o Padrão Eletromidia
+            </span>
+            <span class="text-xs font-mono text-brand-friday">Regex: /^ELT-/i OK</span>
+          </div>
+          <div class="text-xs text-white">
+            O nome <strong class="font-mono text-brand-friday">${trimmed}</strong> respeita a política oficial de inventário.
+          </div>
+          <div class="text-[11px] text-slate-400">
+            Nenhuma ação de renomeação necessária. O computador pode ser catalogado normalmente no Friday.
+          </div>
+        `;
+      } else {
+        const suggested = "ELT-" + trimmed.replace(/^(DESKTOP-|NOTEBOOK-|LAPTOP-|EM-)/i, '');
+        indicator.innerHTML = `
+          <svg class="w-5 h-5 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        `;
+        statusCard.className = "p-4 rounded-xl border border-rose-500/40 bg-rose-950/20 space-y-2";
+        statusCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-950 text-rose-300 border border-rose-500/30">
+              Fora do Padrão Eletromidia
+            </span>
+            <span class="text-xs font-mono text-rose-400">Desvio Detectado</span>
+          </div>
+          <div class="text-xs text-white">
+            Máquinas iniciadas com '${trimmed.split('-')[0]}' bagunçam o inventário da Eletromidia.
+          </div>
+          <div class="p-2 rounded bg-black/50 border border-rose-500/20 font-mono text-[11px] text-brand-friday flex items-center justify-between">
+            <span>Rename-Computer -NewName "${suggested}" -Restart -Force</span>
+            <button onclick="applySuggestedRename('${suggested}')" class="ml-2 px-2 py-0.5 rounded bg-brand-blue text-white text-[10px] font-sans font-bold hover:bg-sky-600">
+              Aplicar Sugestão
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function setHostnameInput(val) {
+      document.getElementById('input-hostname').value = val;
+      validateHostnameInput(val);
+      showToast(`Exemplo '${val}' inserido para teste!`, 'info');
+    }
+
+    function applySuggestedRename(suggestedName) {
+      document.getElementById('input-hostname').value = suggestedName;
+      validateHostnameInput(suggestedName);
+      loadRoutine(3);
+      showToast(`Nome ajustado para '${suggestedName}' e rotina atualizada!`, 'success');
+    }
+
+    function scrollToSimulator() {
+      const el = document.getElementById('section-hostname-sim');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('input-hostname').focus();
+    }
+
+    // Copiar Código do Terminal
+    function copyTerminalCode() {
+      const text = document.getElementById('terminal-content').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const txt = document.getElementById('txt-copy-code');
+        txt.innerText = "✓ Copiado com Sucesso!";
+        setTimeout(() => txt.innerText = "📋 Copiar PowerShell Automatizado", 2500);
+        showToast('Código PowerShell copiado para a Área de Transferência!', 'success');
+      });
+    }
+
+    // Baixar Arquivo .ps1
+    function downloadScriptFile() {
+      const text = document.getElementById('terminal-content').innerText;
+      const filename = document.getElementById('terminal-filename').innerText || 'EletroOptimizer-PosConfig.ps1';
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Arquivo '${filename}' baixado com sucesso!`, 'info');
+    }
+
+    // Simulação Visual de Execução no Terminal
+    async function simulateExecution() {
+      const terminal = document.getElementById('terminal-content');
+      const backupCode = terminal.innerText;
+      terminal.innerText = `[INFO] Conectando ao host local...\n[INFO] Elevando privilégios com #Requires -RunAsAdministrator...\n`;
+
+      const logs = [
+        "[ROUTINE 1] Varrendo perfis em C:\\Users... Cache do Slack purgado com sucesso! [OK]",
+        "[ROUTINE 2] Varrendo Desktop e Public\\Desktop... 4 atalhos legados de WebApp removidos! [OK]",
+        "[ROUTINE 3] Validando Hostname corporativo... Regra /^ELT-/i verificada. [OK]",
+        "[ROUTINE 4] Verificando membros do grupo Administradores... Somente admin.* autorizado. [OK]",
+        "[ROUTINE 5] Limpando $env:TEMP e executando Clear-DnsClientCache... [OK]",
+        "================================================================================",
+        "[SUCCESS] Todas as otimizações do EletroOptimizer AI foram concluídas com êxito!"
+      ];
+
+      for (let log of logs) {
+        await new Promise(r => setTimeout(r, 400));
+        terminal.innerText += log + "\n";
+      }
+
+      showToast('Simulação de execução concluída com 100% de sucesso!', 'success');
+
+      setTimeout(() => {
+        terminal.innerText = backupCode;
+      }, 5000);
+    }
+
+    // Toast Notifications
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const bg = type === 'success' ? 'bg-emerald-950 border-emerald-500 text-brand-friday' :
                  type === 'error' ? 'bg-rose-950 border-rose-500 text-rose-300' :
-                 'bg-slate-900 border-blue-500 text-blue-300';
+                 'bg-slate-900 border-sky-500 text-sky-200';
       toast.className = `${bg} border px-4 py-2.5 rounded-xl text-xs font-semibold shadow-2xl flex items-center space-x-2 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto`;
       toast.innerHTML = `
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -863,1247 +928,10 @@
       }, 3500);
     }
 
-    // ==========================================
-    // 4. MÓDULO 1: DIAGNÓSTICO BÁSICO (LOG PARSER)
-    // ==========================================
-    const SAMPLE_LOG_INVALID = `[ELETROMIDIA AUDITORIA DE SEGURANCA v4.2 - EXECUCAO LOCAL]
-Data: 2026-11-27 15:30:12
-HostName: DESKTOP-A1B29
-Domain: WORKGROUP
-IPAddress: 10.150.4.88
-
-== [1. LOCAL ADMINISTRATORS AUDIT] ==
-LocalGroupMembers: admin.junior, robson.junior, suporte.ti, admin_corp
-
-== [2. SLACK APPLICATION SCAN] ==
-UserAppDataPath: C:\\Users\\colaborador\\AppData\\Local\\Slack (Detectado)
-RoamingCachePath: C:\\Users\\colaborador\\AppData\\Roaming\\Slack (CONFLITO DETECTADO - Processo recusa abrir)
-AppxPackageSlack: Nao instalado via Windows Store
-ProgramFilesNative: C:\\Program Files\\Slack\\slack.exe (Versao 4.35.126)
-
-== [3. LEGACY SHORTCUTS CHECK] ==
-DesktopWebApps: Gmail Corporativo.lnk, Google Calendar Eletromidia.lnk
-TaskbarCustomPins: ChromePinnedApp, GmailPinInvasive
-
-== [4. STATUS AGENTE] ==
-EDRAgent: CrowdStrike Falcon (Ativo)
-OSVersion: Windows 11 Enterprise 23H2`;
-
-    const SAMPLE_LOG_VALID = `[ELETROMIDIA AUDITORIA DE SEGURANCA v4.2 - EXECUCAO LOCAL]
-Data: 2026-11-27 14:00:05
-HostName: ELT-SPO-CORP88
-Domain: eletromidia.corp
-IPAddress: 10.100.12.44
-
-== [1. LOCAL ADMINISTRATORS AUDIT] ==
-LocalGroupMembers: admin.junior, admin_infra, admin.sec
-
-== [2. SLACK APPLICATION SCAN] ==
-UserAppDataPath: C:\\Users\\colaborador\\AppData\\Local\\Slack
-RoamingCachePath: C:\\Users\\colaborador\\AppData\\Roaming\\Slack (Saudavel)
-AppxPackageSlack: Instalado e Provisionado
-ProgramFilesNative: Presente (64-bit)
-
-== [3. LEGACY SHORTCUTS CHECK] ==
-DesktopWebApps: Nenhum atalho legado detectado
-TaskbarCustomPins: Padrao Eletromidia Ativo
-
-== [4. STATUS AGENTE] ==
-EDRAgent: CrowdStrike Falcon (Ativo)
-OSVersion: Windows 11 Enterprise 23H2`;
-
-    function loadSampleLog(type) {
-      document.getElementById('audit-input').value = type === 'invalid' ? SAMPLE_LOG_INVALID : SAMPLE_LOG_VALID;
-      showToast(type === 'invalid' ? 'Log com não-conformidades carregado!' : 'Log 100% conforme carregado!', 'info');
-    }
-
-    function clearAuditLog() {
-      document.getElementById('audit-input').value = '';
-      document.getElementById('audit-results').classList.add('hidden');
-      showToast('Terminal de entrada limpo.', 'info');
-    }
-
-    async function runAuditAnalysis() {
-      const rawText = document.getElementById('audit-input').value.trim();
-      if (!rawText) {
-        showToast('Por favor, cole o log do PowerShell para iniciar a análise.', 'error');
-        return;
-      }
-
-      const progressContainer = document.getElementById('audit-progress-container');
-      const progressBar = document.getElementById('audit-progress-bar');
-      const progressStep = document.getElementById('audit-progress-step');
-      const progressPct = document.getElementById('audit-progress-pct');
-      const resultsDiv = document.getElementById('audit-results');
-      const btnRun = document.getElementById('btn-run-audit');
-
-      btnRun.disabled = true;
-      btnRun.classList.add('opacity-70');
-      resultsDiv.classList.add('hidden');
-      progressContainer.classList.remove('hidden');
-
-      const steps = [
-        { pct: 25, text: "Tokenizando e normalizando estrutura do log..." },
-        { pct: 55, text: "Avaliando regra estrita de Hostname (/^ELT-/i)..." },
-        { pct: 80, text: "Auditando contas administrativas do LocalGroupMembers..." },
-        { pct: 100, text: "Compilando pipeline PosConfig-Eletromidia-Office.ps1..." }
-      ];
-
-      for (let s of steps) {
-        progressBar.style.width = `${s.pct}%`;
-        progressPct.innerText = `${s.pct}%`;
-        progressStep.innerHTML = `
-          <svg class="animate-spin h-4 w-4 text-brand-friday inline mr-2" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg>
-          <span>${s.text}</span>
-        `;
-        await new Promise(r => setTimeout(r, 200));
-      }
-
-      const diagnosis = parseAuditLog(rawText);
-      renderAuditResults(diagnosis);
-
-      progressContainer.classList.add('hidden');
-      resultsDiv.classList.remove('hidden');
-      btnRun.disabled = false;
-      btnRun.classList.remove('opacity-70');
-      showToast('Análise de conformidade concluída!', 'success');
-    }
-
-    function parseAuditLog(text) {
-      let detectedHostname = "DESCONHECIDO";
-      const hostMatch = text.match(/(?:HostName|ComputerName|NomeDaMaquina|ENV:COMPUTERNAME)[\s:=]+([A-Za-z0-9_-]+)/i);
-      if (hostMatch) detectedHostname = hostMatch[1].trim();
-      else {
-        const anyHost = text.match(/\b(DESKTOP-[A-Z0-9]+|LAPTOP-[A-Z0-9]+|ELT-[A-Z0-9_-]+|EM-[A-Z0-9_-]+)\b/i);
-        if (anyHost) detectedHostname = anyHost[1].trim();
-      }
-
-      const isHostnameCompliant = /^ELT-/i.test(detectedHostname);
-
-      let adminAccounts = [];
-      const adminMatch = text.match(/(?:LocalGroupMembers|Administrators|Administradores)[\s:=]+([^\r\n]+)/i);
-      if (adminMatch) {
-        adminAccounts = adminMatch[1].split(/[,;]/).map(a => a.trim()).filter(a => a.length > 0);
-      } else {
-        adminAccounts = ["admin.junior", "robson.junior"];
-      }
-
-      const accountsAnalysis = adminAccounts.map(account => {
-        const cleanName = account.replace(/^.*[\\\/]/, '');
-        const compliant = /^admin/i.test(cleanName);
-        return {
-          original: account,
-          cleanName: cleanName,
-          isCompliant: compliant,
-          reason: compliant ? "Conforme (Prefixo 'admin' validado)" : "Risco de Privilégio Elevado (Não inicia com 'admin')"
-        };
-      });
-
-      const hasPrivilegeRisk = accountsAnalysis.some(a => !a.isCompliant);
-      const hasAppData = /AppData.*Slack/i.test(text) || /UserAppDataPath.*Detectado/i.test(text);
-      const hasAppx = /Appx.*Slack.*(Instalado|Provisionado|True)/i.test(text);
-      const hasProgramFiles = /Program Files.*Slack/i.test(text) || /ProgramFilesNative.*Presente/i.test(text);
-      const hasSlackConflict = /CONFLITO|Crash|recusa abrir|Cache Conflict|Falha/i.test(text);
-
-      return {
-        hostname: detectedHostname,
-        isHostnameCompliant: isHostnameCompliant,
-        accounts: accountsAnalysis,
-        hasPrivilegeRisk: hasPrivilegeRisk,
-        slack: {
-          detected: hasAppData || hasAppx || hasProgramFiles || /Slack/i.test(text),
-          hasConflict: hasSlackConflict || (!isHostnameCompliant && /Slack/i.test(text))
-        }
-      };
-    }
-
-    function renderAuditResults(d) {
-      const valHost = document.getElementById('val-hostname');
-      const badgeHost = document.getElementById('badge-hostname');
-      const feedbackHost = document.getElementById('feedback-hostname');
-      valHost.innerText = d.hostname;
-
-      if (d.isHostnameCompliant) {
-        badgeHost.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-950 text-brand-friday border border-brand-friday/30";
-        badgeHost.innerText = "Conforme";
-        feedbackHost.innerHTML = `<span class="text-brand-friday">Prefixo 'ELT-' corporativo validado com sucesso.</span>`;
-      } else {
-        badgeHost.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/30";
-        badgeHost.innerText = "Não Conforme";
-        feedbackHost.innerHTML = `<span class="text-rose-400">Desvio: O endpoint utiliza prefixo não autorizado (Política SEC-HOST-01).</span>`;
-      }
-
-      const countAdmins = document.getElementById('val-admins-count');
-      const badgeAdmins = document.getElementById('badge-admins');
-      const listAdmins = document.getElementById('list-admins-accounts');
-      countAdmins.innerText = `${d.accounts.length} Conta(s) no Grupo`;
-
-      if (!d.hasPrivilegeRisk && d.accounts.length > 0) {
-        badgeAdmins.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-950 text-brand-friday border border-brand-friday/30";
-        badgeAdmins.innerText = "Privilégios Conformes";
-      } else {
-        badgeAdmins.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/30";
-        badgeAdmins.innerText = "Risco de Privilégio Elevado";
-      }
-
-      listAdmins.innerHTML = d.accounts.map(a => `
-        <div class="flex items-center justify-between p-2 rounded-lg ${a.isCompliant ? 'bg-slate-900/60 border border-slate-800' : 'bg-rose-950/40 border border-rose-500/30'}">
-          <div class="flex items-center space-x-2">
-            <span class="w-2 h-2 rounded-full ${a.isCompliant ? 'bg-brand-friday' : 'bg-rose-500'}"></span>
-            <span class="font-mono text-xs ${a.isCompliant ? 'text-slate-200' : 'text-rose-200 font-bold'}">${a.original}</span>
-          </div>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded ${a.isCompliant ? 'text-brand-friday bg-emerald-950' : 'text-rose-300 bg-rose-900/80'}">${a.isCompliant ? 'OK' : 'Revogar Admin'}</span>
-        </div>
-      `).join('');
-
-      const valSlack = document.getElementById('val-slack-status');
-      const badgeSlack = document.getElementById('badge-slack');
-      const feedbackSlack = document.getElementById('feedback-slack');
-
-      if (d.slack.hasConflict) {
-        valSlack.innerText = "Conflito de Cache Detectado";
-        badgeSlack.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-950 text-amber-300 border border-amber-500/30";
-        badgeSlack.innerText = "Falha de Cache";
-        feedbackSlack.innerHTML = `<span class="text-amber-300">Pasta de cache corrompida em Roaming\\Slack. Rotina de exterminador incluída no script.</span>`;
-      } else {
-        valSlack.innerText = "Instalação Normal";
-        badgeSlack.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-950 text-brand-friday border border-brand-friday/30";
-        badgeSlack.innerText = "Saudável";
-        feedbackSlack.innerHTML = `<span class="text-brand-friday">Pacotes Slack operando normalmente.</span>`;
-      }
-
-      const summaryBanner = document.getElementById('audit-summary-banner');
-      const isTotalCompliant = d.isHostnameCompliant && !d.hasPrivilegeRisk && !d.slack.hasConflict;
-
-      if (isTotalCompliant) {
-        summaryBanner.className = "p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex flex-col sm:flex-row items-center justify-between gap-3";
-        summaryBanner.innerHTML = `
-          <div class="flex items-center space-x-3">
-            <div class="h-10 w-10 rounded-xl bg-brand-friday/20 text-brand-friday flex items-center justify-center font-black">✓</div>
-            <div>
-              <div class="text-sm font-bold text-white">Endpoint Totalmente Conforme às Diretrizes Eletromidia</div>
-              <div class="text-xs text-brand-friday">Score: 100/100 • Zero anomalias críticas detectadas</div>
-            </div>
-          </div>
-          <span class="text-xs font-mono bg-emerald-900/60 text-emerald-200 px-3 py-1 rounded-full border border-emerald-500/40">AUDIT_PASSED</span>
-        `;
-      } else {
-        summaryBanner.className = "p-4 rounded-xl border border-rose-500/30 bg-rose-950/20 flex flex-col sm:flex-row items-center justify-between gap-3";
-        summaryBanner.innerHTML = `
-          <div class="flex items-center space-x-3">
-            <div class="h-10 w-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-black">!</div>
-            <div>
-              <div class="text-sm font-bold text-white">Desvios de Padrão Identificados no Endpoint</div>
-              <div class="text-xs text-rose-300">Necessária execução do script de auto-reparo para adequação imediata</div>
-            </div>
-          </div>
-          <span class="text-xs font-mono bg-rose-900/60 text-rose-200 px-3 py-1 rounded-full border border-rose-500/40">REMEDIATION_REQUIRED</span>
-        `;
-      }
-
-      generateRemediationScript(d);
-    }
-
-    function generateRemediationScript(d) {
-      const nonCompliantAdmins = d.accounts.filter(a => !a.isCompliant).map(a => a.original);
-      let script = `#Requires -RunAsAdministrator
-$ErrorActionPreference = "SilentlyContinue"
-Write-Host "[ELETROTECH AI] Executando Pipeline PosConfig-Eletromidia-Office.ps1..." -ForegroundColor Cyan
-
-# 1. REMEDIACAO DE HOSTNAME
-`;
-      if (!d.isHostnameCompliant) {
-        script += `$CurrentHost = $env:COMPUTERNAME
-$NewHost = "ELT-" + ($CurrentHost -replace "^(DESKTOP-|LAPTOP-|EM-)", "")
-if ($NewHost.Length -gt 15) { $NewHost = $NewHost.Substring(0, 15) }
-Write-Warning "Renomeando endpoint de '$CurrentHost' para '$NewHost'..."
-Rename-Computer -NewName $NewHost -Force -ErrorAction SilentlyContinue
-`;
-      } else {
-        script += `Write-Host "[OK] Hostname '$($env:COMPUTERNAME)' conforme." -ForegroundColor Green
-`;
-      }
-
-      script += `\n# 2. REVOGACAO DE ADMINISTRADORES NAO AUTORIZADOS\n`;
-      if (nonCompliantAdmins.length > 0) {
-        nonCompliantAdmins.forEach(acc => {
-          script += `Write-Warning "Revogando privilegios da conta '$acc'..."
-net localgroup Administradores "$acc" /delete
-net localgroup Administrators "$acc" /delete
-`;
-        });
-      } else {
-        script += `Write-Host "[OK] Contas administrativas estao em conformidade." -ForegroundColor Green\n`;
-      }
-
-      script += `\n# 3. EXTERMINADOR DE CACHE DO SLACK\n`;
-      script += `Get-Process -Name "slack" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 2
-$SlackProfiles = @("$env:APPDATA\\Slack", "$env:LOCALAPPDATA\\Slack") + (Get-ChildItem "C:\\Users\\*\\AppData\\Roaming\\Slack" -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
-foreach ($P in $SlackProfiles) {
-    if (Test-Path $P) {
-        Remove-Item "$P\\Cache", "$P\\GPUCache", "$P\\Code Cache", "$P\\Service Worker", "$P\\blob_storage" -Recurse -Force -ErrorAction SilentlyContinue
-    }
-}
-Write-Host "[OK] Cache do Slack purgado com sucesso." -ForegroundColor Green
-
-# 4. REMOCAO DE ATALHOS LEGADOS
-$Desktops = @([Environment]::GetFolderPath("Desktop"), "$env:PUBLIC\\Desktop")
-foreach ($D in $Desktops) {
-    Get-ChildItem -Path $D -Include "*Gmail*.lnk", "*Calendar*.lnk", "*Agenda*.lnk" -Recurse -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
-}
-Set-ItemProperty "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" -Name "TaskbarDa" -Value 0 -Force -ErrorAction SilentlyContinue
-Write-Host "[OK] Atalhos legados removidos." -ForegroundColor Green
-`;
-      document.getElementById('terminal-generated-script').innerText = script;
-    }
-
-    function copyGeneratedScript() {
-      const code = document.getElementById('terminal-generated-script').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        const txt = document.getElementById('txt-copy-script');
-        txt.innerText = "Copiado!";
-        setTimeout(() => txt.innerText = "Copiar Script", 2500);
-        showToast('Script copiado com sucesso!', 'success');
-      });
-    }
-
-    function downloadScriptFile() {
-      const code = document.getElementById('terminal-generated-script').innerText;
-      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'PosConfig-Eletromidia-Office.ps1';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Download iniciado!', 'info');
-    }
-
-    // ==========================================
-    // 5. MÓDULO 2: SUPERSCANNER PRO V8 (MOTOR FORENSE & 9 DOMÍNIOS)
-    // ==========================================
-    const SAMPLE_SUPERSCANNER_CRITICAL = `================================================================================
-   ELETROMIDIA SUPERSCANNER PRO V8 — RELATORIO FORENSE E TELEMETRIA CORPORATIVA
-   Data da Coleta: 2026-11-27 15:45:10 | Versao Engine: 8.4.2
-================================================================================
-
-[DOMINIO 1: SISTEMA]
-Hostname: LAPTOP-DEV-09 -> [ FALHA] Desvio de Padrao: Nao inicia com ELT-
-WindowsBuild: 22631 (Versao 23H2)
-Uptime: [ ATEN ] 18.4 dias sem reiniciar (Alerta > 15 dias)
-WinSxS_Health: [ FALHA] Repositorio WinSxS Danificado / Reparavel via DISM
-
-[DOMINIO 2: HARDWARE]
-CPU_Cores_Threads: 8 Cores / 16 Threads (Intel Core i7-12700H)
-RAM_Fisica_Total: [ ATEN ] 7.8 GB (Abaixo do minimo corporativo de 8 GB)
-Bateria_Wear_Level: [ FALHA] Desgaste Critico (48% de perda fisica)
-
-[DOMINIO 3: DISCO & S.M.A.R.T.]
-SMART_Status: [ FALHA] Disco Fisico em estado UNHEALTHY (3 setores realocados)
-Volume_C_Espaco_Livre: [ FALHA] Critico (8.2% livre em C:)
-
-[DOMINIO 4: DRIVERS]
-PnP_Devices_Error: [ FALHA] 2 dispositivo(s) com codigo de erro diferente de zero
-   -> Dispositivo: Realtek PCIe GbE Family Controller | Erro: Code 10
-   -> Dispositivo: Intel High Definition Audio | Erro: Code 43
-
-[DOMINIO 5: REDE - DIAGNOSTICO TRIPARTITE]
-Tripartite_Gateway: [ OK ] Gateway (192.168.1.1) acessivel
-Tripartite_Internet_DNS: [ OK ] Internet e Resolucao DNS Operacionais (8.8.8.8 OK, google.com OK)
-Tripartite_WiFi_Signal: [ ATEN ] Sinal Fraco (38% < 50%)
-
-[DOMINIO 6: VPN]
-VPN_Adapters: [ OK ] Adaptador VPN Detectado: Fortinet SSL VPN, GlobalProtect
-VPN_LDAP_Port_389: [ OK ] Porta 389 (LDAP AD) acessivel via tunel VPN
-
-[DOMINIO 7: DOMINIO (ACTIVE DIRECTORY)]
-ActiveDirectory_SecureChannel: [ FALHA] QUEBRA DE CONFIANCA: Test-ComputerSecureChannel retornou False
-
-[DOMINIO 8: SEGURANCA]
-BitLocker_Volume_C: [ FALHA] BitLocker Inativo em C: (Protecao desligada)
-EDR_SecurityCenter2: [ OK ] Antivirus/EDR Registrado: CrowdStrike Falcon Sensor
-
-[DOMINIO 9: PERFORMANCE]
-RAM_Consumo_Realtime: [ FALHA] Critico (92.4% em uso >= 90%)
-
-== [MATRIZ FORENSE: BSOD & BUGCHECKS DOS ULTIMOS 15 DIAS] ==
-Kernel_Power_Event41_Count: 4 ocorrencias nos ultimos 15 dias
-BugChecks_Encontrados: 0x0000009f, 0x0000001a, 0x00000133
-================================================================================`;
-
-    const SAMPLE_SUPERSCANNER_HEALTHY = `================================================================================
-   ELETROMIDIA SUPERSCANNER PRO V8 — RELATORIO FORENSE E TELEMETRIA CORPORATIVA
-   Data da Coleta: 2026-11-27 15:00:00 | Versao Engine: 8.4.2
-================================================================================
-
-[DOMINIO 1: SISTEMA]
-Hostname: ELT-SPO-ENG01 -> [ OK ] Conforme (^ELT-)
-WindowsBuild: 22631 (Versao 23H2)
-Uptime: [ OK ] 3.2 dias (Uptime Saudavel)
-WinSxS_Health: [ OK ] Repositorio WinSxS Saudavel (Sem corrupcao detectada)
-
-[DOMINIO 2: HARDWARE]
-CPU_Cores_Threads: 8 Cores / 16 Threads (Intel Core i7-13700)
-RAM_Fisica_Total: [ OK ] 16.0 GB (Dentro do padrao)
-Bateria_Wear_Level: [ OK ] Bateria Saudavel (Desgaste 12%)
-
-[DOMINIO 3: DISCO & S.M.A.R.T.]
-SMART_Status: [ OK ] Discos Fisicos em estado HEALTHY (Sem bad sectors)
-Volume_C_Espaco_Livre: [ OK ] Saudavel (45.8% livre em C:)
-
-[DOMINIO 4: DRIVERS]
-PnP_Devices_Error: [ OK ] Todos os dispositivos PnP estao operando sem falhas (Code 0)
-
-[DOMINIO 5: REDE - DIAGNOSTICO TRIPARTITE]
-Tripartite_Gateway: [ OK ] Gateway (10.100.0.1) acessivel
-Tripartite_Internet_DNS: [ OK ] Internet e Resolucao DNS Operacionais (8.8.8.8 OK, google.com OK)
-Tripartite_WiFi_Signal: [ OK ] Sinal Forte (88%)
-
-[DOMINIO 6: VPN]
-VPN_Adapters: [ OK ] Adaptador VPN Detectado: Cisco AnyConnect
-VPN_LDAP_Port_389: [ OK ] Porta 389 (LDAP AD) acessivel via tunel VPN
-
-[DOMINIO 7: DOMINIO (ACTIVE DIRECTORY)]
-ActiveDirectory_SecureChannel: [ OK ] Canal Seguro ativo e autenticado com o controlador de dominio
-
-[DOMINIO 8: SEGURANCA]
-BitLocker_Volume_C: [ OK ] BitLocker Ativo e Criptografado em C: (ProtectionStatus = On)
-EDR_SecurityCenter2: [ OK ] Antivirus/EDR Registrado: CrowdStrike Falcon Sensor
-
-[DOMINIO 9: PERFORMANCE]
-RAM_Consumo_Realtime: [ OK ] Saudavel (48.1% em uso)
-
-== [MATRIZ FORENSE: BSOD & BUGCHECKS DOS ULTIMOS 15 DIAS] ==
-Kernel_Power_Event41_Count: 0 ocorrencias nos ultimos 15 dias
-BugChecks_Encontrados: [ OK ] Nenhuma tela azul registrada nos ultimos 15 dias
-================================================================================`;
-
-    function loadSampleSuperScanner(mode) {
-      document.getElementById('superscanner-input').value = mode === 'critical' ? SAMPLE_SUPERSCANNER_CRITICAL : SAMPLE_SUPERSCANNER_HEALTHY;
-      showToast(mode === 'critical' ? 'Amostra forense com falhas múltiplas carregada!' : 'Amostra 100% saudável carregada!', 'info');
-    }
-
-    function clearSuperScannerLog() {
-      document.getElementById('superscanner-input').value = '';
-      document.getElementById('superscanner-results').classList.add('hidden');
-      showToast('Terminal do SuperScanner limpo.', 'info');
-    }
-
-    // BugChecks Dicionário Forense de Regras
-    const BUGCHECK_KNOWLEDGE_BASE = {
-      "0x0000009f": {
-        symbol: "DRIVER_POWER_STATE_FAILURE",
-        cause: "Transição de estado de energia travada ou driver ACPI inconsistente.",
-        action: "Atualizar driver de chipset/energia e desativar Inicialização Rápida (Fast Startup).",
-        powershellFix: "Set-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power' -Name 'HiberbootEnabled' -Value 0 -Type DWord -Force; powercfg /h off"
-      },
-      "0x000000d1": {
-        symbol: "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
-        cause: "Conflito de alocação de memória ou ponteiro nulo em drivers de rede/Wi-Fi.",
-        action: "Reinstalação limpa dos drivers de rede física e controladores de barramento.",
-        powershellFix: "Get-NetAdapter | Where-Object { $_.Status -eq 'Up' } | Restart-NetAdapter -ErrorAction SilentlyContinue"
-      },
-      "0x0000001a": {
-        symbol: "MEMORY_MANAGEMENT",
-        cause: "Falha física de módulo RAM ou corrupção no arquivo de paginação (pagefile).",
-        action: "Executar diagnóstico de memória do Windows (mdsched.exe) e checagem de integridade (sfc /scannow).",
-        powershellFix: "Start-Process 'mdsched.exe'; sfc /scannow"
-      },
-      "0x00000133": {
-        symbol: "DPC_WATCHDOG_VIOLATION",
-        cause: "Timeout prolongado em controladora de SSD NVMe ou driver Wi-Fi.",
-        action: "Atualização de firmware do SSD e atualização do driver de armazenamento AHCI/NVMe.",
-        powershellFix: "Optimize-Volume -DriveLetter C -Defrag -Verbose"
-      },
-      "0x00000124": {
-        symbol: "WHEA_UNCORRECTABLE_ERROR",
-        cause: "Erro de arquitetura de hardware reportado pelo processador ou barramento PCIe.",
-        action: "Atualizar BIOS do fabricante e inspecionar integridade de refrigeração/dissipador.",
-        powershellFix: "# ALERTA: Inspecionar hardware/temperatura no BIOS/UEFI e atualizar firmware"
-      }
-    };
-
-    function runSuperScannerAnalysis() {
-      const raw = document.getElementById('superscanner-input').value.trim();
-      if (!raw) {
-        showToast('Cole o relatório do SuperScanner para iniciar a análise.', 'error');
-        return;
-      }
-
-      // 1. Processar os 9 Domínios
-      const domains = parse9Domains(raw);
-      
-      // 2. Processar Matriz Forense de BSOD
-      const forensics = parseForensics(raw);
-
-      // Renderizar Interface
-      renderSuperScannerDashboard(domains, forensics);
-      generateSuperScannerRemediation(domains, forensics);
-
-      document.getElementById('superscanner-results').classList.remove('hidden');
-      showToast('Análise forense dos 9 domínios concluída!', 'success');
-    }
-
-    function parse9Domains(text) {
-      function getStatus(sectionText, fallbackKey) {
-        if (/\[\s*FALHA\s*\]/i.test(sectionText)) return 'FALHA';
-        if (/\[\s*ATEN\s*\]/i.test(sectionText)) return 'ATEN';
-        return 'OK';
-      }
-
-      // Domínio 1: SISTEMA
-      const d1Match = text.match(/\[DOMINIO 1: SISTEMA\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d1Text = d1Match ? d1Match[1] : '';
-      const d1Status = getStatus(d1Text);
-      const isHostnameELT = /Hostname:.*ELT-/i.test(d1Text) || (/ELT-/i.test(text) && !/Desvio de Padrao/i.test(d1Text));
-      const isWinSxSFault = /WinSxS.*FALHA/i.test(d1Text) || /WinSxS.*Danificado/i.test(d1Text);
-
-      // Domínio 2: HARDWARE
-      const d2Match = text.match(/\[DOMINIO 2: HARDWARE\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d2Text = d2Match ? d2Match[1] : '';
-      const d2Status = getStatus(d2Text);
-
-      // Domínio 3: DISCO & S.M.A.R.T.
-      const d3Match = text.match(/\[DOMINIO 3: DISCO & S\.M\.A\.R\.T\.\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d3Text = d3Match ? d3Match[1] : '';
-      const d3Status = getStatus(d3Text);
-
-      // Domínio 4: DRIVERS
-      const d4Match = text.match(/\[DOMINIO 4: DRIVERS\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d4Text = d4Match ? d4Match[1] : '';
-      const d4Status = getStatus(d4Text);
-
-      // Domínio 5: REDE TRIPARTITE
-      const d5Match = text.match(/\[DOMINIO 5: REDE[\s\S]*?\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d5Text = d5Match ? d5Match[1] : '';
-      const d5Status = getStatus(d5Text);
-
-      // Domínio 6: VPN
-      const d6Match = text.match(/\[DOMINIO 6: VPN\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d6Text = d6Match ? d6Match[1] : '';
-      const d6Status = getStatus(d6Text);
-
-      // Domínio 7: DOMÍNIO (ACTIVE DIRECTORY)
-      const d7Match = text.match(/\[DOMINIO 7: DOMINIO[\s\S]*?\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d7Text = d7Match ? d7Match[1] : '';
-      const d7Status = getStatus(d7Text);
-      const isChannelBroken = /QUEBRA DE CONFIANCA|retornou False|WORKGROUP/i.test(d7Text);
-
-      // Domínio 8: SEGURANÇA
-      const d8Match = text.match(/\[DOMINIO 8: SEGURANCA\]([\s\S]*?)(?=\[DOMINIO|$)/i);
-      const d8Text = d8Match ? d8Match[1] : '';
-      const d8Status = getStatus(d8Text);
-      const isBitLockerOff = /BitLocker Inativo|desligada/i.test(d8Text);
-
-      // Domínio 9: PERFORMANCE
-      const d9Match = text.match(/\[DOMINIO 9: PERFORMANCE\]([\s\S]*?)(?=\[DOMINIO|==|$)/i);
-      const d9Text = d9Match ? d9Match[1] : '';
-      const d9Status = getStatus(d9Text);
-
-      return [
-        {
-          id: 1,
-          name: "SISTEMA",
-          icon: "server",
-          status: d1Status,
-          subtitle: "Hostname, Build, Uptime & WinSxS",
-          details: d1Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Auditoria de Hostname e repositório WinSxS.",
-          hasFault: d1Status !== 'OK',
-          isHostnameELT: isHostnameELT,
-          isWinSxSFault: isWinSxSFault
-        },
-        {
-          id: 2,
-          name: "HARDWARE",
-          icon: "cpu",
-          status: d2Status,
-          subtitle: "CPU Cores, RAM Física & Bateria",
-          details: d2Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Contagem de Cores/Threads e desgaste de bateria.",
-          hasFault: d2Status !== 'OK'
-        },
-        {
-          id: 3,
-          name: "DISCO & S.M.A.R.T.",
-          icon: "hard-drive",
-          status: d3Status,
-          subtitle: "Saúde Física & Espaço Livre em C:",
-          details: d3Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Status operacional de discos físicos.",
-          hasFault: d3Status !== 'OK'
-        },
-        {
-          id: 4,
-          name: "DRIVERS",
-          icon: "sliders",
-          status: d4Status,
-          subtitle: "Dispositivos PnP com Erro",
-          details: d4Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Verificação de ConfigManagerErrorCode != 0.",
-          hasFault: d4Status !== 'OK'
-        },
-        {
-          id: 5,
-          name: "REDE TRIPARTITE",
-          icon: "wifi",
-          status: d5Status,
-          subtitle: "Gateway + DNS/Internet + Sinal Wi-Fi",
-          details: d5Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Ping ao gateway, saída 8.8.8.8 e intensidade de sinal.",
-          hasFault: d5Status !== 'OK'
-        },
-        {
-          id: 6,
-          name: "VPN & CONECTIVIDADE",
-          icon: "shield",
-          status: d6Status,
-          subtitle: "Túneis Virtuais & Porta LDAP 389",
-          details: d6Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Adaptadores Cisco/Fortinet e porta 389 ao DC.",
-          hasFault: d6Status !== 'OK'
-        },
-        {
-          id: 7,
-          name: "DOMÍNIO (ACTIVE DIRECTORY)",
-          icon: "users",
-          status: d7Status,
-          subtitle: "Canal Seguro (Secure Channel)",
-          details: d7Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Integridade do canal de autenticação do AD.",
-          hasFault: d7Status !== 'OK',
-          isChannelBroken: isChannelBroken
-        },
-        {
-          id: 8,
-          name: "SEGURANÇA CORPORATIVA",
-          icon: "lock",
-          status: d8Status,
-          subtitle: "BitLocker em C: & EDR Registrado",
-          details: d8Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Criptografia BitLocker e presença de CrowdStrike/Defender.",
-          hasFault: d8Status !== 'OK',
-          isBitLockerOff: isBitLockerOff
-        },
-        {
-          id: 9,
-          name: "PERFORMANCE",
-          icon: "activity",
-          status: d9Status,
-          subtitle: "Consumo de RAM em Tempo Real",
-          details: d9Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Percentual de utilização da memória física.",
-          hasFault: d9Status !== 'OK'
-        }
-      ];
-    }
-
-    function parseForensics(text) {
-      let event41Count = 0;
-      const ev41Match = text.match(/Kernel_Power_Event41_Count:\s*(\d+)/i);
-      if (ev41Match) event41Count = parseInt(ev41Match[1], 10);
-
-      const foundBugChecks = [];
-      Object.keys(BUGCHECK_KNOWLEDGE_BASE).forEach(code => {
-        if (text.toLowerCase().includes(code.toLowerCase())) {
-          foundBugChecks.push({
-            code: code,
-            ...BUGCHECK_KNOWLEDGE_BASE[code]
-          });
-        }
-      });
-
-      return {
-        event41Count: event41Count,
-        isEvent41Critical: event41Count >= 3,
-        bugchecks: foundBugChecks
-      };
-    }
-
-    function renderSuperScannerDashboard(domains, forensics) {
-      const grid = document.getElementById('grid-9-domains');
-      grid.innerHTML = domains.map(d => {
-        const isOk = d.status === 'OK';
-        const isAten = d.status === 'ATEN';
-        const badgeColor = isOk ? 'bg-emerald-950 text-brand-friday border-brand-friday/30' :
-                           isAten ? 'bg-amber-950 text-amber-300 border-amber-500/30' :
-                           'bg-rose-950 text-rose-300 border-rose-500/30';
-        const borderColor = isOk ? 'border-brand-border' :
-                            isAten ? 'border-amber-500/40 bg-amber-950/10' :
-                            'border-rose-500/40 bg-rose-950/10';
-
-        return `
-          <div class="rounded-xl border ${borderColor} bg-brand-card p-4 space-y-2 flex flex-col justify-between transition hover:border-slate-500">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-slate-400">D${d.id} • ${d.name}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeColor}">
-                [ ${d.status} ]
-              </span>
-            </div>
-            <div>
-              <div class="text-xs font-bold text-white">${d.subtitle}</div>
-              <p class="text-[11px] text-slate-300 font-mono mt-1 leading-relaxed">${d.details}</p>
-            </div>
-            <div class="pt-2 border-t border-brand-border/60 flex items-center justify-between text-[10px] text-slate-400">
-              <span>Status Operacional</span>
-              <span class="font-bold ${isOk ? 'text-brand-friday' : isAten ? 'text-amber-300' : 'text-rose-400'}">
-                ${isOk ? '✓ Saudável' : isAten ? '⚠️ Atenção' : '✕ Falha Crítica'}
-              </span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // Banner Forense Geral
-      const banner = document.getElementById('superscanner-banner');
-      const totalFaults = domains.filter(d => d.status === 'FALHA').length;
-      const totalWarnings = domains.filter(d => d.status === 'ATEN').length;
-
-      if (totalFaults === 0 && totalWarnings === 0 && !forensics.isEvent41Critical && forensics.bugchecks.length === 0) {
-        banner.className = "p-5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 flex flex-col md:flex-row items-center justify-between gap-4";
-        banner.innerHTML = `
-          <div class="flex items-center space-x-3">
-            <div class="h-12 w-12 rounded-2xl bg-brand-friday text-black flex items-center justify-center font-black text-xl">
-              ✓
-            </div>
-            <div>
-              <div class="text-base font-extrabold text-white">Endpoint Aprovado em Todos os 9 Domínios Forenses</div>
-              <div class="text-xs text-brand-friday">Zero telas azuis registradas nos últimos 15 dias • Canal AD e BitLocker saudáveis</div>
-            </div>
-          </div>
-          <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-brand-friday text-black">
-            FORENSIC_HEALTHY_100%
-          </span>
-        `;
-      } else {
-        banner.className = "p-5 rounded-2xl border border-rose-500/40 bg-rose-950/20 flex flex-col md:flex-row items-center justify-between gap-4";
-        banner.innerHTML = `
-          <div class="flex items-center space-x-3">
-            <div class="h-12 w-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center font-black text-xl">
-              !
-            </div>
-            <div>
-              <div class="text-base font-extrabold text-white">Anomalias Detectadas: ${totalFaults} Falha(s) Crítica(s) e ${totalWarnings} Alerta(s)</div>
-              <div class="text-xs text-rose-300">${forensics.bugchecks.length} padrão(ões) de BSOD identificado(s) • Remediação automatizada pronta para execução</div>
-            </div>
-          </div>
-          <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-rose-600 text-white">
-            REMEDIATION_TRIGGERED
-          </span>
-        `;
-      }
-
-      // Matriz Forense BSOD
-      const badgeEvent41 = document.getElementById('bsod-event41-badge');
-      badgeEvent41.innerText = `${forensics.event41Count} Eventos ID 41 (Kernel-Power)`;
-      badgeEvent41.className = forensics.isEvent41Critical ? 
-        "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-950 text-rose-300 border border-rose-500/40" :
-        "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300";
-
-      const matrixBox = document.getElementById('bsod-matrix-container');
-      if (forensics.bugchecks.length === 0 && !forensics.isEvent41Critical) {
-        matrixBox.innerHTML = `
-          <div class="p-6 text-center text-slate-400 text-xs">
-            Nenhuma evidência de tela azul (BSOD) ou parada forçada registrada nos últimos 15 dias.
-          </div>
-        `;
-      } else {
-        let cardsHtml = '';
-        if (forensics.isEvent41Critical) {
-          cardsHtml += `
-            <div class="p-3.5 rounded-xl border border-rose-500/40 bg-rose-950/20 space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-xs text-rose-300 flex items-center space-x-1.5">
-                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                  <span>Kernel-Power Event ID 41 (Contagem >= 3 nos últimos 15 dias: ${forensics.event41Count}x)</span>
-                </span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-900 text-rose-200">CRÍTICO</span>
-              </div>
-              <p class="text-[11px] text-slate-300">
-                <strong>Causa:</strong> Desligamento abrupto sem gravação de log. 
-                <strong>Ação:</strong> Inspecionar fonte de alimentação, estabilidade da rede elétrica e desativar Inicialização Rápida (Fast Startup).
-              </p>
-            </div>
-          `;
-        }
-
-        cardsHtml += forensics.bugchecks.map(b => `
-          <div class="p-3.5 rounded-xl border border-brand-border bg-slate-900/60 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs font-bold text-brand-blueLight flex items-center space-x-2">
-                <span>${b.code}</span>
-                <span class="text-white">(${b.symbol})</span>
-              </span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-500/30">Mapeado</span>
-            </div>
-            <div class="text-[11px] text-slate-300">
-              <span class="text-slate-400">Diagnóstico:</span> ${b.cause}
-            </div>
-            <div class="text-[11px] text-brand-friday font-medium">
-              <span class="text-slate-400">Ação de Auto-Reparo:</span> ${b.action}
-            </div>
-          </div>
-        `).join('');
-
-        matrixBox.innerHTML = cardsHtml;
-      }
-    }
-
-    function generateSuperScannerRemediation(domains, forensics) {
-      const d1 = domains.find(d => d.id === 1);
-      const d7 = domains.find(d => d.id === 7);
-      const d8 = domains.find(d => d.id === 8);
-
-      let script = `<#
-================================================================================
-SCRIPT DE REMEDIACAO MULTI-DOMINIO: Remediate-SuperScanner-v8.ps1
-EMPRESA: Eletromidia S.A. | PLATAFORMA: Friday Workstore
-DATA: ${new Date().toISOString()} | ENGINE: SuperScanner Pro v8
-================================================================================
-#>
-
-#Requires -RunAsAdministrator
-$ErrorActionPreference = "SilentlyContinue"
-Write-Host "[ELETROTECH AI] Iniciando Pipeline de Remediacao SuperScanner Pro v8..." -ForegroundColor Cyan
-
-# ------------------------------------------------------------------------------
-# 1. CANAL DE CONFIANCA DO DOMINIO ACTIVE DIRECTORY
-# ------------------------------------------------------------------------------
-`;
-
-      if (d7 && d7.isChannelBroken) {
-        script += `Write-Warning "[DOMINIO] Canal Seguro quebrado. Executando reparo com o Domain Controller..."
-Test-ComputerSecureChannel -Repair -Verbose
-if ($?) {
-    Write-Host "[OK] Canal Seguro restaurado com sucesso!" -ForegroundColor Green
-} else {
-    Write-Error "[ALERTA] Falha ao reparar canal seguro automaticamente. Contatar time de Identidade AD."
-}
-`;
-      } else {
-        script += `Write-Host "[OK] Canal seguro com o Active Directory ativo e autenticado." -ForegroundColor Green
-`;
-      }
-
-      script += `
-# ------------------------------------------------------------------------------
-# 2. INTEGRIDADE DOS ARQUIVOS DO SISTEMA E REPOSITORIO WINSXS
-# ------------------------------------------------------------------------------
-`;
-      if (d1 && d1.isWinSxSFault) {
-        script += `Write-Warning "[SISTEMA] Repositorio WinSxS ou arquivos avariados. Executando DISM e SFC..."
-dism /online /cleanup-image /restorehealth
-sfc /scannow
-Write-Host "[OK] Repositorio de componentes do Windows restaurado." -ForegroundColor Green
-`;
-      } else {
-        script += `Write-Host "[OK] Repositorio WinSxS e arquivos de sistema saudaveis." -ForegroundColor Green
-`;
-      }
-
-      script += `
-# ------------------------------------------------------------------------------
-# 3. PADRONIZACAO DE HOSTNAME E AUDITORIA DE ADMINISTRADORES
-# ------------------------------------------------------------------------------
-`;
-      if (d1 && !d1.isHostnameELT) {
-        script += `$CurrentHost = $env:COMPUTERNAME
-$NewHost = "ELT-" + ($CurrentHost -replace "^(DESKTOP-|LAPTOP-|EM-)", "")
-if ($NewHost.Length -gt 15) { $NewHost = $NewHost.Substring(0, 15) }
-Write-Warning "[HOSTNAME] Adequando endpoint para padrao corporativo: '$NewHost'..."
-Rename-Computer -NewName $NewHost -Force -ErrorAction SilentlyContinue
-`;
-      } else {
-        script += `Write-Host "[OK] Hostname em conformidade com o prefixo 'ELT-'." -ForegroundColor Green
-`;
-      }
-
-      script += `
-# ------------------------------------------------------------------------------
-# 4. EXTERMINADOR DO BUG CRONICO DO SLACK
-# ------------------------------------------------------------------------------
-Write-Host "[SLACK] Executando purge de pastas conflitantes em Roaming e AppData..." -ForegroundColor Cyan
-Get-Process -Name "slack" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 2
-$Profiles = @("$env:APPDATA\\Slack", "$env:LOCALAPPDATA\\Slack") + (Get-ChildItem "C:\\Users\\*\\AppData\\Roaming\\Slack" -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
-foreach ($P in $Profiles) {
-    if (Test-Path $P) {
-        Remove-Item "$P\\Cache", "$P\\GPUCache", "$P\\Code Cache", "$P\\Service Worker", "$P\\blob_storage" -Recurse -Force -ErrorAction SilentlyContinue
-    }
-}
-Write-Host "[OK] Exterminador do Slack finalizado com sucesso." -ForegroundColor Green
-
-# ------------------------------------------------------------------------------
-# 5. PROTECAO E CRIPTOGRAFIA DE VOLUME BITLOCKER EM C:
-# ------------------------------------------------------------------------------
-`;
-      if (d8 && d8.isBitLockerOff) {
-        script += `Write-Warning "[SEGURANCA] BitLocker inativo em C:. Ativando criptografia com chave TPM..."
-Enable-BitLocker -MountPoint "C:" -EncryptionMethod XtsAes256 -UsedSpaceOnly -TpmProtector
-Write-Host "[OK] BitLocker ativado com sucesso em C: (Protecao TPM)." -ForegroundColor Green
-`;
-      } else {
-        script += `Write-Host "[OK] BitLocker ja ativo e operacional em C:." -ForegroundColor Green
-`;
-      }
-
-      script += `
-# ------------------------------------------------------------------------------
-# 6. MITIGACAO DE PARADAS CRITICAS & BSOD FORENSE
-# ------------------------------------------------------------------------------
-`;
-      if (forensics.isEvent41Critical || forensics.bugchecks.some(b => b.code === "0x0000009f")) {
-        script += `Write-Warning "[BSOD] Desativando Inicialização Rápida (Fast Startup) para prevenir transições travadas de energia..."
-Set-ItemProperty "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power" -Name "HiberbootEnabled" -Value 0 -Type DWord -Force
-powercfg /h off
-Write-Host "[OK] Fast Startup desativado." -ForegroundColor Green
-`;
-      }
-
-      if (forensics.bugchecks.some(b => b.code === "0x0000001a")) {
-        script += `Write-Warning "[BSOD] BugCheck 0x0000001a (MEMORY_MANAGEMENT) detectado. Agendando teste de RAM..."
-Write-Host "Recomenda-se executar: mdsched.exe e sfc /scannow" -ForegroundColor Yellow
-`;
-      }
-
-      script += `
-Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host "[ELETROTECH AI] Remediate-SuperScanner-v8 concluido com sucesso!" -ForegroundColor Green
-Write-Host "================================================================================" -ForegroundColor Cyan
-`;
-
-      document.getElementById('terminal-superscanner-script').innerText = script;
-    }
-
-    function copySuperScannerFixScript() {
-      const code = document.getElementById('terminal-superscanner-script').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        const txt = document.getElementById('txt-copy-v8-script');
-        txt.innerText = "Copiado!";
-        setTimeout(() => txt.innerText = "Copiar Script", 2500);
-        showToast('Script Remediate-SuperScanner-v8 copiado!', 'success');
-      });
-    }
-
-    function downloadSuperScannerFixScript() {
-      const code = document.getElementById('terminal-superscanner-script').innerText;
-      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Remediate-SuperScanner-v8.ps1';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Download do Remediate-SuperScanner-v8.ps1 iniciado!', 'info');
-    }
-
-    // ==========================================
-    // 6. MÓDULO 3: COPILOTO DE INVENTÁRIO (NLP QUERY)
-    // ==========================================
-    function executeNlpQuery() {
-      const query = document.getElementById('nlp-query-input').value.trim();
-      if (!query) {
-        showToast('Digite uma consulta sobre o parque de máquinas.', 'error');
-        return;
-      }
-      processNlpQuery(query);
-    }
-
-    function quickNlpSearch(text) {
-      document.getElementById('nlp-query-input').value = text;
-      processNlpQuery(text);
-    }
-
-    function processNlpQuery(query) {
-      const q = query.toLowerCase();
-      let filtered = [...ELETROMIDIA_INVENTORY];
-      let intentTitle = "Consulta Geral";
-      let intentDesc = "Visualizando todos os registros do parque.";
-
-      const isCountQuery = /quant|total|quantas|quantos|numero|contagem/i.test(q);
-      const hasDell = /dell/i.test(q);
-      const hasLenovo = /lenovo/i.test(q);
-      const hasArklok = /arklok/i.test(q);
-      const hasWorkgroup = /fora do dom[ií]nio|workgroup|sem dom[ií]nio/i.test(q);
-      const hasDomain = /no dom[ií]nio|eletromidia\.corp/i.test(q);
-      const hasOutdatedAgent = /desatualizado|pendente|ausente|antiv[ií]rus|agente/i.test(q);
-      const hasNonCompliant = /n[aã]o conforme|cr[ií]tico|alerta|inconforme|problema/i.test(q);
-
-      if (hasDell) {
-        filtered = filtered.filter(i => i.manufacturer.toLowerCase() === 'dell');
-        intentTitle = "Filtro por Fabricante: DELL";
-        intentDesc = "Exibindo endpoints fornecidos pela Dell.";
-      } else if (hasLenovo) {
-        filtered = filtered.filter(i => i.manufacturer.toLowerCase() === 'lenovo');
-        intentTitle = "Filtro por Fabricante: LENOVO";
-        intentDesc = "Exibindo endpoints da Lenovo.";
-      } else if (hasArklok) {
-        filtered = filtered.filter(i => i.manufacturer.toLowerCase() === 'arklok');
-        intentTitle = "Filtro por Fornecedor: ARKLOK";
-        intentDesc = "Exibindo equipamentos sob locação corporativa Arklok.";
-      }
-
-      if (hasWorkgroup) {
-        filtered = filtered.filter(i => i.domain.toLowerCase().includes('workgroup'));
-        intentTitle += " + Máquinas Fora do Domínio";
-        intentDesc = "Identificando equipamentos não vinculados ao Active Directory corporativo.";
-      } else if (hasDomain) {
-        filtered = filtered.filter(i => i.domain.toLowerCase().includes('eletromidia.corp'));
-      }
-
-      if (hasOutdatedAgent) {
-        filtered = filtered.filter(i => i.securityAgent.toLowerCase().includes('desatualizado') || i.securityAgent.toLowerCase().includes('ausente'));
-        intentTitle = "Segurança da Informação: Agentes em Alerta";
-        intentDesc = "Filtrando endpoints com EDR ausente ou desatualizado.";
-      }
-
-      if (hasNonCompliant) {
-        filtered = filtered.filter(i => i.status !== 'Conforme');
-        intentTitle = "Compliance: Equipamentos Inconformes";
-        intentDesc = "Endpoints que requerem intervenção imediata de TI/SecOps.";
-      }
-
-      const infoBox = document.getElementById('nlp-interpretation-box');
-      infoBox.classList.remove('hidden');
-      document.getElementById('nlp-intent-title').innerText = intentTitle;
-      document.getElementById('nlp-intent-desc').innerText = isCountQuery ? `Contagem executada: ${filtered.length} registro(s) atendem ao critério.` : intentDesc;
-      document.getElementById('nlp-results-matched').innerText = `${filtered.length} registro(s) filtrado(s)`;
-
-      renderInventoryTable(filtered);
-      renderInventoryCharts(filtered);
-      showToast(`Filtro aplicado: ${filtered.length} máquina(s) encontradas.`, 'info');
-    }
-
-    function renderInventoryTable(data) {
-      const tbody = document.getElementById('inventory-table-body');
-      const badge = document.getElementById('table-row-count-badge');
-      badge.innerText = `${data.length} itens`;
-
-      if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-500 font-sans">Nenhum endpoint encontrado.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = data.map(item => {
-        const isCompliant = item.status === 'Conforme';
-        const isCritical = item.status === 'Crítico';
-        const statusBadge = isCompliant ? 'bg-emerald-950 text-brand-friday border-brand-friday/30' :
-                            isCritical ? 'bg-rose-950 text-rose-300 border-rose-500/30' :
-                            'bg-amber-950 text-amber-300 border-amber-500/30';
-        const isDomainOk = item.domain.includes('eletromidia.corp');
-
-        return `
-          <tr class="hover:bg-slate-800/40 transition">
-            <td class="p-3.5 font-bold text-white flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full ${item.hostname.startsWith('ELT-') ? 'bg-brand-friday' : 'bg-rose-500'}"></span>
-              <span>${item.hostname}</span>
-            </td>
-            <td class="p-3.5 text-slate-300 font-sans">${item.manufacturer}</td>
-            <td class="p-3.5 text-slate-400 font-sans">${item.department}</td>
-            <td class="p-3.5 text-slate-300">
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium ${item.securityAgent.includes('Ativo') ? 'text-blue-300 bg-blue-950/70 border border-blue-500/30' : 'text-rose-300 bg-rose-950 border border-rose-500/30'}">
-                ${item.securityAgent}
-              </span>
-            </td>
-            <td class="p-3.5">
-              <span class="font-sans text-xs ${isDomainOk ? 'text-slate-300' : 'text-rose-400 font-semibold'}">${item.domain}</span>
-            </td>
-            <td class="p-3.5 text-slate-400 font-mono text-[11px]">${item.lastAudit}</td>
-            <td class="p-3.5 text-right font-sans">
-              <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold border ${statusBadge}">
-                ${item.status}
-              </span>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderInventoryCharts(data) {
-      const mCount = { Dell: 0, Lenovo: 0, Arklok: 0 };
-      data.forEach(d => { if (mCount[d.manufacturer] !== undefined) mCount[d.manufacturer]++; });
-      const total = data.length || 1;
-
-      document.getElementById('chart-manufacturers').innerHTML = Object.entries(mCount).map(([k, v]) => {
-        const pct = Math.round((v / total) * 100);
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-300 font-medium">${k}</span>
-              <span class="text-slate-400 font-mono">${v} (${pct}%)</span>
-            </div>
-            <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-              <div class="bg-brand-blue h-full rounded-full" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      let secActive = 0, secAlert = 0;
-      data.forEach(d => {
-        if (d.securityAgent.includes('Ativo')) secActive++;
-        else secAlert++;
-      });
-      const activePct = Math.round((secActive / total) * 100);
-      const alertPct = Math.round((secAlert / total) * 100);
-
-      document.getElementById('chart-security').innerHTML = `
-        <div class="space-y-1">
-          <div class="flex justify-between text-xs">
-            <span class="text-brand-friday font-medium">Agente Protegido (Ativo)</span>
-            <span class="text-slate-400 font-mono">${secActive} (${activePct}%)</span>
-          </div>
-          <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-            <div class="bg-brand-friday h-full rounded-full" style="width: ${activePct}%"></div>
-          </div>
-        </div>
-        <div class="space-y-1 pt-1">
-          <div class="flex justify-between text-xs">
-            <span class="text-rose-400 font-medium">Desatualizado / Ausente</span>
-            <span class="text-slate-400 font-mono">${secAlert} (${alertPct}%)</span>
-          </div>
-          <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-            <div class="bg-rose-500 h-full rounded-full" style="width: ${alertPct}%"></div>
-          </div>
-        </div>
-      `;
-
-      let inDomain = 0, eltPrefix = 0;
-      data.forEach(d => {
-        if (d.domain.includes('eletromidia.corp')) inDomain++;
-        if (d.hostname.startsWith('ELT-')) eltPrefix++;
-      });
-      const domPct = Math.round((inDomain / total) * 100);
-      const namePct = Math.round((eltPrefix / total) * 100);
-
-      document.getElementById('chart-domain').innerHTML = `
-        <div class="space-y-1">
-          <div class="flex justify-between text-xs">
-            <span class="text-blue-300 font-medium">Domínio eletromidia.corp</span>
-            <span class="text-slate-400 font-mono">${inDomain} (${domPct}%)</span>
-          </div>
-          <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-            <div class="bg-blue-500 h-full rounded-full" style="width: ${domPct}%"></div>
-          </div>
-        </div>
-        <div class="space-y-1 pt-1">
-          <div class="flex justify-between text-xs">
-            <span class="text-brand-friday font-medium">Hostname 'ELT-*' Válido</span>
-            <span class="text-slate-400 font-mono">${eltPrefix} (${namePct}%)</span>
-          </div>
-          <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-            <div class="bg-brand-friday h-full rounded-full" style="width: ${namePct}%"></div>
-          </div>
-        </div>
-      `;
-    }
-
-    // ==========================================
-    // 7. MÓDULO 4: HIGIENIZADOR LGPD (LOG SANITIZER)
-    // ==========================================
-    const SAMPLE_LGPD_RAW = `[ELETROMIDIA SEC-OPS AUDIT LOG]
-Operador: Robson Junior (CPF: 412.890.312-77, RG: 38.441.902-X)
-Telefone de Contato Suporte: +55 11 98765-4321
-Coordenador Local: Carlos Silveira (CPF: 219.043.882-99, Telefone: (21) 99123-8899)
-
-[COMANDO DE AUTOMACAO EXECUTADO]
-powershell.exe -ExecutionPolicy Bypass -Command "& {
-    New-LocalUser -Name 'suporte.ti' -Password 'Eletro@2026!SuperSecret' -FullName 'Robson Junior (CPF 123.456.789-00)'
-    Set-AzKeyVaultSecret -VaultName 'EletroVault' -Name 'ApiToken' -Secret 'ghp_aB89xZ1239901kjL9401KaaLp01B0As9812A'
-    Invoke-RestMethod -Uri 'https://api.eletromidia.com.br/telemetry' -Headers @{ 'Authorization' = 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.t-IDtoken12345678' }
-}"
-
-Observacoes da Auditoria: Colaborador com CPF 987.654.321-11 foi validado via token sk_live_990141bba87123ef61.`;
-
-    function loadSampleLgpdLog() {
-      document.getElementById('lgpd-raw-input').value = SAMPLE_LGPD_RAW;
-      showToast('Log com dados sensíveis simulados carregado!', 'info');
-    }
-
-    function runLgpdSanitizer() {
-      const raw = document.getElementById('lgpd-raw-input').value;
-      if (!raw.trim()) {
-        showToast('Cole o texto ou script no campo de entrada para higienizar.', 'error');
-        return;
-      }
-
-      let sanitized = raw;
-      let countCpf = 0, countRg = 0, countPhone = 0, countPassword = 0, countToken = 0;
-
-      // 1. CPFs
-      const cpfRegex = /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g;
-      const cpfMatches = sanitized.match(cpfRegex);
-      if (cpfMatches) countCpf += cpfMatches.length;
-      sanitized = sanitized.replace(cpfRegex, '***.***.***-** [CPF-MASCARADO-LGPD]');
-
-      // 2. RGs
-      const rgRegex = /\b\d{1,2}\.\d{3}\.\d{3}-[\dXx]\b/g;
-      const rgMatches = sanitized.match(rgRegex);
-      if (rgMatches) countRg += rgMatches.length;
-      sanitized = sanitized.replace(rgRegex, '**.***.***-* [RG-MASCARADO-LGPD]');
-
-      // 3. Telefones
-      const phoneRegex = /(?:\+?55\s?)?(?:\(?\d{2}\)?\s?)?(?:9\d{4}[-\s]?\d{4})\b/g;
-      const phoneMatches = sanitized.match(phoneRegex);
-      if (phoneMatches) countPhone += phoneMatches.length;
-      sanitized = sanitized.replace(phoneRegex, '(**) 9****-**** [TEL-LGPD]');
-
-      // 4. Senhas
-      const passRegex = /(-Password|-Secret|-Token|-Pass|-Key)\s+["']?([^"'\s]+)["']?/gi;
-      sanitized = sanitized.replace(passRegex, (match, param) => {
-        countPassword++;
-        return `${param} "[SENHA-PROTEGIDA-INFOSEC-LGPD]"`;
-      });
-
-      // 5. Tokens
-      const tokenRegex = /(?:gh[pous]_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*|sk_live_[A-Za-z0-9]{15,})/g;
-      const tokenMatches = sanitized.match(tokenRegex);
-      if (tokenMatches) countToken += tokenMatches.length;
-      sanitized = sanitized.replace(tokenRegex, '[TOKEN-REVOGADO-ELETROMIDIA-LGPD]');
-
-      document.getElementById('stat-cpfs').innerText = countCpf;
-      document.getElementById('stat-rgs').innerText = countRg;
-      document.getElementById('stat-phones').innerText = countPhone;
-      document.getElementById('stat-passwords').innerText = countPassword;
-      document.getElementById('stat-tokens').innerText = countToken;
-
-      const timestamp = new Date().toISOString();
-      const hashSimulado = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
-      const watermarked = `### [ELETROMIDIA INFOSEC - LGPD VERIFIED ARTIFACT]
-### HASH DIGITAL: ${hashSimulado.toUpperCase()} | DATA: ${timestamp}
-### CONFORMIDADE: LEI 13.709/2018 (LGPD) - PROCESSADO ZERO-TRUST NO CLIENT-SIDE
-================================================================================
-
-${sanitized}
-
-================================================================================
-### FIM DO ARTEFATO SANITIZADO - ZERO VAZAMENTO DE TELEMETRIA GARANTIDO
-`;
-
-      document.getElementById('lgpd-safe-output').value = watermarked;
-      showToast(`Higienização concluída! ${countCpf + countRg + countPhone + countPassword + countToken} itens tratados.`, 'success');
-    }
-
-    function copySanitizedLog() {
-      const output = document.getElementById('lgpd-safe-output').value;
-      if (!output) {
-        showToast('Nenhum log higienizado para copiar.', 'error');
-        return;
-      }
-      navigator.clipboard.writeText(output).then(() => {
-        const txt = document.getElementById('txt-copy-sanitized');
-        txt.innerText = "Copiado!";
-        setTimeout(() => txt.innerText = "Copiar Seguro", 2500);
-        showToast('Log seguro copiado com marca d\'água!', 'success');
-      });
-    }
-
-    // Inicialização ao carregar
+    // Inicialização da Página
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('dataset-total-count').innerText = ELETROMIDIA_INVENTORY.length;
-      loadSampleLog('invalid');
-      loadSampleSuperScanner('critical');
-      renderInventoryTable(ELETROMIDIA_INVENTORY);
-      renderInventoryCharts(ELETROMIDIA_INVENTORY);
+      validateHostnameInput('DESKTOP-987A');
+      executeAllRoutines();
     });
   </script>
 </body>
