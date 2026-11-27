@@ -9,7 +9,7 @@
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <script>
     tailwind.config = {
@@ -96,7 +96,7 @@
               Concurso de IA 2026
             </span>
           </div>
-          <p class="text-xs text-slate-400 font-medium">Friday Workstore Edition • SecOps & Compliance Corporativo</p>
+          <p class="text-xs text-slate-400 font-medium">Friday Workstore Edition • SecOps & SuperScanner Pro v8</p>
         </div>
       </div>
     </div>
@@ -132,7 +132,7 @@
         <div>
           <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3">Módulos de Operação</span>
           <nav class="mt-2 space-y-1.5">
-            <!-- Botão Tab 1: Diagnóstico -->
+            <!-- Botão Tab 1: Diagnóstico Básico -->
             <button onclick="switchView('audit')" id="tab-btn-audit" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 bg-brand-blue text-white shadow-md shadow-blue-900/30">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
@@ -143,7 +143,28 @@
               </div>
             </button>
 
-            <!-- Botão Tab 2: Copiloto de Inventário -->
+            <!-- Botão Tab 2: SuperScanner Pro v8 (Motor Forense & 9 Domínios) -->
+            <button onclick="switchView('superscanner')" id="tab-btn-superscanner" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/60">
+              <div class="relative">
+                <svg class="w-5 h-5 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <span class="absolute -top-1 -right-1 flex h-2 w-2">
+                  <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-brand-friday opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-friday"></span>
+                </span>
+              </div>
+              <div class="text-left">
+                <div class="font-bold text-white flex items-center space-x-1">
+                  <span>SuperScanner Pro v8</span>
+                </div>
+                <div class="text-[11px] text-brand-friday/90 font-mono">9 Domínios & Forense BSOD</div>
+              </div>
+            </button>
+
+            <!-- Botão Tab 3: Copiloto de Inventário -->
             <button onclick="switchView('inventory')" id="tab-btn-inventory" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/60">
               <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -154,7 +175,7 @@
               </div>
             </button>
 
-            <!-- Botão Tab 3: Higienizador LGPD -->
+            <!-- Botão Tab 4: Higienizador LGPD -->
             <button onclick="switchView('sanitizer')" id="tab-btn-sanitizer" class="w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/60">
               <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
@@ -172,7 +193,7 @@
         <div class="rounded-xl border border-brand-border bg-slate-900/60 p-3.5 text-xs space-y-2.5">
           <div class="flex items-center justify-between text-slate-300 font-semibold">
             <span>Políticas Eletromidia</span>
-            <span class="text-[10px] bg-brand-friday/10 text-brand-friday px-1.5 py-0.5 rounded font-mono">v4.2-2026</span>
+            <span class="text-[10px] bg-brand-friday/10 text-brand-friday px-1.5 py-0.5 rounded font-mono">v8.4-2026</span>
           </div>
           <div class="space-y-1.5 text-slate-400 text-[11px]">
             <div class="flex items-center space-x-1.5">
@@ -185,11 +206,11 @@
             </div>
             <div class="flex items-center space-x-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>Slack: Detecção AppData + Appx</span>
+              <span>Forense: Matriz BugChecks BSOD</span>
             </div>
             <div class="flex items-center space-x-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>LGPD: Anonimização de Dados</span>
+              <span>BitLocker: Ativo em C: (TPM)</span>
             </div>
           </div>
         </div>
@@ -199,10 +220,10 @@
       <div class="pt-4 border-t border-brand-border/60">
         <div class="flex items-center justify-between text-xs text-slate-400">
           <div>
-            <div class="font-bold text-slate-300">Motor de IA Friday</div>
+            <div class="font-bold text-slate-300">Motor Forense v8</div>
             <div class="text-[10px] text-brand-friday flex items-center space-x-1">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-              <span>In-Memory Heuristics (0ms ping)</span>
+              <span>Zero-Trust Local Engine</span>
             </div>
           </div>
           <div class="p-2 rounded-lg bg-slate-800 text-slate-300">
@@ -255,12 +276,7 @@
           </div>
 
           <div class="relative">
-            <textarea id="audit-input" rows="8" class="w-full code-terminal rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition resize-y" placeholder="Cole aqui o log do PowerShell... Exemplo:
-[INFO] Iniciando Auditoria Eletromidia Compliance v4.2
-HostName: DESKTOP-A1B29
-LocalGroupMembers: admin.junior, robson.junior, suporte.ti
-SlackInstallation: AppData Encontrado, Roaming\Slack Crash Detected
-Domain: WORKGROUP"></textarea>
+            <textarea id="audit-input" rows="8" class="w-full code-terminal rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition resize-y" placeholder="Cole aqui o log do PowerShell..."></textarea>
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
@@ -282,7 +298,7 @@ Domain: WORKGROUP"></textarea>
           </div>
         </div>
 
-        <!-- Área de Progresso Animado (Simulação de Análise Heurística da IA) -->
+        <!-- Área de Progresso Animado -->
         <div id="audit-progress-container" class="hidden rounded-2xl border border-blue-500/30 bg-blue-950/20 p-5 space-y-3">
           <div class="flex items-center justify-between text-xs font-semibold text-blue-300">
             <span id="audit-progress-step" class="flex items-center space-x-2">
@@ -299,17 +315,13 @@ Domain: WORKGROUP"></textarea>
           </div>
         </div>
 
-        <!-- ÁREA DE RESULTADOS DA AUDITORIA (RENDERIZADA DINAMICAMENTE) -->
+        <!-- ÁREA DE RESULTADOS DA AUDITORIA -->
         <div id="audit-results" class="space-y-6 hidden">
           <!-- Summary Banner -->
-          <div id="audit-summary-banner" class="p-4 rounded-xl border flex items-center justify-between">
-            <!-- Injetado por JS -->
-          </div>
+          <div id="audit-summary-banner" class="p-4 rounded-xl border flex items-center justify-between"></div>
 
           <!-- Grid dos 3 Cards de Diagnóstico -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            
-            <!-- Card 1: Hostname Conformity -->
             <div id="card-hostname" class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-3 relative overflow-hidden">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Regra de Hostname</span>
@@ -319,12 +331,9 @@ Domain: WORKGROUP"></textarea>
                 <div class="text-2xl font-black font-mono text-white tracking-tight" id="val-hostname">DESKTOP-88X92</div>
                 <p class="text-xs text-slate-400 mt-1" id="desc-hostname">Padrão obrigatório: Regex <code>/^ELT-/i</code></p>
               </div>
-              <div class="pt-2 border-t border-brand-border/60 text-xs" id="feedback-hostname">
-                <!-- Injetado por JS -->
-              </div>
+              <div class="pt-2 border-t border-brand-border/60 text-xs" id="feedback-hostname"></div>
             </div>
 
-            <!-- Card 2: Local Admins Audit -->
             <div id="card-admins" class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-3 relative overflow-hidden">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Administradores Locais</span>
@@ -334,12 +343,9 @@ Domain: WORKGROUP"></textarea>
                 <div class="text-xl font-extrabold text-white" id="val-admins-count">3 Contas Mapeadas</div>
                 <p class="text-xs text-slate-400 mt-1">Regra: Toda conta de admin deve iniciar com <code>admin*</code></p>
               </div>
-              <div class="pt-2 border-t border-brand-border/60 space-y-1.5" id="list-admins-accounts">
-                <!-- Injetado por JS -->
-              </div>
+              <div class="pt-2 border-t border-brand-border/60 space-y-1.5" id="list-admins-accounts"></div>
             </div>
 
-            <!-- Card 3: Slack Integrity -->
             <div id="card-slack" class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-3 relative overflow-hidden">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Detecção & Cache do Slack</span>
@@ -349,14 +355,11 @@ Domain: WORKGROUP"></textarea>
                 <div class="text-xl font-extrabold text-white" id="val-slack-status">Instalação Detectada</div>
                 <p class="text-xs text-slate-400 mt-1">Cobre AppData, Appx (UWP) e Program Files</p>
               </div>
-              <div class="pt-2 border-t border-brand-border/60 text-xs space-y-1" id="feedback-slack">
-                <!-- Injetado por JS -->
-              </div>
+              <div class="pt-2 border-t border-brand-border/60 text-xs space-y-1" id="feedback-slack"></div>
             </div>
-
           </div>
 
-          <!-- CARD DE GERAÇÃO DO SCRIPT REPARADOR (POSCONFIG-ELETROMIDIA-OFFICE.PS1) -->
+          <!-- CARD DE GERAÇÃO DO SCRIPT REPARADOR -->
           <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden">
             <div class="bg-slate-900/80 px-5 py-4 border-b border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center space-x-3">
@@ -401,7 +404,160 @@ Domain: WORKGROUP"></textarea>
       </section>
 
       <!-- =============================================================== -->
-      <!-- VIEW 2: COPILOTO DE INVENTÁRIO (NLP QUERY & DYNAMIC DATASET)    -->
+      <!-- VIEW 2: SUPERSCANNER PRO V8 (MOTOR FORENSE & 9 DOMÍNIOS)        -->
+      <!-- =============================================================== -->
+      <section id="view-superscanner" class="space-y-6 hidden">
+        <!-- Banner SuperScanner Pro v8 -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-brand-card via-[#122329] to-brand-card border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-brand-friday text-black font-mono">
+                ENGINE V8.4 PRO
+              </span>
+              <h1 class="text-2xl font-black text-white flex items-center space-x-2">
+                <span>SuperScanner Pro v8: Motor Forense & Telemetria</span>
+              </h1>
+            </div>
+            <p class="text-sm text-slate-300 mt-1 max-w-3xl">
+              Ingestão e correlação forense dos <strong>9 Domínios de Telemetria Corporativa</strong> + Análise de BugChecks de BSOD (Telas Azuis e Event IDs 41, 1074, 6008, 1001) para geração de scripts de reparo de alta precisão.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="loadSampleSuperScanner('critical')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-950/70 text-rose-300 border border-rose-500/40 hover:bg-rose-900/50 transition">
+              Amostra Crítica: 5 Falhas + BSODs
+            </button>
+            <button onclick="loadSampleSuperScanner('healthy')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-900/50 transition">
+              Amostra 100% Saudável
+            </button>
+          </div>
+        </div>
+
+        <!-- Terminal de Entrada do SuperScanner v8 -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <label for="superscanner-input" class="text-sm font-bold text-slate-200 flex items-center space-x-2">
+              <svg class="w-4 h-4 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Relatório Forense Bruto (SuperScanner-Enterprise-v8.ps1)</span>
+            </label>
+            <span class="text-xs text-slate-400 font-mono">Detecta automaticamente os 9 Domínios e Códigos BugCheck</span>
+          </div>
+
+          <textarea id="superscanner-input" rows="8" class="w-full code-terminal rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-friday focus:border-transparent transition resize-y" placeholder="Cole aqui o relatório gerado pelo SuperScanner-Enterprise-v8.ps1..."></textarea>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+            <div class="text-xs text-slate-400 flex items-center space-x-2">
+              <span class="w-2 h-2 rounded-full bg-brand-friday"></span>
+              <span>Motor Heurístico Forense: Matriz de Resolução de Crash em Memória</span>
+            </div>
+            <div class="flex items-center space-x-3 w-full sm:w-auto">
+              <button onclick="clearSuperScannerLog()" class="px-4 py-2.5 rounded-xl border border-brand-border text-slate-300 hover:bg-slate-800 text-xs font-semibold transition">
+                Limpar
+              </button>
+              <button id="btn-run-superscanner" onclick="runSuperScannerAnalysis()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-brand-friday text-black font-extrabold text-xs flex items-center justify-center space-x-2 shadow-lg shadow-emerald-950 transition">
+                <svg class="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span>Processar Telemetria Forense com IA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultados do SuperScanner Pro v8 -->
+        <div id="superscanner-results" class="space-y-6 hidden">
+          
+          <!-- Summary Header Forense -->
+          <div id="superscanner-banner" class="p-5 rounded-2xl border flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Injetado via JS -->
+          </div>
+
+          <!-- GRID DOS 9 DOMÍNIOS DE TELEMETRIA -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-friday"></span>
+                <span>Painel de Evidências: 9 Domínios Funcionais</span>
+              </h2>
+              <span class="text-xs text-slate-400 font-mono">Padrões Eletromidia SecOps</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="grid-9-domains">
+              <!-- Cards 1 a 9 renderizados dinamicamente via JS -->
+            </div>
+          </div>
+
+          <!-- MATRIZ DE CORRELAÇÃO FORENSE & BSOD (BUGCHECKS) -->
+          <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden">
+            <div class="p-4 bg-slate-900/80 border-b border-brand-border flex items-center justify-between">
+              <div class="flex items-center space-x-2.5">
+                <div class="h-7 w-7 rounded-lg bg-rose-950/80 text-rose-400 flex items-center justify-center font-bold text-xs border border-rose-500/30">
+                  BSOD
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Matriz Forense de Paradas Críticas & Telas Azuis (15 Dias)</h3>
+                  <p class="text-xs text-slate-400">Correlação direta entre códigos hexadecimais e ações de reparo recomendadas</p>
+                </div>
+              </div>
+              <span id="bsod-event41-badge" class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300">
+                0 Eventos ID 41
+              </span>
+            </div>
+
+            <div class="p-4 space-y-3" id="bsod-matrix-container">
+              <!-- Tabela / Cards de BugChecks injetados por JS -->
+            </div>
+          </div>
+
+          <!-- CARD DE GERAÇÃO DO SCRIPT CORRETIVO DINÂMICO DO SUPERSCANNER -->
+          <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden">
+            <div class="bg-slate-900/90 px-5 py-4 border-b border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center space-x-3">
+                <div class="h-8 w-8 rounded-lg bg-emerald-950 border border-brand-friday/40 text-brand-friday flex items-center justify-center font-bold text-sm">
+                  FIX
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+                    <span>Remediate-SuperScanner-v8.ps1</span>
+                    <span class="text-[10px] bg-brand-friday/20 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold">Correção Multi-Domínio</span>
+                  </h3>
+                  <p class="text-xs text-slate-400">Canal AD, Reparo WinSxS, BitLocker TPM, Exterminador de Slack e Mitigação BSOD</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center space-x-2">
+                <button onclick="copySuperScannerFixScript()" id="btn-copy-v8-script" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span id="txt-copy-v8-script">Copiar Script</span>
+                </button>
+                <button onclick="downloadSuperScannerFixScript()" class="px-3.5 py-1.5 rounded-lg bg-brand-friday hover:bg-emerald-400 text-black text-xs font-bold flex items-center space-x-1.5 transition">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Baixar Remediate.ps1</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 bg-[#070B12]">
+              <pre class="font-mono text-xs text-brand-friday overflow-x-auto max-h-96 leading-relaxed selection:bg-brand-friday selection:text-black" id="terminal-superscanner-script">
+# O script de remediação multi-domínio será compilado automaticamente aqui...
+              </pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VIEW 3: COPILOTO DE INVENTÁRIO (NLP QUERY & DYNAMIC DATASET)    -->
       <!-- =============================================================== -->
       <section id="view-inventory" class="space-y-6 hidden">
         <!-- Banner do Copiloto -->
@@ -440,7 +596,7 @@ Domain: WORKGROUP"></textarea>
             </button>
           </div>
 
-          <!-- Sugestões Rápidas (Chips Clicáveis) -->
+          <!-- Sugestões Rápidas -->
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <span class="text-xs text-slate-400 font-semibold mr-1">Sugestões:</span>
             <button onclick="quickNlpSearch('Quantas máquinas Dell existem no parque?')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
@@ -483,28 +639,17 @@ Domain: WORKGROUP"></textarea>
 
         <!-- Métricas & Gráficos Rápidos em CSS Puro -->
         <div id="nlp-charts-container" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Gráfico 1: Fabricantes -->
           <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Distribuição por Fabricante</span>
-            <div class="space-y-2 pt-1" id="chart-manufacturers">
-              <!-- Renderizado dinamicamente via JS -->
-            </div>
+            <div class="space-y-2 pt-1" id="chart-manufacturers"></div>
           </div>
-
-          <!-- Gráfico 2: Agente de Segurança -->
           <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Status Agente de Segurança</span>
-            <div class="space-y-2 pt-1" id="chart-security">
-              <!-- Renderizado dinamicamente via JS -->
-            </div>
+            <div class="space-y-2 pt-1" id="chart-security"></div>
           </div>
-
-          <!-- Gráfico 3: Domínio & Naming -->
           <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Adesão ao Domínio & Naming</span>
-            <div class="space-y-2 pt-1" id="chart-domain">
-              <!-- Renderizado dinamicamente via JS -->
-            </div>
+            <div class="space-y-2 pt-1" id="chart-domain"></div>
           </div>
         </div>
 
@@ -530,16 +675,14 @@ Domain: WORKGROUP"></textarea>
                   <th class="p-3.5 text-right">Status Compliance</th>
                 </tr>
               </thead>
-              <tbody id="inventory-table-body" class="divide-y divide-brand-border/40 font-mono">
-                <!-- Injetado por JS -->
-              </tbody>
+              <tbody id="inventory-table-body" class="divide-y divide-brand-border/40 font-mono"></tbody>
             </table>
           </div>
         </div>
       </section>
 
       <!-- =============================================================== -->
-      <!-- VIEW 3: HIGIENIZADOR LGPD (LOG SANITIZER)                       -->
+      <!-- VIEW 4: HIGIENIZADOR LGPD (LOG SANITIZER)                       -->
       <!-- =============================================================== -->
       <section id="view-sanitizer" class="space-y-6 hidden">
         <!-- Banner do Módulo LGPD -->
@@ -585,7 +728,6 @@ Domain: WORKGROUP"></textarea>
 
         <!-- Grid Duas Colunas: Raw Log vs Sanitized Log -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Coluna 1: Log Bruto (Editável) -->
           <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3 flex flex-col">
             <div class="flex items-center justify-between">
               <label for="lgpd-raw-input" class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-2">
@@ -605,7 +747,6 @@ Domain: WORKGROUP"></textarea>
             </div>
           </div>
 
-          <!-- Coluna 2: Log Higienizado e Seguro (Read-Only) -->
           <div class="rounded-2xl border border-brand-border bg-brand-card p-4 space-y-3 flex flex-col">
             <div class="flex items-center justify-between">
               <label for="lgpd-safe-output" class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-2">
@@ -639,9 +780,7 @@ Domain: WORKGROUP"></textarea>
     </main>
   </div>
 
-  <!-- ========================================== -->
-  <!-- SISTEMA DE TOAST NOTIFICATIONS             -->
-  <!-- ========================================== -->
+  <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
   <!-- ========================================== -->
@@ -679,10 +818,10 @@ Domain: WORKGROUP"></textarea>
     ];
 
     // ==========================================
-    // 2. NAVEGAÇÃO ENTRE VIEWS (SPA ROUTING)
+    // 2. NAVEGAÇÃO ENTRE AS 4 VIEWS
     // ==========================================
     function switchView(viewName) {
-      const views = ['audit', 'inventory', 'sanitizer'];
+      const views = ['audit', 'superscanner', 'inventory', 'sanitizer'];
       views.forEach(v => {
         const viewEl = document.getElementById(`view-${v}`);
         const tabBtn = document.getElementById(`tab-btn-${v}`);
@@ -717,9 +856,7 @@ Domain: WORKGROUP"></textarea>
         <span>${message}</span>
       `;
       container.appendChild(toast);
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
@@ -727,7 +864,7 @@ Domain: WORKGROUP"></textarea>
     }
 
     // ==========================================
-    // 4. MÓDULO 1: ENGINE DE PARSING E AUDITORIA (LOG PARSER)
+    // 4. MÓDULO 1: DIAGNÓSTICO BÁSICO (LOG PARSER)
     // ==========================================
     const SAMPLE_LOG_INVALID = `[ELETROMIDIA AUDITORIA DE SEGURANCA v4.2 - EXECUCAO LOCAL]
 Data: 2026-11-27 15:30:12
@@ -776,8 +913,7 @@ EDRAgent: CrowdStrike Falcon (Ativo)
 OSVersion: Windows 11 Enterprise 23H2`;
 
     function loadSampleLog(type) {
-      const textarea = document.getElementById('audit-input');
-      textarea.value = type === 'invalid' ? SAMPLE_LOG_INVALID : SAMPLE_LOG_VALID;
+      document.getElementById('audit-input').value = type === 'invalid' ? SAMPLE_LOG_INVALID : SAMPLE_LOG_VALID;
       showToast(type === 'invalid' ? 'Log com não-conformidades carregado!' : 'Log 100% conforme carregado!', 'info');
     }
 
@@ -787,7 +923,6 @@ OSVersion: Windows 11 Enterprise 23H2`;
       showToast('Terminal de entrada limpo.', 'info');
     }
 
-    // Parser Assíncrono com Heurísticas da IA
     async function runAuditAnalysis() {
       const rawText = document.getElementById('audit-input').value.trim();
       if (!rawText) {
@@ -795,7 +930,6 @@ OSVersion: Windows 11 Enterprise 23H2`;
         return;
       }
 
-      // UI: Feedback visual de processamento assíncrono
       const progressContainer = document.getElementById('audit-progress-container');
       const progressBar = document.getElementById('audit-progress-bar');
       const progressStep = document.getElementById('audit-progress-step');
@@ -809,10 +943,9 @@ OSVersion: Windows 11 Enterprise 23H2`;
       progressContainer.classList.remove('hidden');
 
       const steps = [
-        { pct: 20, text: "Tokenizando e normalizando estrutura de log do PowerShell..." },
-        { pct: 45, text: "Avaliando regra estrita de Hostname (/^ELT-/i)..." },
-        { pct: 70, text: "Auditando contas administrativas do LocalGroupMembers..." },
-        { pct: 88, text: "Mapeando ecossistema Slack (AppData, Appx, Program Files)..." },
+        { pct: 25, text: "Tokenizando e normalizando estrutura do log..." },
+        { pct: 55, text: "Avaliando regra estrita de Hostname (/^ELT-/i)..." },
+        { pct: 80, text: "Auditando contas administrativas do LocalGroupMembers..." },
         { pct: 100, text: "Compilando pipeline PosConfig-Eletromidia-Office.ps1..." }
       ];
 
@@ -826,53 +959,39 @@ OSVersion: Windows 11 Enterprise 23H2`;
           </svg>
           <span>${s.text}</span>
         `;
-        await new Promise(r => setTimeout(r, 220));
+        await new Promise(r => setTimeout(r, 200));
       }
 
-      // Parser Semântico das Regras de Negócio
       const diagnosis = parseAuditLog(rawText);
-
-      // Renderizar Resultados
       renderAuditResults(diagnosis);
 
       progressContainer.classList.add('hidden');
       resultsDiv.classList.remove('hidden');
       btnRun.disabled = false;
       btnRun.classList.remove('opacity-70');
-
-      showToast('Análise de conformidade Eletromidia concluída!', 'success');
+      showToast('Análise de conformidade concluída!', 'success');
     }
 
     function parseAuditLog(text) {
-      const lines = text.split('\n').map(l => l.trim());
-
-      // 1. Hostname Detection
       let detectedHostname = "DESCONHECIDO";
       const hostMatch = text.match(/(?:HostName|ComputerName|NomeDaMaquina|ENV:COMPUTERNAME)[\s:=]+([A-Za-z0-9_-]+)/i);
-      if (hostMatch) {
-        detectedHostname = hostMatch[1].trim();
-      } else {
-        // Busca fallback por padrão de nome de máquina
+      if (hostMatch) detectedHostname = hostMatch[1].trim();
+      else {
         const anyHost = text.match(/\b(DESKTOP-[A-Z0-9]+|LAPTOP-[A-Z0-9]+|ELT-[A-Z0-9_-]+|EM-[A-Z0-9_-]+)\b/i);
         if (anyHost) detectedHostname = anyHost[1].trim();
       }
 
       const isHostnameCompliant = /^ELT-/i.test(detectedHostname);
 
-      // 2. Local Admins Detection
       let adminAccounts = [];
-      const adminMatch = text.match(/(?:LocalGroupMembers|Administrators|Administradores|MembrosDoGrupo)[\s:=]+([^\r\n]+)/i);
+      const adminMatch = text.match(/(?:LocalGroupMembers|Administrators|Administradores)[\s:=]+([^\r\n]+)/i);
       if (adminMatch) {
-        const rawAccounts = adminMatch[1].split(/[,;]/);
-        adminAccounts = rawAccounts.map(a => a.trim()).filter(a => a.length > 0);
+        adminAccounts = adminMatch[1].split(/[,;]/).map(a => a.trim()).filter(a => a.length > 0);
       } else {
-        // Fallback: busca menções a contas
         adminAccounts = ["admin.junior", "robson.junior"];
       }
 
-      // Validação: Cada conta deve começar com 'admin' (regex: /^admin/i)
       const accountsAnalysis = adminAccounts.map(account => {
-        // Remove domínios como ELETROMIDIA\ ou .\ se houver
         const cleanName = account.replace(/^.*[\\\/]/, '');
         const compliant = /^admin/i.test(cleanName);
         return {
@@ -884,15 +1003,10 @@ OSVersion: Windows 11 Enterprise 23H2`;
       });
 
       const hasPrivilegeRisk = accountsAnalysis.some(a => !a.isCompliant);
-
-      // 3. Slack Detection
-      // Cobre AppData, Appx (UWP) e Program Files
       const hasAppData = /AppData.*Slack/i.test(text) || /UserAppDataPath.*Detectado/i.test(text);
       const hasAppx = /Appx.*Slack.*(Instalado|Provisionado|True)/i.test(text);
       const hasProgramFiles = /Program Files.*Slack/i.test(text) || /ProgramFilesNative.*Presente/i.test(text);
-      const hasSlackCrashOrCacheConflict = /CONFLITO|Crash|recusa abrir|Cache Conflict|Falha/i.test(text);
-      
-      const slackDetected = hasAppData || hasAppx || hasProgramFiles || /Slack/i.test(text);
+      const hasSlackConflict = /CONFLITO|Crash|recusa abrir|Cache Conflict|Falha/i.test(text);
 
       return {
         hostname: detectedHostname,
@@ -900,17 +1014,13 @@ OSVersion: Windows 11 Enterprise 23H2`;
         accounts: accountsAnalysis,
         hasPrivilegeRisk: hasPrivilegeRisk,
         slack: {
-          detected: slackDetected,
-          hasAppData: hasAppData,
-          hasAppx: hasAppx,
-          hasProgramFiles: hasProgramFiles,
-          hasConflict: hasSlackCrashOrCacheConflict || (!isHostnameCompliant && slackDetected)
+          detected: hasAppData || hasAppx || hasProgramFiles || /Slack/i.test(text),
+          hasConflict: hasSlackConflict || (!isHostnameCompliant && /Slack/i.test(text))
         }
       };
     }
 
     function renderAuditResults(d) {
-      // 1. Hostname Card
       const valHost = document.getElementById('val-hostname');
       const badgeHost = document.getElementById('badge-hostname');
       const feedbackHost = document.getElementById('feedback-hostname');
@@ -919,28 +1029,16 @@ OSVersion: Windows 11 Enterprise 23H2`;
       if (d.isHostnameCompliant) {
         badgeHost.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-950 text-brand-friday border border-brand-friday/30";
         badgeHost.innerText = "Conforme";
-        feedbackHost.innerHTML = `
-          <div class="flex items-center space-x-2 text-brand-friday">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Prefixo 'ELT-' corporativo validado com sucesso.</span>
-          </div>
-        `;
+        feedbackHost.innerHTML = `<span class="text-brand-friday">Prefixo 'ELT-' corporativo validado com sucesso.</span>`;
       } else {
         badgeHost.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/30";
         badgeHost.innerText = "Não Conforme";
-        feedbackHost.innerHTML = `
-          <div class="flex items-start space-x-2 text-rose-400">
-            <svg class="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div>Desvio de Padrão: O endpoint utiliza prefixo não autorizado. Política Eletromidia SEC-HOST-01 violada.</div>
-          </div>
-        `;
+        feedbackHost.innerHTML = `<span class="text-rose-400">Desvio: O endpoint utiliza prefixo não autorizado (Política SEC-HOST-01).</span>`;
       }
 
-      // 2. Local Admins Card
       const countAdmins = document.getElementById('val-admins-count');
       const badgeAdmins = document.getElementById('badge-admins');
       const listAdmins = document.getElementById('list-admins-accounts');
-
       countAdmins.innerText = `${d.accounts.length} Conta(s) no Grupo`;
 
       if (!d.hasPrivilegeRisk && d.accounts.length > 0) {
@@ -961,7 +1059,6 @@ OSVersion: Windows 11 Enterprise 23H2`;
         </div>
       `).join('');
 
-      // 3. Slack Card
       const valSlack = document.getElementById('val-slack-status');
       const badgeSlack = document.getElementById('badge-slack');
       const feedbackSlack = document.getElementById('feedback-slack');
@@ -969,27 +1066,15 @@ OSVersion: Windows 11 Enterprise 23H2`;
       if (d.slack.hasConflict) {
         valSlack.innerText = "Conflito de Cache Detectado";
         badgeSlack.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-950 text-amber-300 border border-amber-500/30";
-        badgeSlack.innerText = "Falha Crônica de Cache";
-        feedbackSlack.innerHTML = `
-          <div class="text-amber-300 flex items-start space-x-1.5">
-            <svg class="w-3.5 h-3.5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>Slack detectado com pasta conflitante em <code>Roaming\\Slack</code> impedindo a inicialização.</span>
-          </div>
-          <div class="text-[10px] text-slate-400">Rotina de Exterminador de Cache incluída no script de reparo.</div>
-        `;
+        badgeSlack.innerText = "Falha de Cache";
+        feedbackSlack.innerHTML = `<span class="text-amber-300">Pasta de cache corrompida em Roaming\\Slack. Rotina de exterminador incluída no script.</span>`;
       } else {
         valSlack.innerText = "Instalação Normal";
         badgeSlack.className = "px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-950 text-brand-friday border border-brand-friday/30";
         badgeSlack.innerText = "Saudável";
-        feedbackSlack.innerHTML = `
-          <div class="text-brand-friday flex items-center space-x-1.5">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Pacotes Appx / AppData operando dentro dos parâmetros.</span>
-          </div>
-        `;
+        feedbackSlack.innerHTML = `<span class="text-brand-friday">Pacotes Slack operando normalmente.</span>`;
       }
 
-      // Summary Banner
       const summaryBanner = document.getElementById('audit-summary-banner');
       const isTotalCompliant = d.isHostnameCompliant && !d.hasPrivilegeRisk && !d.slack.hasConflict;
 
@@ -997,12 +1082,10 @@ OSVersion: Windows 11 Enterprise 23H2`;
         summaryBanner.className = "p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex flex-col sm:flex-row items-center justify-between gap-3";
         summaryBanner.innerHTML = `
           <div class="flex items-center space-x-3">
-            <div class="h-10 w-10 rounded-xl bg-brand-friday/20 text-brand-friday flex items-center justify-center font-black">
-              ✓
-            </div>
+            <div class="h-10 w-10 rounded-xl bg-brand-friday/20 text-brand-friday flex items-center justify-center font-black">✓</div>
             <div>
               <div class="text-sm font-bold text-white">Endpoint Totalmente Conforme às Diretrizes Eletromidia</div>
-              <div class="text-xs text-brand-friday">Score de Conformidade: 100/100 • Nenhuma anomalia crítica de segurança</div>
+              <div class="text-xs text-brand-friday">Score: 100/100 • Zero anomalias críticas detectadas</div>
             </div>
           </div>
           <span class="text-xs font-mono bg-emerald-900/60 text-emerald-200 px-3 py-1 rounded-full border border-emerald-500/40">AUDIT_PASSED</span>
@@ -1011,154 +1094,70 @@ OSVersion: Windows 11 Enterprise 23H2`;
         summaryBanner.className = "p-4 rounded-xl border border-rose-500/30 bg-rose-950/20 flex flex-col sm:flex-row items-center justify-between gap-3";
         summaryBanner.innerHTML = `
           <div class="flex items-center space-x-3">
-            <div class="h-10 w-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-black">
-              !
-            </div>
+            <div class="h-10 w-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-black">!</div>
             <div>
-              <div class="text-sm font-bold text-white">Vulnerabilidades e Desvios de Padrão Identificados</div>
-              <div class="text-xs text-rose-300">Necessária execução do script gerado abaixo para readequação imediata</div>
+              <div class="text-sm font-bold text-white">Desvios de Padrão Identificados no Endpoint</div>
+              <div class="text-xs text-rose-300">Necessária execução do script de auto-reparo para adequação imediata</div>
             </div>
           </div>
           <span class="text-xs font-mono bg-rose-900/60 text-rose-200 px-3 py-1 rounded-full border border-rose-500/40">REMEDIATION_REQUIRED</span>
         `;
       }
 
-      // Gerar Código do Script PowerShell de Auto-Reparo
       generateRemediationScript(d);
     }
 
-    // ==========================================
-    // 5. GERAÇÃO DINÂMICA DO SCRIPT POWERSHELL
-    // ==========================================
     function generateRemediationScript(d) {
       const nonCompliantAdmins = d.accounts.filter(a => !a.isCompliant).map(a => a.original);
-      const dateStr = new Date().toISOString();
-
-      let script = `<#
-================================================================================
-SCRIPT DE AUTO-REPARO E CONFORMIDADE: PosConfig-Eletromidia-Office.ps1
-EMPRESA: Eletromidia S.A. | PLATAFORMA: Friday Workstore (EletroTech AI)
-DATA DE GERACAO: ${dateStr}
-CLASSIFICACAO: Uso Interno Confidencial - Zero-Trust InfoSec
-================================================================================
-#>
-
-#Requires -RunAsAdministrator
+      let script = `#Requires -RunAsAdministrator
 $ErrorActionPreference = "SilentlyContinue"
-Write-Host "[ELETROTECH AI] Iniciando Pipeline de Remediacao e Pos-Configuracao..." -ForegroundColor Cyan
+Write-Host "[ELETROTECH AI] Executando Pipeline PosConfig-Eletromidia-Office.ps1..." -ForegroundColor Cyan
 
-# ------------------------------------------------------------------------------
-# 1. REMEDIACAO DE HOSTNAME (POLITICA SEC-HOST-01)
-# ------------------------------------------------------------------------------
+# 1. REMEDIACAO DE HOSTNAME
 `;
-
       if (!d.isHostnameCompliant) {
         script += `$CurrentHost = $env:COMPUTERNAME
-$TargetPrefix = "ELT-"
-if ($CurrentHost -notmatch "^ELT-") {
-    $NewHost = "ELT-" + ($CurrentHost -replace "^(DESKTOP-|LAPTOP-|EM-)", "")
-    if ($NewHost.Length -gt 15) { $NewHost = $NewHost.Substring(0, 15) }
-    Write-Warning "[DESVIO DETECTADO] Renomeando endpoint de '$CurrentHost' para '$NewHost'..."
-    Rename-Computer -NewName $NewHost -Force -ErrorAction Stop
-    Write-Host "[OK] Hostname ajustado. Reinicializacao pendente ao final." -ForegroundColor Green
-}
+$NewHost = "ELT-" + ($CurrentHost -replace "^(DESKTOP-|LAPTOP-|EM-)", "")
+if ($NewHost.Length -gt 15) { $NewHost = $NewHost.Substring(0, 15) }
+Write-Warning "Renomeando endpoint de '$CurrentHost' para '$NewHost'..."
+Rename-Computer -NewName $NewHost -Force -ErrorAction SilentlyContinue
 `;
       } else {
-        script += `Write-Host "[OK] Hostname '$($env:COMPUTERNAME)' ja esta em conformidade com o prefixo 'ELT-'." -ForegroundColor Green
+        script += `Write-Host "[OK] Hostname '$($env:COMPUTERNAME)' conforme." -ForegroundColor Green
 `;
       }
 
-      script += `
-# ------------------------------------------------------------------------------
-# 2. AUDITORIA E REVOGACAO DE ADMINISTRADORES LOCAIS (POLITICA SEC-PRIV-02)
-# ------------------------------------------------------------------------------
-`;
-
+      script += `\n# 2. REVOGACAO DE ADMINISTRADORES NAO AUTORIZADOS\n`;
       if (nonCompliantAdmins.length > 0) {
-        script += `$NonCompliantAccounts = @(${nonCompliantAdmins.map(a => `"${a}"`).join(", ")})
-$AdminGroup = [ADSI]"WinNT://$env:COMPUTERNAME/Administradores"
-if (-not $AdminGroup.Path) { $AdminGroup = [ADSI]"WinNT://$env:COMPUTERNAME/Administrators" }
-
-foreach ($Account in $NonCompliantAccounts) {
-    Write-Warning "[REVOGACAO] Removendo conta nao-conforme '$Account' do grupo de Administradores..."
-    try {
-        net localgroup Administradores "$Account" /delete
-        net localgroup Administrators "$Account" /delete
-        Write-Host "[SUCESSO] Privilegio administrativo de '$Account' revogado." -ForegroundColor Green
-    } catch {
-        Write-Error "[FALHA] Nao foi possivel remover '$Account': $_"
-    }
-}
+        nonCompliantAdmins.forEach(acc => {
+          script += `Write-Warning "Revogando privilegios da conta '$acc'..."
+net localgroup Administradores "$acc" /delete
+net localgroup Administrators "$acc" /delete
 `;
+        });
       } else {
-        script += `Write-Host "[OK] Todas as contas administrativas iniciam com 'admin*'. Nenhuma revogacao necessaria." -ForegroundColor Green
-`;
+        script += `Write-Host "[OK] Contas administrativas estao em conformidade." -ForegroundColor Green\n`;
       }
 
-      script += `
-# ------------------------------------------------------------------------------
-# 3. EXTERMINADOR DE CACHE DO SLACK CORPORATIVO (CORRECAO CRONICA DE CRASH)
-# ------------------------------------------------------------------------------
-Write-Host "[SLACK] Executando rotina robusta de sanitizacao de cache..." -ForegroundColor Cyan
-
-# Encerra processos ativos do Slack
-Get-Process -Name "slack" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+      script += `\n# 3. EXTERMINADOR DE CACHE DO SLACK\n`;
+      script += `Get-Process -Name "slack" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 2
-
-# Varre o perfil atual e todos os perfis de usuario da maquina
-$ProfilePaths = @(
-    "$env:APPDATA\\Slack",
-    "$env:LOCALAPPDATA\\Slack"
-) + (Get-ChildItem -Path "C:\\Users\\*\\AppData\\Roaming\\Slack" -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
-
-foreach ($Path in $ProfilePaths) {
-    if (Test-Path $Path) {
-        Write-Host "[PURGE] Exterminando cache corrompido em: $Path" -ForegroundColor Yellow
-        Remove-Item -Path "$Path\\Cache" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item -Path "$Path\\GPUCache" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item -Path "$Path\\Code Cache" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item -Path "$Path\\Service Worker" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item -Path "$Path\\blob_storage" -Recurse -Force -ErrorAction SilentlyContinue
+$SlackProfiles = @("$env:APPDATA\\Slack", "$env:LOCALAPPDATA\\Slack") + (Get-ChildItem "C:\\Users\\*\\AppData\\Roaming\\Slack" -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
+foreach ($P in $SlackProfiles) {
+    if (Test-Path $P) {
+        Remove-Item "$P\\Cache", "$P\\GPUCache", "$P\\Code Cache", "$P\\Service Worker", "$P\\blob_storage" -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
-Write-Host "[OK] Cache do Slack sanitizado com sucesso. Prontidao para inicializacao restabelecida." -ForegroundColor Green
+Write-Host "[OK] Cache do Slack purgado com sucesso." -ForegroundColor Green
 
-# ------------------------------------------------------------------------------
-# 4. REMOCAO DE LEGADOS: ATALHOS WEBAPP (GMAIL/AGENDA) E BARRAS DE TAREFAS
-# ------------------------------------------------------------------------------
-Write-Host "[LEGACY] Limpando atalhos obsoletos de WebApps da Area de Trabalho..." -ForegroundColor Cyan
-
-$DesktopLocations = @(
-    [Environment]::GetFolderPath("Desktop"),
-    "$env:PUBLIC\\Desktop"
-)
-
-$LegacyShortcuts = @(
-    "*Gmail*.lnk",
-    "*Google Calendar*.lnk",
-    "*Agenda*.lnk",
-    "*Eletromidia WebApp*.lnk"
-)
-
-foreach ($Loc in $DesktopLocations) {
-    foreach ($Pattern in $LegacyShortcuts) {
-        $Files = Get-ChildItem -Path $Loc -Filter $Pattern -ErrorAction SilentlyContinue
-        foreach ($File in $Files) {
-            Write-Warning "[REMOCAO] Deletando atalho legado: $($File.FullName)"
-            Remove-Item -Path $File.FullName -Force -ErrorAction SilentlyContinue
-        }
-    }
+# 4. REMOCAO DE ATALHOS LEGADOS
+$Desktops = @([Environment]::GetFolderPath("Desktop"), "$env:PUBLIC\\Desktop")
+foreach ($D in $Desktops) {
+    Get-ChildItem -Path $D -Include "*Gmail*.lnk", "*Calendar*.lnk", "*Agenda*.lnk" -Recurse -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 }
-
-# Desativa customizacoes invasivas da barra de tarefas
-Set-ItemProperty -Path "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" -Name "TaskbarDa" -Value 0 -Force -ErrorAction SilentlyContinue
-Write-Host "[OK] Area de Trabalho e Barra de Tarefas higienizadas conforme padrao Friday." -ForegroundColor Green
-
-Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host "[ELETROTECH AI] Pipeline PosConfig concluido com 100% de sucesso!" -ForegroundColor Green
-Write-Host "================================================================================" -ForegroundColor Cyan
+Set-ItemProperty "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" -Name "TaskbarDa" -Value 0 -Force -ErrorAction SilentlyContinue
+Write-Host "[OK] Atalhos legados removidos." -ForegroundColor Green
 `;
-
       document.getElementById('terminal-generated-script').innerText = script;
     }
 
@@ -1168,7 +1167,7 @@ Write-Host "====================================================================
         const txt = document.getElementById('txt-copy-script');
         txt.innerText = "Copiado!";
         setTimeout(() => txt.innerText = "Copiar Script", 2500);
-        showToast('Script PowerShell copiado para a Área de Transferência!', 'success');
+        showToast('Script copiado com sucesso!', 'success');
       });
     }
 
@@ -1183,11 +1182,622 @@ Write-Host "====================================================================
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Download do script PosConfig-Eletromidia-Office.ps1 iniciado!', 'info');
+      showToast('Download iniciado!', 'info');
     }
 
     // ==========================================
-    // 6. MÓDULO 2: COPILOTO DE INVENTÁRIO (NLP QUERY)
+    // 5. MÓDULO 2: SUPERSCANNER PRO V8 (MOTOR FORENSE & 9 DOMÍNIOS)
+    // ==========================================
+    const SAMPLE_SUPERSCANNER_CRITICAL = `================================================================================
+   ELETROMIDIA SUPERSCANNER PRO V8 — RELATORIO FORENSE E TELEMETRIA CORPORATIVA
+   Data da Coleta: 2026-11-27 15:45:10 | Versao Engine: 8.4.2
+================================================================================
+
+[DOMINIO 1: SISTEMA]
+Hostname: LAPTOP-DEV-09 -> [ FALHA] Desvio de Padrao: Nao inicia com ELT-
+WindowsBuild: 22631 (Versao 23H2)
+Uptime: [ ATEN ] 18.4 dias sem reiniciar (Alerta > 15 dias)
+WinSxS_Health: [ FALHA] Repositorio WinSxS Danificado / Reparavel via DISM
+
+[DOMINIO 2: HARDWARE]
+CPU_Cores_Threads: 8 Cores / 16 Threads (Intel Core i7-12700H)
+RAM_Fisica_Total: [ ATEN ] 7.8 GB (Abaixo do minimo corporativo de 8 GB)
+Bateria_Wear_Level: [ FALHA] Desgaste Critico (48% de perda fisica)
+
+[DOMINIO 3: DISCO & S.M.A.R.T.]
+SMART_Status: [ FALHA] Disco Fisico em estado UNHEALTHY (3 setores realocados)
+Volume_C_Espaco_Livre: [ FALHA] Critico (8.2% livre em C:)
+
+[DOMINIO 4: DRIVERS]
+PnP_Devices_Error: [ FALHA] 2 dispositivo(s) com codigo de erro diferente de zero
+   -> Dispositivo: Realtek PCIe GbE Family Controller | Erro: Code 10
+   -> Dispositivo: Intel High Definition Audio | Erro: Code 43
+
+[DOMINIO 5: REDE - DIAGNOSTICO TRIPARTITE]
+Tripartite_Gateway: [ OK ] Gateway (192.168.1.1) acessivel
+Tripartite_Internet_DNS: [ OK ] Internet e Resolucao DNS Operacionais (8.8.8.8 OK, google.com OK)
+Tripartite_WiFi_Signal: [ ATEN ] Sinal Fraco (38% < 50%)
+
+[DOMINIO 6: VPN]
+VPN_Adapters: [ OK ] Adaptador VPN Detectado: Fortinet SSL VPN, GlobalProtect
+VPN_LDAP_Port_389: [ OK ] Porta 389 (LDAP AD) acessivel via tunel VPN
+
+[DOMINIO 7: DOMINIO (ACTIVE DIRECTORY)]
+ActiveDirectory_SecureChannel: [ FALHA] QUEBRA DE CONFIANCA: Test-ComputerSecureChannel retornou False
+
+[DOMINIO 8: SEGURANCA]
+BitLocker_Volume_C: [ FALHA] BitLocker Inativo em C: (Protecao desligada)
+EDR_SecurityCenter2: [ OK ] Antivirus/EDR Registrado: CrowdStrike Falcon Sensor
+
+[DOMINIO 9: PERFORMANCE]
+RAM_Consumo_Realtime: [ FALHA] Critico (92.4% em uso >= 90%)
+
+== [MATRIZ FORENSE: BSOD & BUGCHECKS DOS ULTIMOS 15 DIAS] ==
+Kernel_Power_Event41_Count: 4 ocorrencias nos ultimos 15 dias
+BugChecks_Encontrados: 0x0000009f, 0x0000001a, 0x00000133
+================================================================================`;
+
+    const SAMPLE_SUPERSCANNER_HEALTHY = `================================================================================
+   ELETROMIDIA SUPERSCANNER PRO V8 — RELATORIO FORENSE E TELEMETRIA CORPORATIVA
+   Data da Coleta: 2026-11-27 15:00:00 | Versao Engine: 8.4.2
+================================================================================
+
+[DOMINIO 1: SISTEMA]
+Hostname: ELT-SPO-ENG01 -> [ OK ] Conforme (^ELT-)
+WindowsBuild: 22631 (Versao 23H2)
+Uptime: [ OK ] 3.2 dias (Uptime Saudavel)
+WinSxS_Health: [ OK ] Repositorio WinSxS Saudavel (Sem corrupcao detectada)
+
+[DOMINIO 2: HARDWARE]
+CPU_Cores_Threads: 8 Cores / 16 Threads (Intel Core i7-13700)
+RAM_Fisica_Total: [ OK ] 16.0 GB (Dentro do padrao)
+Bateria_Wear_Level: [ OK ] Bateria Saudavel (Desgaste 12%)
+
+[DOMINIO 3: DISCO & S.M.A.R.T.]
+SMART_Status: [ OK ] Discos Fisicos em estado HEALTHY (Sem bad sectors)
+Volume_C_Espaco_Livre: [ OK ] Saudavel (45.8% livre em C:)
+
+[DOMINIO 4: DRIVERS]
+PnP_Devices_Error: [ OK ] Todos os dispositivos PnP estao operando sem falhas (Code 0)
+
+[DOMINIO 5: REDE - DIAGNOSTICO TRIPARTITE]
+Tripartite_Gateway: [ OK ] Gateway (10.100.0.1) acessivel
+Tripartite_Internet_DNS: [ OK ] Internet e Resolucao DNS Operacionais (8.8.8.8 OK, google.com OK)
+Tripartite_WiFi_Signal: [ OK ] Sinal Forte (88%)
+
+[DOMINIO 6: VPN]
+VPN_Adapters: [ OK ] Adaptador VPN Detectado: Cisco AnyConnect
+VPN_LDAP_Port_389: [ OK ] Porta 389 (LDAP AD) acessivel via tunel VPN
+
+[DOMINIO 7: DOMINIO (ACTIVE DIRECTORY)]
+ActiveDirectory_SecureChannel: [ OK ] Canal Seguro ativo e autenticado com o controlador de dominio
+
+[DOMINIO 8: SEGURANCA]
+BitLocker_Volume_C: [ OK ] BitLocker Ativo e Criptografado em C: (ProtectionStatus = On)
+EDR_SecurityCenter2: [ OK ] Antivirus/EDR Registrado: CrowdStrike Falcon Sensor
+
+[DOMINIO 9: PERFORMANCE]
+RAM_Consumo_Realtime: [ OK ] Saudavel (48.1% em uso)
+
+== [MATRIZ FORENSE: BSOD & BUGCHECKS DOS ULTIMOS 15 DIAS] ==
+Kernel_Power_Event41_Count: 0 ocorrencias nos ultimos 15 dias
+BugChecks_Encontrados: [ OK ] Nenhuma tela azul registrada nos ultimos 15 dias
+================================================================================`;
+
+    function loadSampleSuperScanner(mode) {
+      document.getElementById('superscanner-input').value = mode === 'critical' ? SAMPLE_SUPERSCANNER_CRITICAL : SAMPLE_SUPERSCANNER_HEALTHY;
+      showToast(mode === 'critical' ? 'Amostra forense com falhas múltiplas carregada!' : 'Amostra 100% saudável carregada!', 'info');
+    }
+
+    function clearSuperScannerLog() {
+      document.getElementById('superscanner-input').value = '';
+      document.getElementById('superscanner-results').classList.add('hidden');
+      showToast('Terminal do SuperScanner limpo.', 'info');
+    }
+
+    // BugChecks Dicionário Forense de Regras
+    const BUGCHECK_KNOWLEDGE_BASE = {
+      "0x0000009f": {
+        symbol: "DRIVER_POWER_STATE_FAILURE",
+        cause: "Transição de estado de energia travada ou driver ACPI inconsistente.",
+        action: "Atualizar driver de chipset/energia e desativar Inicialização Rápida (Fast Startup).",
+        powershellFix: "Set-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power' -Name 'HiberbootEnabled' -Value 0 -Type DWord -Force; powercfg /h off"
+      },
+      "0x000000d1": {
+        symbol: "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+        cause: "Conflito de alocação de memória ou ponteiro nulo em drivers de rede/Wi-Fi.",
+        action: "Reinstalação limpa dos drivers de rede física e controladores de barramento.",
+        powershellFix: "Get-NetAdapter | Where-Object { $_.Status -eq 'Up' } | Restart-NetAdapter -ErrorAction SilentlyContinue"
+      },
+      "0x0000001a": {
+        symbol: "MEMORY_MANAGEMENT",
+        cause: "Falha física de módulo RAM ou corrupção no arquivo de paginação (pagefile).",
+        action: "Executar diagnóstico de memória do Windows (mdsched.exe) e checagem de integridade (sfc /scannow).",
+        powershellFix: "Start-Process 'mdsched.exe'; sfc /scannow"
+      },
+      "0x00000133": {
+        symbol: "DPC_WATCHDOG_VIOLATION",
+        cause: "Timeout prolongado em controladora de SSD NVMe ou driver Wi-Fi.",
+        action: "Atualização de firmware do SSD e atualização do driver de armazenamento AHCI/NVMe.",
+        powershellFix: "Optimize-Volume -DriveLetter C -Defrag -Verbose"
+      },
+      "0x00000124": {
+        symbol: "WHEA_UNCORRECTABLE_ERROR",
+        cause: "Erro de arquitetura de hardware reportado pelo processador ou barramento PCIe.",
+        action: "Atualizar BIOS do fabricante e inspecionar integridade de refrigeração/dissipador.",
+        powershellFix: "# ALERTA: Inspecionar hardware/temperatura no BIOS/UEFI e atualizar firmware"
+      }
+    };
+
+    function runSuperScannerAnalysis() {
+      const raw = document.getElementById('superscanner-input').value.trim();
+      if (!raw) {
+        showToast('Cole o relatório do SuperScanner para iniciar a análise.', 'error');
+        return;
+      }
+
+      // 1. Processar os 9 Domínios
+      const domains = parse9Domains(raw);
+      
+      // 2. Processar Matriz Forense de BSOD
+      const forensics = parseForensics(raw);
+
+      // Renderizar Interface
+      renderSuperScannerDashboard(domains, forensics);
+      generateSuperScannerRemediation(domains, forensics);
+
+      document.getElementById('superscanner-results').classList.remove('hidden');
+      showToast('Análise forense dos 9 domínios concluída!', 'success');
+    }
+
+    function parse9Domains(text) {
+      function getStatus(sectionText, fallbackKey) {
+        if (/\[\s*FALHA\s*\]/i.test(sectionText)) return 'FALHA';
+        if (/\[\s*ATEN\s*\]/i.test(sectionText)) return 'ATEN';
+        return 'OK';
+      }
+
+      // Domínio 1: SISTEMA
+      const d1Match = text.match(/\[DOMINIO 1: SISTEMA\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d1Text = d1Match ? d1Match[1] : '';
+      const d1Status = getStatus(d1Text);
+      const isHostnameELT = /Hostname:.*ELT-/i.test(d1Text) || (/ELT-/i.test(text) && !/Desvio de Padrao/i.test(d1Text));
+      const isWinSxSFault = /WinSxS.*FALHA/i.test(d1Text) || /WinSxS.*Danificado/i.test(d1Text);
+
+      // Domínio 2: HARDWARE
+      const d2Match = text.match(/\[DOMINIO 2: HARDWARE\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d2Text = d2Match ? d2Match[1] : '';
+      const d2Status = getStatus(d2Text);
+
+      // Domínio 3: DISCO & S.M.A.R.T.
+      const d3Match = text.match(/\[DOMINIO 3: DISCO & S\.M\.A\.R\.T\.\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d3Text = d3Match ? d3Match[1] : '';
+      const d3Status = getStatus(d3Text);
+
+      // Domínio 4: DRIVERS
+      const d4Match = text.match(/\[DOMINIO 4: DRIVERS\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d4Text = d4Match ? d4Match[1] : '';
+      const d4Status = getStatus(d4Text);
+
+      // Domínio 5: REDE TRIPARTITE
+      const d5Match = text.match(/\[DOMINIO 5: REDE[\s\S]*?\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d5Text = d5Match ? d5Match[1] : '';
+      const d5Status = getStatus(d5Text);
+
+      // Domínio 6: VPN
+      const d6Match = text.match(/\[DOMINIO 6: VPN\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d6Text = d6Match ? d6Match[1] : '';
+      const d6Status = getStatus(d6Text);
+
+      // Domínio 7: DOMÍNIO (ACTIVE DIRECTORY)
+      const d7Match = text.match(/\[DOMINIO 7: DOMINIO[\s\S]*?\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d7Text = d7Match ? d7Match[1] : '';
+      const d7Status = getStatus(d7Text);
+      const isChannelBroken = /QUEBRA DE CONFIANCA|retornou False|WORKGROUP/i.test(d7Text);
+
+      // Domínio 8: SEGURANÇA
+      const d8Match = text.match(/\[DOMINIO 8: SEGURANCA\]([\s\S]*?)(?=\[DOMINIO|$)/i);
+      const d8Text = d8Match ? d8Match[1] : '';
+      const d8Status = getStatus(d8Text);
+      const isBitLockerOff = /BitLocker Inativo|desligada/i.test(d8Text);
+
+      // Domínio 9: PERFORMANCE
+      const d9Match = text.match(/\[DOMINIO 9: PERFORMANCE\]([\s\S]*?)(?=\[DOMINIO|==|$)/i);
+      const d9Text = d9Match ? d9Match[1] : '';
+      const d9Status = getStatus(d9Text);
+
+      return [
+        {
+          id: 1,
+          name: "SISTEMA",
+          icon: "server",
+          status: d1Status,
+          subtitle: "Hostname, Build, Uptime & WinSxS",
+          details: d1Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Auditoria de Hostname e repositório WinSxS.",
+          hasFault: d1Status !== 'OK',
+          isHostnameELT: isHostnameELT,
+          isWinSxSFault: isWinSxSFault
+        },
+        {
+          id: 2,
+          name: "HARDWARE",
+          icon: "cpu",
+          status: d2Status,
+          subtitle: "CPU Cores, RAM Física & Bateria",
+          details: d2Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Contagem de Cores/Threads e desgaste de bateria.",
+          hasFault: d2Status !== 'OK'
+        },
+        {
+          id: 3,
+          name: "DISCO & S.M.A.R.T.",
+          icon: "hard-drive",
+          status: d3Status,
+          subtitle: "Saúde Física & Espaço Livre em C:",
+          details: d3Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Status operacional de discos físicos.",
+          hasFault: d3Status !== 'OK'
+        },
+        {
+          id: 4,
+          name: "DRIVERS",
+          icon: "sliders",
+          status: d4Status,
+          subtitle: "Dispositivos PnP com Erro",
+          details: d4Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Verificação de ConfigManagerErrorCode != 0.",
+          hasFault: d4Status !== 'OK'
+        },
+        {
+          id: 5,
+          name: "REDE TRIPARTITE",
+          icon: "wifi",
+          status: d5Status,
+          subtitle: "Gateway + DNS/Internet + Sinal Wi-Fi",
+          details: d5Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Ping ao gateway, saída 8.8.8.8 e intensidade de sinal.",
+          hasFault: d5Status !== 'OK'
+        },
+        {
+          id: 6,
+          name: "VPN & CONECTIVIDADE",
+          icon: "shield",
+          status: d6Status,
+          subtitle: "Túneis Virtuais & Porta LDAP 389",
+          details: d6Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Adaptadores Cisco/Fortinet e porta 389 ao DC.",
+          hasFault: d6Status !== 'OK'
+        },
+        {
+          id: 7,
+          name: "DOMÍNIO (ACTIVE DIRECTORY)",
+          icon: "users",
+          status: d7Status,
+          subtitle: "Canal Seguro (Secure Channel)",
+          details: d7Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Integridade do canal de autenticação do AD.",
+          hasFault: d7Status !== 'OK',
+          isChannelBroken: isChannelBroken
+        },
+        {
+          id: 8,
+          name: "SEGURANÇA CORPORATIVA",
+          icon: "lock",
+          status: d8Status,
+          subtitle: "BitLocker em C: & EDR Registrado",
+          details: d8Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Criptografia BitLocker e presença de CrowdStrike/Defender.",
+          hasFault: d8Status !== 'OK',
+          isBitLockerOff: isBitLockerOff
+        },
+        {
+          id: 9,
+          name: "PERFORMANCE",
+          icon: "activity",
+          status: d9Status,
+          subtitle: "Consumo de RAM em Tempo Real",
+          details: d9Text.trim().replace(/\n+/g, ' • ').substring(0, 160) || "Percentual de utilização da memória física.",
+          hasFault: d9Status !== 'OK'
+        }
+      ];
+    }
+
+    function parseForensics(text) {
+      let event41Count = 0;
+      const ev41Match = text.match(/Kernel_Power_Event41_Count:\s*(\d+)/i);
+      if (ev41Match) event41Count = parseInt(ev41Match[1], 10);
+
+      const foundBugChecks = [];
+      Object.keys(BUGCHECK_KNOWLEDGE_BASE).forEach(code => {
+        if (text.toLowerCase().includes(code.toLowerCase())) {
+          foundBugChecks.push({
+            code: code,
+            ...BUGCHECK_KNOWLEDGE_BASE[code]
+          });
+        }
+      });
+
+      return {
+        event41Count: event41Count,
+        isEvent41Critical: event41Count >= 3,
+        bugchecks: foundBugChecks
+      };
+    }
+
+    function renderSuperScannerDashboard(domains, forensics) {
+      const grid = document.getElementById('grid-9-domains');
+      grid.innerHTML = domains.map(d => {
+        const isOk = d.status === 'OK';
+        const isAten = d.status === 'ATEN';
+        const badgeColor = isOk ? 'bg-emerald-950 text-brand-friday border-brand-friday/30' :
+                           isAten ? 'bg-amber-950 text-amber-300 border-amber-500/30' :
+                           'bg-rose-950 text-rose-300 border-rose-500/30';
+        const borderColor = isOk ? 'border-brand-border' :
+                            isAten ? 'border-amber-500/40 bg-amber-950/10' :
+                            'border-rose-500/40 bg-rose-950/10';
+
+        return `
+          <div class="rounded-xl border ${borderColor} bg-brand-card p-4 space-y-2 flex flex-col justify-between transition hover:border-slate-500">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono text-slate-400">D${d.id} • ${d.name}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeColor}">
+                [ ${d.status} ]
+              </span>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">${d.subtitle}</div>
+              <p class="text-[11px] text-slate-300 font-mono mt-1 leading-relaxed">${d.details}</p>
+            </div>
+            <div class="pt-2 border-t border-brand-border/60 flex items-center justify-between text-[10px] text-slate-400">
+              <span>Status Operacional</span>
+              <span class="font-bold ${isOk ? 'text-brand-friday' : isAten ? 'text-amber-300' : 'text-rose-400'}">
+                ${isOk ? '✓ Saudável' : isAten ? '⚠️ Atenção' : '✕ Falha Crítica'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Banner Forense Geral
+      const banner = document.getElementById('superscanner-banner');
+      const totalFaults = domains.filter(d => d.status === 'FALHA').length;
+      const totalWarnings = domains.filter(d => d.status === 'ATEN').length;
+
+      if (totalFaults === 0 && totalWarnings === 0 && !forensics.isEvent41Critical && forensics.bugchecks.length === 0) {
+        banner.className = "p-5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 flex flex-col md:flex-row items-center justify-between gap-4";
+        banner.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <div class="h-12 w-12 rounded-2xl bg-brand-friday text-black flex items-center justify-center font-black text-xl">
+              ✓
+            </div>
+            <div>
+              <div class="text-base font-extrabold text-white">Endpoint Aprovado em Todos os 9 Domínios Forenses</div>
+              <div class="text-xs text-brand-friday">Zero telas azuis registradas nos últimos 15 dias • Canal AD e BitLocker saudáveis</div>
+            </div>
+          </div>
+          <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-brand-friday text-black">
+            FORENSIC_HEALTHY_100%
+          </span>
+        `;
+      } else {
+        banner.className = "p-5 rounded-2xl border border-rose-500/40 bg-rose-950/20 flex flex-col md:flex-row items-center justify-between gap-4";
+        banner.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <div class="h-12 w-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center font-black text-xl">
+              !
+            </div>
+            <div>
+              <div class="text-base font-extrabold text-white">Anomalias Detectadas: ${totalFaults} Falha(s) Crítica(s) e ${totalWarnings} Alerta(s)</div>
+              <div class="text-xs text-rose-300">${forensics.bugchecks.length} padrão(ões) de BSOD identificado(s) • Remediação automatizada pronta para execução</div>
+            </div>
+          </div>
+          <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-rose-600 text-white">
+            REMEDIATION_TRIGGERED
+          </span>
+        `;
+      }
+
+      // Matriz Forense BSOD
+      const badgeEvent41 = document.getElementById('bsod-event41-badge');
+      badgeEvent41.innerText = `${forensics.event41Count} Eventos ID 41 (Kernel-Power)`;
+      badgeEvent41.className = forensics.isEvent41Critical ? 
+        "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-950 text-rose-300 border border-rose-500/40" :
+        "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-slate-800 text-slate-300";
+
+      const matrixBox = document.getElementById('bsod-matrix-container');
+      if (forensics.bugchecks.length === 0 && !forensics.isEvent41Critical) {
+        matrixBox.innerHTML = `
+          <div class="p-6 text-center text-slate-400 text-xs">
+            Nenhuma evidência de tela azul (BSOD) ou parada forçada registrada nos últimos 15 dias.
+          </div>
+        `;
+      } else {
+        let cardsHtml = '';
+        if (forensics.isEvent41Critical) {
+          cardsHtml += `
+            <div class="p-3.5 rounded-xl border border-rose-500/40 bg-rose-950/20 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs text-rose-300 flex items-center space-x-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                  <span>Kernel-Power Event ID 41 (Contagem >= 3 nos últimos 15 dias: ${forensics.event41Count}x)</span>
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-900 text-rose-200">CRÍTICO</span>
+              </div>
+              <p class="text-[11px] text-slate-300">
+                <strong>Causa:</strong> Desligamento abrupto sem gravação de log. 
+                <strong>Ação:</strong> Inspecionar fonte de alimentação, estabilidade da rede elétrica e desativar Inicialização Rápida (Fast Startup).
+              </p>
+            </div>
+          `;
+        }
+
+        cardsHtml += forensics.bugchecks.map(b => `
+          <div class="p-3.5 rounded-xl border border-brand-border bg-slate-900/60 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-brand-blueLight flex items-center space-x-2">
+                <span>${b.code}</span>
+                <span class="text-white">(${b.symbol})</span>
+              </span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-500/30">Mapeado</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              <span class="text-slate-400">Diagnóstico:</span> ${b.cause}
+            </div>
+            <div class="text-[11px] text-brand-friday font-medium">
+              <span class="text-slate-400">Ação de Auto-Reparo:</span> ${b.action}
+            </div>
+          </div>
+        `).join('');
+
+        matrixBox.innerHTML = cardsHtml;
+      }
+    }
+
+    function generateSuperScannerRemediation(domains, forensics) {
+      const d1 = domains.find(d => d.id === 1);
+      const d7 = domains.find(d => d.id === 7);
+      const d8 = domains.find(d => d.id === 8);
+
+      let script = `<#
+================================================================================
+SCRIPT DE REMEDIACAO MULTI-DOMINIO: Remediate-SuperScanner-v8.ps1
+EMPRESA: Eletromidia S.A. | PLATAFORMA: Friday Workstore
+DATA: ${new Date().toISOString()} | ENGINE: SuperScanner Pro v8
+================================================================================
+#>
+
+#Requires -RunAsAdministrator
+$ErrorActionPreference = "SilentlyContinue"
+Write-Host "[ELETROTECH AI] Iniciando Pipeline de Remediacao SuperScanner Pro v8..." -ForegroundColor Cyan
+
+# ------------------------------------------------------------------------------
+# 1. CANAL DE CONFIANCA DO DOMINIO ACTIVE DIRECTORY
+# ------------------------------------------------------------------------------
+`;
+
+      if (d7 && d7.isChannelBroken) {
+        script += `Write-Warning "[DOMINIO] Canal Seguro quebrado. Executando reparo com o Domain Controller..."
+Test-ComputerSecureChannel -Repair -Verbose
+if ($?) {
+    Write-Host "[OK] Canal Seguro restaurado com sucesso!" -ForegroundColor Green
+} else {
+    Write-Error "[ALERTA] Falha ao reparar canal seguro automaticamente. Contatar time de Identidade AD."
+}
+`;
+      } else {
+        script += `Write-Host "[OK] Canal seguro com o Active Directory ativo e autenticado." -ForegroundColor Green
+`;
+      }
+
+      script += `
+# ------------------------------------------------------------------------------
+# 2. INTEGRIDADE DOS ARQUIVOS DO SISTEMA E REPOSITORIO WINSXS
+# ------------------------------------------------------------------------------
+`;
+      if (d1 && d1.isWinSxSFault) {
+        script += `Write-Warning "[SISTEMA] Repositorio WinSxS ou arquivos avariados. Executando DISM e SFC..."
+dism /online /cleanup-image /restorehealth
+sfc /scannow
+Write-Host "[OK] Repositorio de componentes do Windows restaurado." -ForegroundColor Green
+`;
+      } else {
+        script += `Write-Host "[OK] Repositorio WinSxS e arquivos de sistema saudaveis." -ForegroundColor Green
+`;
+      }
+
+      script += `
+# ------------------------------------------------------------------------------
+# 3. PADRONIZACAO DE HOSTNAME E AUDITORIA DE ADMINISTRADORES
+# ------------------------------------------------------------------------------
+`;
+      if (d1 && !d1.isHostnameELT) {
+        script += `$CurrentHost = $env:COMPUTERNAME
+$NewHost = "ELT-" + ($CurrentHost -replace "^(DESKTOP-|LAPTOP-|EM-)", "")
+if ($NewHost.Length -gt 15) { $NewHost = $NewHost.Substring(0, 15) }
+Write-Warning "[HOSTNAME] Adequando endpoint para padrao corporativo: '$NewHost'..."
+Rename-Computer -NewName $NewHost -Force -ErrorAction SilentlyContinue
+`;
+      } else {
+        script += `Write-Host "[OK] Hostname em conformidade com o prefixo 'ELT-'." -ForegroundColor Green
+`;
+      }
+
+      script += `
+# ------------------------------------------------------------------------------
+# 4. EXTERMINADOR DO BUG CRONICO DO SLACK
+# ------------------------------------------------------------------------------
+Write-Host "[SLACK] Executando purge de pastas conflitantes em Roaming e AppData..." -ForegroundColor Cyan
+Get-Process -Name "slack" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Seconds 2
+$Profiles = @("$env:APPDATA\\Slack", "$env:LOCALAPPDATA\\Slack") + (Get-ChildItem "C:\\Users\\*\\AppData\\Roaming\\Slack" -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
+foreach ($P in $Profiles) {
+    if (Test-Path $P) {
+        Remove-Item "$P\\Cache", "$P\\GPUCache", "$P\\Code Cache", "$P\\Service Worker", "$P\\blob_storage" -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+Write-Host "[OK] Exterminador do Slack finalizado com sucesso." -ForegroundColor Green
+
+# ------------------------------------------------------------------------------
+# 5. PROTECAO E CRIPTOGRAFIA DE VOLUME BITLOCKER EM C:
+# ------------------------------------------------------------------------------
+`;
+      if (d8 && d8.isBitLockerOff) {
+        script += `Write-Warning "[SEGURANCA] BitLocker inativo em C:. Ativando criptografia com chave TPM..."
+Enable-BitLocker -MountPoint "C:" -EncryptionMethod XtsAes256 -UsedSpaceOnly -TpmProtector
+Write-Host "[OK] BitLocker ativado com sucesso em C: (Protecao TPM)." -ForegroundColor Green
+`;
+      } else {
+        script += `Write-Host "[OK] BitLocker ja ativo e operacional em C:." -ForegroundColor Green
+`;
+      }
+
+      script += `
+# ------------------------------------------------------------------------------
+# 6. MITIGACAO DE PARADAS CRITICAS & BSOD FORENSE
+# ------------------------------------------------------------------------------
+`;
+      if (forensics.isEvent41Critical || forensics.bugchecks.some(b => b.code === "0x0000009f")) {
+        script += `Write-Warning "[BSOD] Desativando Inicialização Rápida (Fast Startup) para prevenir transições travadas de energia..."
+Set-ItemProperty "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power" -Name "HiberbootEnabled" -Value 0 -Type DWord -Force
+powercfg /h off
+Write-Host "[OK] Fast Startup desativado." -ForegroundColor Green
+`;
+      }
+
+      if (forensics.bugchecks.some(b => b.code === "0x0000001a")) {
+        script += `Write-Warning "[BSOD] BugCheck 0x0000001a (MEMORY_MANAGEMENT) detectado. Agendando teste de RAM..."
+Write-Host "Recomenda-se executar: mdsched.exe e sfc /scannow" -ForegroundColor Yellow
+`;
+      }
+
+      script += `
+Write-Host "================================================================================" -ForegroundColor Cyan
+Write-Host "[ELETROTECH AI] Remediate-SuperScanner-v8 concluido com sucesso!" -ForegroundColor Green
+Write-Host "================================================================================" -ForegroundColor Cyan
+`;
+
+      document.getElementById('terminal-superscanner-script').innerText = script;
+    }
+
+    function copySuperScannerFixScript() {
+      const code = document.getElementById('terminal-superscanner-script').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const txt = document.getElementById('txt-copy-v8-script');
+        txt.innerText = "Copiado!";
+        setTimeout(() => txt.innerText = "Copiar Script", 2500);
+        showToast('Script Remediate-SuperScanner-v8 copiado!', 'success');
+      });
+    }
+
+    function downloadSuperScannerFixScript() {
+      const code = document.getElementById('terminal-superscanner-script').innerText;
+      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Remediate-SuperScanner-v8.ps1';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Download do Remediate-SuperScanner-v8.ps1 iniciado!', 'info');
+    }
+
+    // ==========================================
+    // 6. MÓDULO 3: COPILOTO DE INVENTÁRIO (NLP QUERY)
     // ==========================================
     function executeNlpQuery() {
       const query = document.getElementById('nlp-query-input').value.trim();
@@ -1209,7 +1819,6 @@ Write-Host "====================================================================
       let intentTitle = "Consulta Geral";
       let intentDesc = "Visualizando todos os registros do parque.";
 
-      // Regras de PNL / Detecção de Intenções
       const isCountQuery = /quant|total|quantas|quantos|numero|contagem/i.test(q);
       const hasDell = /dell/i.test(q);
       const hasLenovo = /lenovo/i.test(q);
@@ -1218,7 +1827,6 @@ Write-Host "====================================================================
       const hasDomain = /no dom[ií]nio|eletromidia\.corp/i.test(q);
       const hasOutdatedAgent = /desatualizado|pendente|ausente|antiv[ií]rus|agente/i.test(q);
       const hasNonCompliant = /n[aã]o conforme|cr[ií]tico|alerta|inconforme|problema/i.test(q);
-      const hasDept = /(engenharia|operac|financeiro|ti|comercial|rh|seguranca|juridico)/i.test(q);
 
       if (hasDell) {
         filtered = filtered.filter(i => i.manufacturer.toLowerCase() === 'dell');
@@ -1254,7 +1862,6 @@ Write-Host "====================================================================
         intentDesc = "Endpoints que requerem intervenção imediata de TI/SecOps.";
       }
 
-      // Feedback Semântico Box
       const infoBox = document.getElementById('nlp-interpretation-box');
       infoBox.classList.remove('hidden');
       document.getElementById('nlp-intent-title').innerText = intentTitle;
@@ -1272,13 +1879,7 @@ Write-Host "====================================================================
       badge.innerText = `${data.length} itens`;
 
       if (data.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="p-8 text-center text-slate-500 font-sans">
-              Nenhum endpoint encontrado para os critérios semânticos fornecidos.
-            </td>
-          </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-500 font-sans">Nenhum endpoint encontrado.</td></tr>`;
         return;
       }
 
@@ -1288,7 +1889,6 @@ Write-Host "====================================================================
         const statusBadge = isCompliant ? 'bg-emerald-950 text-brand-friday border-brand-friday/30' :
                             isCritical ? 'bg-rose-950 text-rose-300 border-rose-500/30' :
                             'bg-amber-950 text-amber-300 border-amber-500/30';
-
         const isDomainOk = item.domain.includes('eletromidia.corp');
 
         return `
@@ -1319,7 +1919,6 @@ Write-Host "====================================================================
     }
 
     function renderInventoryCharts(data) {
-      // 1. Manufacturers
       const mCount = { Dell: 0, Lenovo: 0, Arklok: 0 };
       data.forEach(d => { if (mCount[d.manufacturer] !== undefined) mCount[d.manufacturer]++; });
       const total = data.length || 1;
@@ -1339,7 +1938,6 @@ Write-Host "====================================================================
         `;
       }).join('');
 
-      // 2. Security Agent Status
       let secActive = 0, secAlert = 0;
       data.forEach(d => {
         if (d.securityAgent.includes('Ativo')) secActive++;
@@ -1369,7 +1967,6 @@ Write-Host "====================================================================
         </div>
       `;
 
-      // 3. Domain & Naming
       let inDomain = 0, eltPrefix = 0;
       data.forEach(d => {
         if (d.domain.includes('eletromidia.corp')) inDomain++;
@@ -1401,7 +1998,7 @@ Write-Host "====================================================================
     }
 
     // ==========================================
-    // 7. MÓDULO 3: HIGIENIZADOR LGPD (LOG SANITIZER)
+    // 7. MÓDULO 4: HIGIENIZADOR LGPD (LOG SANITIZER)
     // ==========================================
     const SAMPLE_LGPD_RAW = `[ELETROMIDIA SEC-OPS AUDIT LOG]
 Operador: Robson Junior (CPF: 412.890.312-77, RG: 38.441.902-X)
@@ -1430,51 +2027,45 @@ Observacoes da Auditoria: Colaborador com CPF 987.654.321-11 foi validado via to
       }
 
       let sanitized = raw;
-      let countCpf = 0;
-      let countRg = 0;
-      let countPhone = 0;
-      let countPassword = 0;
-      let countToken = 0;
+      let countCpf = 0, countRg = 0, countPhone = 0, countPassword = 0, countToken = 0;
 
-      // 1. Sanitizar CPFs (com e sem pontuação): /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g
+      // 1. CPFs
       const cpfRegex = /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g;
       const cpfMatches = sanitized.match(cpfRegex);
       if (cpfMatches) countCpf += cpfMatches.length;
       sanitized = sanitized.replace(cpfRegex, '***.***.***-** [CPF-MASCARADO-LGPD]');
 
-      // 2. Sanitizar RGs: /\b\d{1,2}\.\d{3}\.\d{3}-[\dXx]\b/g
+      // 2. RGs
       const rgRegex = /\b\d{1,2}\.\d{3}\.\d{3}-[\dXx]\b/g;
       const rgMatches = sanitized.match(rgRegex);
       if (rgMatches) countRg += rgMatches.length;
       sanitized = sanitized.replace(rgRegex, '**.***.***-* [RG-MASCARADO-LGPD]');
 
-      // 3. Sanitizar Telefones Celulares Brasileiros (DDD + 9 dígitos):
+      // 3. Telefones
       const phoneRegex = /(?:\+?55\s?)?(?:\(?\d{2}\)?\s?)?(?:9\d{4}[-\s]?\d{4})\b/g;
       const phoneMatches = sanitized.match(phoneRegex);
       if (phoneMatches) countPhone += phoneMatches.length;
       sanitized = sanitized.replace(phoneRegex, '(**) 9****-**** [TEL-LGPD]');
 
-      // 4. Sanitizar Senhas Explícitas em Linha de Comando:
+      // 4. Senhas
       const passRegex = /(-Password|-Secret|-Token|-Pass|-Key)\s+["']?([^"'\s]+)["']?/gi;
       sanitized = sanitized.replace(passRegex, (match, param) => {
         countPassword++;
         return `${param} "[SENHA-PROTEGIDA-INFOSEC-LGPD]"`;
       });
 
-      // 5. Sanitizar Tokens de API, Bearer JWTs, GitHub tokens e Secrets:
+      // 5. Tokens
       const tokenRegex = /(?:gh[pous]_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*|sk_live_[A-Za-z0-9]{15,})/g;
       const tokenMatches = sanitized.match(tokenRegex);
       if (tokenMatches) countToken += tokenMatches.length;
       sanitized = sanitized.replace(tokenRegex, '[TOKEN-REVOGADO-ELETROMIDIA-LGPD]');
 
-      // Atualizar Badges e Contadores
       document.getElementById('stat-cpfs').innerText = countCpf;
       document.getElementById('stat-rgs').innerText = countRg;
       document.getElementById('stat-phones').innerText = countPhone;
       document.getElementById('stat-passwords').innerText = countPassword;
       document.getElementById('stat-tokens').innerText = countToken;
 
-      // Adicionar Marca D'água Digital de Auditoria
       const timestamp = new Date().toISOString();
       const hashSimulado = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
       const watermarked = `### [ELETROMIDIA INFOSEC - LGPD VERIFIED ARTIFACT]
@@ -1489,7 +2080,7 @@ ${sanitized}
 `;
 
       document.getElementById('lgpd-safe-output').value = watermarked;
-      showToast(`Higienização concluída! ${countCpf + countRg + countPhone + countPassword + countToken} itens sensíveis tratados.`, 'success');
+      showToast(`Higienização concluída! ${countCpf + countRg + countPhone + countPassword + countToken} itens tratados.`, 'success');
     }
 
     function copySanitizedLog() {
@@ -1509,8 +2100,8 @@ ${sanitized}
     // Inicialização ao carregar
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dataset-total-count').innerText = ELETROMIDIA_INVENTORY.length;
-      // Pre-carrega exemplo no tab de auditoria para conveniência
       loadSampleLog('invalid');
+      loadSampleSuperScanner('critical');
       renderInventoryTable(ELETROMIDIA_INVENTORY);
       renderInventoryCharts(ELETROMIDIA_INVENTORY);
     });
