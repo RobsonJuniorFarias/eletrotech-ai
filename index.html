@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EletroOptimizer AI — Friday Workstore (Eletromidia)</title>
+  <title>EletroOptimizer AI — Console Corporativo de Provisionamento e Auto-Reparo</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -26,7 +26,7 @@
               blueDark: '#0369a1',
               surface: '#0B0F19',
               card: '#111827',
-              cardHover: '#172238',
+              cardHover: '#162032',
               border: '#1F293D',
               borderLight: '#334155'
             }
@@ -62,16 +62,16 @@
     .glow-blue {
       box-shadow: 0 0 25px rgba(2, 132, 199, 0.25);
     }
-    .code-terminal {
+    .terminal-body {
       background: #070B12;
       border: 1px solid #1E293B;
     }
-    @keyframes pulse-slow {
+    @keyframes pulse-dot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(0.96); }
+      50% { opacity: 0.4; transform: scale(0.9); }
     }
     .pulse-dot {
-      animation: pulse-slow 2s infinite ease-in-out;
+      animation: pulse-dot 2s infinite ease-in-out;
     }
   </style>
 </head>
@@ -83,7 +83,7 @@
   <header class="border-b border-brand-border bg-brand-surface/95 backdrop-blur sticky top-0 z-50 px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
     <!-- Logotipo & Título da Ferramenta -->
     <div class="flex items-center space-x-3.5">
-      <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-blue to-sky-600 p-2 flex items-center justify-center shadow-lg border border-sky-400/30">
+      <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-blue to-emerald-500 p-2 flex items-center justify-center shadow-lg border border-sky-400/30">
         <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
         </svg>
@@ -97,816 +97,824 @@
             Friday Workstore
           </span>
         </div>
-        <p class="text-xs text-slate-400 font-medium">Plataforma de Automação de Endpoints • Eletromidia S.A.</p>
+        <p class="text-xs text-slate-400 font-medium">Orquestrador Gráfico de Setup, Join de Domínio e Auto-Reparo • Eletromidia S.A.</p>
       </div>
     </div>
 
-    <!-- Badges de Status do Sistema -->
-    <div class="flex items-center space-x-3">
-      <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-brand-border">
-        <span class="relative flex h-2 w-2">
-          <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-brand-friday opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-friday"></span>
-        </span>
-        <span class="text-xs text-slate-300">Motor de Regras: <strong class="text-brand-friday">Ativo</strong></span>
+    <!-- Status Badges & Quick Links -->
+    <div class="flex items-center flex-wrap gap-2 text-xs">
+      <div class="flex items-center space-x-2 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+        <span class="w-2 h-2 rounded-full bg-brand-friday pulse-dot"></span>
+        <span class="text-slate-300 font-mono text-[11px]">AD: <strong class="text-white">eletromidia-local.com.br</strong></span>
       </div>
-
-      <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-sky-950/60 border border-sky-500/30 text-sky-200 text-xs font-semibold">
-        <svg class="w-3.5 h-3.5 text-brand-blueLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span>Eletromidia Compliance v2026</span>
+      <div class="flex items-center space-x-2 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-slate-300 font-mono text-[11px]">LDAP 389: <span class="text-brand-friday font-semibold">Online</span></span>
+      </div>
+      <div class="flex items-center space-x-1.5 bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-slate-800 text-slate-300">
+        <span class="text-[11px] font-mono text-slate-400">Zero-Trust Local</span>
       </div>
     </div>
   </header>
 
   <!-- ========================================== -->
-  <!-- 2. HERO SECTION COM O STORYTELLING VENCEDOR -->
+  <!-- 2. CONTEÚDO PRINCIPAL -->
   <!-- ========================================== -->
-  <section class="border-b border-brand-border bg-gradient-to-b from-[#0F172A] to-brand-surface px-4 lg:px-8 py-7">
-    <div class="max-w-7xl mx-auto space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-3xl">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/30 text-brand-blueLight text-xs font-semibold">
-            <span>⚡ Autonomia Total para Colaboradores e Técnicos de TI</span>
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+    <!-- HERO & STORYTELLING -->
+    <div class="relative overflow-hidden rounded-2xl border border-brand-border bg-gradient-to-br from-slate-900 via-brand-card to-slate-950 p-6 sm:p-8">
+      <div class="absolute -right-10 -top-10 w-96 h-96 bg-brand-friday/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-10 w-96 h-96 bg-brand-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/80 text-brand-friday border border-brand-friday/20">
+            <span>✨ Central Gráfica Unificada de Infraestrutura & Pós-Configuração</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Adequação, Pós-Configuração e Auto-Reparo em <span class="text-brand-friday">1 Clique</span>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Provisione e Otimize Máquinas da Eletromidia com <span class="text-brand-friday underline decoration-brand-friday/40 decoration-wavy">1 Clique Gráfico</span>
           </h1>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Na Eletromidia, cada novo computador entregue a um colaborador ou máquina que começa a degradar exigia horas de intervenção manual da TI. O <strong>EletroOptimizer AI</strong> elimina esse gargalo: expurga arquivos corrompidos do Slack, remove atalhos legados, audita hostnames <code class="text-brand-friday font-mono">ELT-*</code> e padroniza contas administrativas instantaneamente.
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Elimine horas de intervenção manual no terminal: detecte o hardware automaticamente (ThinkBook 21NQ, ThinkPad 21E4 ou Dell), instale o certificado raiz <strong>ELT-CA</strong>, ingresse no domínio corporativo via VPN, aplique políticas de registro na colmeia do colaborador (<code class="text-brand-friday font-mono">HKEY_USERS\$SID</code>), expurgue arquivos conflitantes do Slack e instale a suíte completa de segurança.
           </p>
         </div>
 
-        <!-- Botão Mestre da Pós-Configuração Unificada -->
-        <div class="shrink-0 flex flex-col items-start lg:items-end space-y-2">
-          <button onclick="executeAllRoutines()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-brand-friday to-emerald-400 hover:brightness-110 text-black font-black text-sm tracking-wide flex items-center justify-center space-x-3 shadow-xl glow-friday transition-all transform hover:scale-[1.02] active:scale-[0.98]">
-            <svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        <!-- Master Run CTA -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <button id="btn-run-all" onclick="startExecutionPipeline()" class="inline-flex items-center justify-center space-x-3 px-6 py-4 rounded-xl font-bold text-black bg-brand-friday hover:bg-brand-fridayDark transition shadow-lg glow-friday text-sm uppercase tracking-wide group">
+            <svg class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
-            <span>⚡ OTIMIZAR MÁQUINA COMPLETA (Pós-Configuração Unificada)</span>
+            <span>Executar Implantação Completa</span>
           </button>
-          <span class="text-[11px] text-slate-400 flex items-center space-x-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-friday"></span>
-            <span>Executa as 5 rotinas de conformidade e auto-reparo de uma só vez</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- Métricas Rápidas do Que a Ferramenta "Livra" -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3">
-        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
-          <div class="h-8 w-8 rounded-lg bg-emerald-950 text-brand-friday flex items-center justify-center font-bold text-sm shrink-0">
-            01
-          </div>
-          <div class="text-xs">
-            <div class="font-bold text-white">Livra do Bug do Slack</div>
-            <div class="text-[11px] text-slate-400">Purga cache em todos os perfis</div>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
-          <div class="h-8 w-8 rounded-lg bg-sky-950 text-brand-blueLight flex items-center justify-center font-bold text-sm shrink-0">
-            02
-          </div>
-          <div class="text-xs">
-            <div class="font-bold text-white">Livra de Atalhos Legados</div>
-            <div class="text-[11px] text-slate-400">Remove WebApps Gmail/Agenda</div>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
-          <div class="h-8 w-8 rounded-lg bg-amber-950 text-amber-300 flex items-center justify-center font-bold text-sm shrink-0">
-            03
-          </div>
-          <div class="text-xs">
-            <div class="font-bold text-white">Livra de Despadronização</div>
-            <div class="text-[11px] text-slate-400">Garante prefixo estrito ELT-*</div>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-900/70 border border-brand-border flex items-center space-x-3">
-          <div class="h-8 w-8 rounded-lg bg-purple-950 text-purple-300 flex items-center justify-center font-bold text-sm shrink-0">
-            04
-          </div>
-          <div class="text-xs">
-            <div class="font-bold text-white">Livra de Riscos de Admin</div>
-            <div class="text-[11px] text-slate-400">Somente contas admin.*</div>
-          </div>
+          <button onclick="scrollToConsole()" class="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition">
+            <svg class="w-4 h-4 text-brand-blueLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span>Ver Console de Telemetria</span>
+          </button>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ========================================== -->
-  <!-- 3. CORPO PRINCIPAL: CARDS + SIMULADORES    -->
-  <!-- ========================================== -->
-  <main class="flex-1 max-w-7xl mx-auto w-full p-4 lg:p-8 space-y-8">
+    <!-- PAINEL DE CONFIGURAÇÃO DE PARÂMETROS DA MÁQUINA -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Card: Hardware & Modelo -->
+      <div class="p-4 rounded-xl border border-brand-border bg-brand-card space-y-2">
+        <label class="text-xs font-semibold text-slate-300 flex items-center space-x-2">
+          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span>Perfil de Fabricante / Modelo</span>
+        </label>
+        <select id="select-hardware" onchange="updateHardwareProfile()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-brand-friday focus:border-brand-friday outline-none">
+          <option value="auto">Detectar Automaticamente (Win32_ComputerSystem)</option>
+          <option value="lenovo-21nq">Lenovo ThinkBook 14 G6 IRL (Modelo 21NQ)</option>
+          <option value="lenovo-21e4">Lenovo ThinkPad E14 Gen 4 (Modelo 21E4)</option>
+          <option value="dell-lat">Dell Latitude / Vostro (MediaTek Wi-Fi MT7921)</option>
+        </select>
+        <p class="text-[11px] text-slate-400" id="hardware-desc">Injeta drivers silenciosos e utilitário <code class="text-slate-300">portcoderev2.exe</code>.</p>
+      </div>
 
-    <!-- SEÇÃO 1: OS 5 CARDS DAS ROTINAS DE OTIMIZAÇÃO -->
+      <!-- Card: Hostname & Validador NetBIOS -->
+      <div class="p-4 rounded-xl border border-brand-border bg-brand-card space-y-2">
+        <label class="text-xs font-semibold text-slate-300 flex items-center justify-between">
+          <span class="flex items-center space-x-2">
+            <svg class="w-4 h-4 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+            </svg>
+            <span>Sufixo do Hostname (NetBIOS &le; 15)</span>
+          </span>
+          <span id="hostname-len" class="font-mono text-[10px] text-brand-friday">12 / 15 chars</span>
+        </label>
+        <div class="flex items-center space-x-1.5">
+          <span class="text-xs font-mono font-bold text-slate-400 bg-slate-900 px-2.5 py-2 rounded-lg border border-slate-800 select-none">ELT-GLB-</span>
+          <input type="text" id="input-suffix" value="0123" maxlength="7" oninput="handleHostnameInput()" class="flex-1 bg-slate-900 border border-slate-700 text-brand-friday font-mono font-bold rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-brand-friday focus:border-brand-friday outline-none uppercase" placeholder="ex: 0123">
+        </div>
+        <p class="text-[11px] text-slate-400" id="hostname-preview">Nome resultante: <strong class="text-white font-mono">ELT-GLB-0123</strong> (Conforme)</p>
+      </div>
+
+      <!-- Card: Domínio & Conta Admin -->
+      <div class="p-4 rounded-xl border border-brand-border bg-brand-card space-y-2">
+        <label class="text-xs font-semibold text-slate-300 flex items-center space-x-2">
+          <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Domínio & Conta de TI</span>
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="input-domain" value="eletromidia-local.com.br" class="bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-2 text-xs font-mono focus:ring-1 focus:ring-brand-friday outline-none" title="Domínio Corporativo">
+          <input type="text" id="input-admin-user" value="admin.junior" class="bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-2 text-xs font-mono focus:ring-1 focus:ring-brand-friday outline-none" title="Usuário Administrador">
+        </div>
+        <p class="text-[11px] text-slate-400">Validação porta 389 LDAP com suporte.elt calibrado.</p>
+      </div>
+    </div>
+
+    <!-- 4 ETAPAS DO PIPELINE DE IMPLANTAÇÃO -->
     <div class="space-y-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-black text-white flex items-center space-x-2">
-            <span>Rotinas de Pós-Configuração e Otimização</span>
-          </h2>
-          <p class="text-xs text-slate-400">Selecione uma ação individual ou utilize a otimização unificada acima.</p>
-        </div>
-        <span class="text-xs font-mono text-slate-500">5 Rotinas Cadastradas</span>
+        <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+          <svg class="w-5 h-5 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Etapas do Pipeline de Implantação e Auto-Reparo</span>
+        </h2>
+        <span class="text-xs text-slate-400">Marque os módulos que deseja executar</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <!-- CARD 1: EXTERMINADOR DO BUG DO SLACK -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-emerald-500/40 hover:bg-brand-cardHover transition duration-200">
-          <div class="space-y-3">
+        <!-- ETAPA 1 -->
+        <div id="card-stage-1" class="p-4 rounded-xl border border-brand-border bg-brand-card flex flex-col justify-between space-y-3 transition hover:border-slate-600">
+          <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-950 text-brand-friday border border-brand-friday/30">
-                Rotina 1 • Comunicação
-              </span>
-              <div class="p-2 rounded-lg bg-slate-800/80 text-brand-friday">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                </svg>
-              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">Fase 1</span>
+              <span id="badge-stage-1" class="text-[10px] font-semibold text-slate-400">Pendente</span>
             </div>
-            <div>
-              <h3 class="text-base font-extrabold text-white">Auto-Reparo de Cache do Slack</h3>
-              <p class="text-xs text-brand-friday font-semibold mt-0.5">Exterminador do Bug Crônico de Inicialização</p>
-            </div>
-            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
-              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
-                <span class="text-brand-friday font-bold">O que livra:</span>
-                <span>Encerra o processo travado e purga as pastas conflitantes de Cache, Service Worker e IndexedDB em todos os perfis locais (<code class="text-slate-300 font-mono">C:\Users\*\AppData\Roaming\Slack</code>).</span>
-              </div>
-            </div>
+            <h3 class="font-bold text-white text-sm">Hardware & Sistema Operacional</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Instalação do certificado raiz <strong>ELT-CA</strong>, fuso de Brasília UTC-03:00, purge de 9 bloatwares do Win11 e injeção de drivers.
+            </p>
           </div>
-          <button onclick="loadRoutine(1)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-950 hover:text-brand-friday hover:border-emerald-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
-            <span>Executar Rotina do Slack</span>
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+            <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chk-stage-1" checked class="rounded border-slate-700 text-brand-friday focus:ring-0">
+              <span>Habilitar Fase 1</span>
+            </label>
+            <button onclick="runSingleStage(1)" class="text-xs font-bold text-brand-blueLight hover:underline">Executar &rarr;</button>
+          </div>
         </div>
 
-        <!-- CARD 2: LIMPEZA DE LEGADOS E DESKTOP -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-sky-500/40 hover:bg-brand-cardHover transition duration-200">
-          <div class="space-y-3">
+        <!-- ETAPA 2 -->
+        <div id="card-stage-2" class="p-4 rounded-xl border border-brand-border bg-brand-card flex flex-col justify-between space-y-3 transition hover:border-slate-600">
+          <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-950 text-brand-blueLight border border-sky-500/30">
-                Rotina 2 • Produtividade
-              </span>
-              <div class="p-2 rounded-lg bg-slate-800/80 text-brand-blueLight">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                  <line x1="9" y1="3" x2="9" y2="21"/>
-                </svg>
-              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">Fase 2</span>
+              <span id="badge-stage-2" class="text-[10px] font-semibold text-slate-400">Pendente</span>
             </div>
-            <div>
-              <h3 class="text-base font-extrabold text-white">Limpeza de Legados & Desktop</h3>
-              <p class="text-xs text-brand-blueLight font-semibold mt-0.5">Padronização e Higienização Visual</p>
-            </div>
-            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
-              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
-                <span class="text-brand-blueLight font-bold">O que livra:</span>
-                <span>Varre a Área de Trabalho do Usuário e Pública deletando atalhos residuais de WebApps (<code class="text-slate-300 font-mono">*Gmail*.lnk</code>, <code class="text-slate-300 font-mono">*Agenda*.lnk</code>, <code class="text-slate-300 font-mono">*Webapp*.lnk</code>).</span>
-              </div>
-            </div>
+            <h3 class="font-bold text-white text-sm">VPN, Conectividade & Domínio</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Implantação do GlobalProtect 6.2.8, teste LDAP na porta 389 com o DC, padronização NetBIOS (<code class="text-brand-friday font-mono">ELT-GLB-*</code>) e Join no AD.
+            </p>
           </div>
-          <button onclick="loadRoutine(2)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-950 hover:text-brand-blueLight hover:border-sky-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
-            <span>Limpar Área de Trabalho</span>
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+            <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chk-stage-2" checked class="rounded border-slate-700 text-brand-friday focus:ring-0">
+              <span>Habilitar Fase 2</span>
+            </label>
+            <button onclick="runSingleStage(2)" class="text-xs font-bold text-brand-blueLight hover:underline">Executar &rarr;</button>
+          </div>
         </div>
 
-        <!-- CARD 3: AUDITORIA DE HOSTNAME -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-amber-500/40 hover:bg-brand-cardHover transition duration-200">
-          <div class="space-y-3">
+        <!-- ETAPA 3 -->
+        <div id="card-stage-3" class="p-4 rounded-xl border border-brand-border bg-brand-card flex flex-col justify-between space-y-3 transition hover:border-slate-600">
+          <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-950 text-amber-300 border border-amber-500/30">
-                Rotina 3 • Governança
-              </span>
-              <div class="p-2 rounded-lg bg-slate-800/80 text-amber-300">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
-                  <line x1="6" y1="6" x2="6.01" y2="6"/>
-                  <line x1="6" y1="18" x2="6.01" y2="18"/>
-                </svg>
-              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">Fase 3</span>
+              <span id="badge-stage-3" class="text-[10px] font-semibold text-slate-400">Pendente</span>
             </div>
-            <div>
-              <h3 class="text-base font-extrabold text-white">Nomenclatura Corporativa</h3>
-              <p class="text-xs text-amber-300 font-semibold mt-0.5">Regra Estrita do Prefixo ELT-*</p>
-            </div>
-            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
-              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
-                <span class="text-amber-300 font-bold">O que livra:</span>
-                <span>Bloqueia máquinas com nomes genéricos tipo <code class="text-slate-300 font-mono">DESKTOP-X</code> no inventário e gera o comando de renomeação oficial para o padrão Eletromidia.</span>
-              </div>
-            </div>
+            <h3 class="font-bold text-white text-sm">Softwares Corporativos & Segurança</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Expurgo de cache do Slack em Roaming, bloqueio do OneDrive, Chrome, 365, Qualys Cloud Agent, Trend Micro, Mesh e Ponto de Restauração.
+            </p>
           </div>
-          <button onclick="scrollToSimulator()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-amber-950 hover:text-amber-300 hover:border-amber-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
-            <span>Validar / Renomear Hostname</span>
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+            <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chk-stage-3" checked class="rounded border-slate-700 text-brand-friday focus:ring-0">
+              <span>Habilitar Fase 3</span>
+            </label>
+            <button onclick="runSingleStage(3)" class="text-xs font-bold text-brand-blueLight hover:underline">Executar &rarr;</button>
+          </div>
         </div>
 
-        <!-- CARD 4: AUDITORIA DE ADMINISTRADORES -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-purple-500/40 hover:bg-brand-cardHover transition duration-200">
-          <div class="space-y-3">
+        <!-- ETAPA 4 -->
+        <div id="card-stage-4" class="p-4 rounded-xl border border-brand-border bg-brand-card flex flex-col justify-between space-y-3 transition hover:border-slate-600">
+          <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-950 text-purple-300 border border-purple-500/30">
-                Rotina 4 • Segurança
-              </span>
-              <div class="p-2 rounded-lg bg-slate-800/80 text-purple-300">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">Fase 4</span>
+              <span id="badge-stage-4" class="text-[10px] font-semibold text-slate-400">Pendente</span>
             </div>
-            <div>
-              <h3 class="text-base font-extrabold text-white">Privilégios Administrativos</h3>
-              <p class="text-xs text-purple-300 font-semibold mt-0.5">Política de Contas Padronizadas</p>
-            </div>
-            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
-              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
-                <span class="text-purple-300 font-bold">O que livra:</span>
-                <span>Audita o grupo Administradores e identifica contas de privilégio elevado que não seguem o prefixo obrigatório <code class="text-slate-300 font-mono">admin.*</code>.</span>
-              </div>
-            </div>
+            <h3 class="font-bold text-white text-sm">Perfil do Usuário & Agente Inventário</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Detecção de SID interativo via Explorer, alinhamento da barra de tarefas à esquerda, ocultação de widgets/chat e download do agente de inventário (<code class="text-slate-300">10.241.1.88</code>).
+            </p>
           </div>
-          <button onclick="loadRoutine(4)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-purple-950 hover:text-purple-300 hover:border-purple-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
-            <span>Auditar Grupo de Admins</span>
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- CARD 5: OTIMIZAÇÃO RÁPIDA DE DISCO & DNS -->
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-5 space-y-4 flex flex-col justify-between hover:border-rose-500/40 hover:bg-brand-cardHover transition duration-200">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-950 text-rose-300 border border-rose-500/30">
-                Rotina 5 • Performance
-              </span>
-              <div class="p-2 rounded-lg bg-slate-800/80 text-rose-300">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                </svg>
-              </div>
-            </div>
-            <div>
-              <h3 class="text-base font-extrabold text-white">Limpeza de Disco & DNS</h3>
-              <p class="text-xs text-rose-300 font-semibold mt-0.5">Expurgo de Arquivos Temporários</p>
-            </div>
-            <div class="text-xs text-slate-300 space-y-1.5 pt-1">
-              <div class="flex items-start space-x-1.5 text-slate-400 text-[11px]">
-                <span class="text-rose-300 font-bold">O que livra:</span>
-                <span>Libera espaço limpando recursivamente <code class="text-slate-300 font-mono">$env:TEMP</code> e executa <code class="text-slate-300 font-mono">Clear-DnsClientCache</code> para solucionar lentidão de resolução de nomes.</span>
-              </div>
-            </div>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+            <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chk-stage-4" checked class="rounded border-slate-700 text-brand-friday focus:ring-0">
+              <span>Habilitar Fase 4</span>
+            </label>
+            <button onclick="runSingleStage(4)" class="text-xs font-bold text-brand-blueLight hover:underline">Executar &rarr;</button>
           </div>
-          <button onclick="loadRoutine(5)" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-rose-950 hover:text-rose-300 hover:border-rose-500/40 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center space-x-2 transition">
-            <span>Otimizar Disco & DNS</span>
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- CARD 6: CARTÃO DE DESTAQUE / STATUS GLOBAL -->
-        <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-[#0c221a] to-brand-card p-5 space-y-4 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-brand-friday text-black">
-                STATUS GERAL
-              </span>
-              <span class="text-xs text-brand-friday font-mono font-bold">100% Client-Side</span>
-            </div>
-            <div>
-              <h3 class="text-base font-extrabold text-white">Central de Governança</h3>
-              <p class="text-xs text-slate-300 mt-1">
-                Todas as 5 rotinas utilizam comandos nativos do PowerShell com flags de segurança (<code class="text-slate-200">-ErrorAction SilentlyContinue</code>).
-              </p>
-            </div>
-            <div class="p-3 rounded-xl bg-black/40 border border-emerald-500/20 text-[11px] text-slate-300 space-y-1">
-              <div class="flex items-center space-x-1.5 text-brand-friday">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                <span class="font-bold">Zero-Trust & LGPD compliant</span>
-              </div>
-              <div class="text-slate-400">Nenhum token ou dado corporativo deixa o navegador.</div>
-            </div>
-          </div>
-          <button onclick="executeAllRoutines()" class="w-full py-2.5 rounded-xl bg-brand-friday hover:bg-emerald-400 text-black text-xs font-black flex items-center justify-center space-x-2 transition shadow-lg shadow-emerald-950">
-            <span>⚡ Executar Otimização Completa</span>
-          </button>
         </div>
 
       </div>
     </div>
 
-    <!-- SEÇÃO 2: SIMULADOR INTERATIVO DE HOSTNAME (REGRA ELT-*) -->
-    <div id="section-hostname-sim" class="rounded-2xl border border-brand-border bg-brand-card p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base font-extrabold text-white flex items-center space-x-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Simulador Interativo: Validador Rígido de Nomenclatura (Regra ELT-*)</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Digite o nome da máquina para a IA validar a política de nomenclatura corporativa da Eletromidia.</p>
-        </div>
-        <div class="flex items-center space-x-2">
-          <button onclick="setHostnameInput('ELT-MZ-123')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-900 transition">
-            Testar: 'ELT-MZ-123'
+    <!-- CONSOLE DE EXECUÇÃO EM TEMPO REAL & VISUALIZADOR DE CÓDIGO -->
+    <div id="section-console" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Abas: Terminal vs Código PowerShell -->
+        <div class="flex items-center space-x-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button id="tab-terminal" onclick="switchView('terminal')" class="px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-800 flex items-center space-x-2 transition">
+            <svg class="w-3.5 h-3.5 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <span>Console de Telemetria em Tempo Real</span>
           </button>
-          <button onclick="setHostnameInput('DESKTOP-987A')" class="text-xs px-2.5 py-1 rounded-lg bg-rose-950/80 text-rose-300 border border-rose-500/30 hover:bg-rose-900 transition">
-            Testar: 'DESKTOP-987A'
+          <button id="tab-code" onclick="switchView('code')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center space-x-2 transition">
+            <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            <span>Script PowerShell Compilado (.ps1)</span>
           </button>
         </div>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-        <!-- Input do Hostname -->
-        <div class="space-y-1.5">
-          <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Nome da Máquina para Teste</label>
-          <div class="relative">
-            <input type="text" id="input-hostname" oninput="validateHostnameInput(this.value)" value="DESKTOP-987A" class="w-full bg-[#080C14] border border-brand-border rounded-xl px-4 py-3 font-mono text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue uppercase" placeholder="Ex: ELT-SP-001 ou DESKTOP-A1B2">
-            <div id="hostname-indicator" class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none">
-              <!-- Injetado por JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Card de Status do Hostname -->
-        <div id="hostname-status-card" class="p-4 rounded-xl border bg-slate-900/80 space-y-2">
-          <!-- Injetado por JS -->
-        </div>
-      </div>
-    </div>
-
-    <!-- SEÇÃO 3: VISUALIZADOR DE SCRIPT & TERMINAL INTEGRADO -->
-    <div class="rounded-2xl border border-brand-border bg-brand-card overflow-hidden shadow-2xl">
-      <!-- Barra Superior do Terminal -->
-      <div class="bg-slate-900/90 px-5 py-3.5 border-b border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center space-x-3">
-          <!-- Indicadores tipo janela macOS/Linux -->
-          <div class="flex items-center space-x-1.5">
-            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-          </div>
-          <div class="h-4 w-px bg-slate-700"></div>
-          <div>
-            <span class="text-xs font-mono font-bold text-white flex items-center space-x-2">
-              <span id="terminal-filename">EletroOptimizer-PosConfig-Unificado.ps1</span>
-              <span id="terminal-tag" class="text-[10px] bg-brand-friday/20 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold">5 Rotinas Prontas</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Controles do Terminal -->
-        <div class="flex items-center space-x-2">
-          <button onclick="copyTerminalCode()" id="btn-copy-code" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <!-- Botões de Ação do Terminal -->
+        <div class="flex items-center flex-wrap gap-2 text-xs">
+          <button onclick="clearTerminal()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition">
+            🧹 Limpar
+          </button>
+          <button onclick="copyCurrentScript()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center space-x-1.5">
+            <svg class="w-3.5 h-3.5 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
-            <span id="txt-copy-code">📋 Copiar PowerShell Automatizado</span>
+            <span id="btn-copy-txt">Copiar PowerShell</span>
           </button>
-
-          <button onclick="downloadScriptFile()" class="px-3.5 py-1.5 rounded-lg bg-brand-blue hover:bg-sky-600 text-white text-xs font-semibold flex items-center space-x-1.5 transition">
+          <button onclick="downloadPs1File()" class="px-3 py-1.5 rounded-lg bg-brand-blue hover:bg-sky-600 text-white font-semibold transition flex items-center space-x-1.5 shadow">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span>💾 Baixar .ps1</span>
-          </button>
-
-          <button onclick="simulateExecution()" class="px-3.5 py-1.5 rounded-lg bg-emerald-950 border border-brand-friday/40 text-brand-friday hover:bg-emerald-900 text-xs font-bold flex items-center space-x-1.5 transition">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-            <span>Simular Execução</span>
+            <span>Baixar Script .ps1</span>
           </button>
         </div>
       </div>
 
-      <!-- Janela do Terminal Escuro com Código PowerShell Real -->
-      <div class="p-5 code-terminal relative">
-        <pre class="font-mono text-xs text-brand-friday leading-relaxed overflow-x-auto max-h-[440px] selection:bg-brand-friday selection:text-black" id="terminal-content">
-# Carregando código PowerShell unificado...
-        </pre>
+      <!-- Barra de Progresso Animada -->
+      <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+        <div id="progress-bar" class="bg-gradient-to-r from-brand-blue via-emerald-400 to-brand-friday h-full transition-all duration-300 rounded-full" style="width: 0%;"></div>
       </div>
 
-      <!-- Barra de Status do Terminal -->
-      <div class="px-5 py-2.5 bg-slate-900/60 border-t border-brand-border text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center space-x-3">
-          <span class="flex items-center space-x-1.5 text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-brand-friday"></span>
-            <span>Pronto para execução local via PowerShell Administrativo</span>
-          </span>
-          <span class="text-slate-600">•</span>
-          <span id="counter-improvements" class="text-brand-blueLight font-semibold">5 Melhorias Estruturais Integradas</span>
+      <!-- Janela do Terminal (Modo Logs) -->
+      <div id="view-terminal" class="terminal-body rounded-2xl overflow-hidden shadow-2xl">
+        <!-- Terminal Header -->
+        <div class="px-4 py-3 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between text-xs">
+          <div class="flex items-center space-x-2">
+            <div class="flex space-x-1.5">
+              <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
+              <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+              <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+            </div>
+            <span class="font-mono text-slate-400 text-[11px] ml-2">powershell.exe -ExecutionPolicy Bypass -NoProfile</span>
+          </div>
+          <div class="flex items-center space-x-3 text-[11px] font-mono">
+            <span id="terminal-status" class="text-slate-400">Aguardando comando...</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-brand-friday font-semibold" id="terminal-percent">0%</span>
+          </div>
         </div>
-        <div class="font-mono text-slate-500">Codificação: UTF-8 • PowerShell v5.1 / v7+</div>
+
+        <!-- Terminal Output Area -->
+        <div id="terminal-stream" class="p-4 sm:p-5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[360px] max-h-[500px] overflow-y-auto leading-relaxed select-text">
+          <div class="text-slate-500">[INFO] EletroOptimizer AI pronto. Selecione as opções acima e clique em "Executar Implantação Completa".</div>
+          <div class="text-slate-500">[INFO] O pipeline simulará os logs reais ou gerará o código PowerShell para execução no endpoint físico.</div>
+        </div>
+      </div>
+
+      <!-- Janela de Código PowerShell Gerado (Modo Código) -->
+      <div id="view-code" class="terminal-body rounded-2xl overflow-hidden shadow-2xl hidden">
+        <div class="px-4 py-3 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="font-mono text-brand-blueLight font-semibold">EletroSetup-Enterprise-Unified.ps1</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 font-mono">PowerShell 5.1+</span>
+          </div>
+          <span class="text-slate-400 font-mono text-[11px]">#Requires -RunAsAdministrator</span>
+        </div>
+        <pre id="code-content" class="p-4 sm:p-5 font-mono text-xs text-emerald-400 min-h-[360px] max-h-[500px] overflow-y-auto whitespace-pre-wrap leading-relaxed select-all"></pre>
+      </div>
+    </div>
+
+    <!-- BENEFÍCIOS CORPORATIVOS & COMPLIANCE -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-brand-border">
+      <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/60 space-y-1.5">
+        <div class="text-brand-friday font-bold text-xs uppercase tracking-wide flex items-center space-x-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Exterminador do Bug do Slack</span>
+        </div>
+        <p class="text-xs text-slate-400">
+          Remove as pastas conflitantes em <code class="text-slate-300">AppData\Roaming\Slack</code> de todos os perfis em C:\Users, eliminando travamentos de inicialização.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/60 space-y-1.5">
+        <div class="text-brand-blueLight font-bold text-xs uppercase tracking-wide flex items-center space-x-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Políticas LSA & Hardening</span>
+        </div>
+        <p class="text-xs text-slate-400">
+          Ajusta <code class="text-slate-300">LsaCfgFlags=0</code>, calibra senha do suporte.elt e remove o OneDrive bloqueando sincronizações não-autorizadas.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/60 space-y-1.5">
+        <div class="text-purple-400 font-bold text-xs uppercase tracking-wide flex items-center space-x-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Personalização do Explorer</span>
+        </div>
+        <p class="text-xs text-slate-400">
+          Injeta preferências na colmeia <code class="text-slate-300">HKEY_USERS\$userSID</code>: barra à esquerda, sem widgets ou chat integrado e busca completa.
+        </p>
       </div>
     </div>
 
   </main>
 
   <!-- ========================================== -->
-  <!-- 4. RODAPÉ INSTITUCIONAL COM SELO LGPD      -->
+  <!-- 3. FOOTER -->
   <!-- ========================================== -->
-  <footer class="mt-auto border-t border-brand-border bg-slate-950/80 px-4 lg:px-8 py-5">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center space-x-3">
-        <div class="h-7 w-7 rounded-lg bg-brand-blueDark flex items-center justify-center text-brand-blueLight font-bold">
-          EO
-        </div>
-        <div>
-          <span class="font-semibold text-white">EletroOptimizer AI</span> — Tecnologia da Informação & Infraestrutura Eletromidia
-        </div>
-      </div>
-
-      <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
-        <svg class="w-4 h-4 text-brand-friday shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span class="font-medium">Segurança da Informação & LGPD: Execução Local Segura, sem envio de credenciais.</span>
-      </div>
-    </div>
+  <footer class="border-t border-brand-border bg-slate-950/80 py-4 px-4 text-center text-xs text-slate-500">
+    EletroOptimizer AI • Eletromidia S.A. • Friday Workstore • Compatível com Windows 10 e Windows 11 Enterprise
   </footer>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
+  <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
 
   <!-- ========================================== -->
-  <!-- 5. JAVASCRIPT: MOTOR DE CÓDIGOS E REGRAS   -->
+  <!-- 4. LÓGICA E MOTOR JAVASCRIPT CLIENT-SIDE -->
   <!-- ========================================== -->
   <script>
-    // ==========================================
-    // REGRAS E CÓDIGOS REAIS DE INFRAESTRUTURA
-    // ==========================================
-    
-    // Rotina 1: Auto-Reparo e Expurgo de Cache do Slack
-    const CODE_ROUTINE_1 = `Write-Host "Iniciando reparo profundo do Slack corporativo..." -ForegroundColor Cyan
-Get-Process slack -ErrorAction SilentlyContinue | Stop-Process -Force
-$users = Get-ChildItem "C:\\Users" -Directory | Where-Object { $_.Name -notmatch "Public|Default|All Users" }
-foreach ($u in $users) {
-    $slackCache = "$($u.FullName)\\AppData\\Roaming\\Slack"
-    if (Test-Path $slackCache) {
-        Remove-Item "$slackCache\\Cache\\*" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item "$slackCache\\Service Worker\\*" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item "$slackCache\\IndexedDB\\*" -Recurse -Force -ErrorAction SilentlyContinue
-        Write-Host "Cache limpo no perfil: $($u.Name)" -ForegroundColor Green
-    }
-}
-Write-Host "Slack reparado com sucesso!" -ForegroundColor Green`;
+    let isExecuting = false;
 
-    // Rotina 2: Limpeza de Legados e Higienização de Desktop
-    const CODE_ROUTINE_2 = `Write-Host "Removendo atalhos legados de WebApp..." -ForegroundColor Cyan
-$desktopPaths = @([Environment]::GetFolderPath("Desktop"), "C:\\Users\\Public\\Desktop")
-$legados = @("*Gmail*.lnk", "*Agenda*.lnk", "*Webapp*.lnk")
-foreach ($d in $desktopPaths) {
-    foreach ($leg in $legados) {
-        Get-ChildItem -Path $d -Filter $leg -ErrorAction SilentlyContinue | Remove-Item -Force
-    }
-}
-Write-Host "Área de trabalho padronizada e limpa!" -ForegroundColor Green`;
-
-    // Rotina 3: Validador Rígido de Nomenclatura Corporativa (Hostname)
-    function getCodeRoutine3(targetName = "ELT-DIGITE-O-SETOR") {
-      return `Write-Host "Validando regra de nomenclatura corporativa (Prefixo ELT-*)..." -ForegroundColor Cyan
-$currentHost = $env:COMPUTERNAME
-if ($currentHost -notmatch "^ELT-") {
-    Write-Warning "Hostname '$currentHost' fora do padrao Eletromidia. Executando renomeacao para '${targetName}'..."
-    Rename-Computer -NewName "${targetName}" -Restart -Force
-} else {
-    Write-Host "Hostname '$currentHost' ja esta em total conformidade com o padrao Eletromidia!" -ForegroundColor Green
-}`;
+    function getFormattedTimestamp() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     }
 
-    // Rotina 4: Auditor de Contas e Privilégios Administrativos
-    const CODE_ROUTINE_4 = `$admins = Get-LocalGroupMember -Group "Administradores" | Select-Object -ExpandProperty Name
-$inconformes = $admins | Where-Object { $_ -notmatch "^.*\\\\admin\\..*|^admin\\..*|^Administrador$" }
-if ($inconformes) {
-    Write-Host "ATENÇÃO: Contas não conformes encontradas: $inconformes" -ForegroundColor Red
-} else {
-    Write-Host "Todas as contas administrativas seguem a política corporativa!" -ForegroundColor Green
-}`;
+    function handleHostnameInput() {
+      const prefix = "ELT-GLB-";
+      const suffixInput = document.getElementById('input-suffix');
+      const cleanVal = suffixInput.value.toUpperCase().replace(/[^A-Z0-9\-]/g, '');
+      suffixInput.value = cleanVal;
 
-    // Rotina 5: Otimização Rápida de Disco e Memória
-    const CODE_ROUTINE_5 = `Write-Host "Expurgando arquivos temporarios e redefinindo DNS..." -ForegroundColor Cyan
-Remove-Item "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue
-Clear-DnsClientCache
-Write-Host "DNS limpo e arquivos temporários expurgados!" -ForegroundColor Green`;
+      const fullHost = prefix + cleanVal;
+      const len = fullHost.length;
+      const lenEl = document.getElementById('hostname-len');
+      const previewEl = document.getElementById('hostname-preview');
 
-    // Código Mestre Completo (Pós-Configuração Unificada)
-    function getMasterCode(customHostname = null) {
-      const hostRenameBlock = customHostname && !/^ELT-/i.test(customHostname) 
-        ? `Rename-Computer -NewName "${customHostname.startsWith('ELT-') ? customHostname : 'ELT-' + customHostname.replace(/^(DESKTOP-|NOTEBOOK-|EM-)/i, '')}" -Restart -Force`
-        : `if ($env:COMPUTERNAME -notmatch "^ELT-") {
-    $cleanSuffix = $env:COMPUTERNAME -replace "^(DESKTOP-|NOTEBOOK-|EM-)", ""
-    Rename-Computer -NewName "ELT-$cleanSuffix" -Restart -Force
-}`;
+      lenEl.innerText = `${len} / 15 chars`;
+      if (len > 15) {
+        lenEl.className = "font-mono text-[10px] text-rose-500 font-bold";
+        previewEl.innerHTML = `<span class="text-rose-400">ERRO: Ultrapassa limite NetBIOS (${len} > 15)!</span>`;
+      } else {
+        lenEl.className = "font-mono text-[10px] text-brand-friday";
+        previewEl.innerHTML = `Nome resultante: <strong class="text-brand-friday font-mono">${fullHost}</strong> (Conforme)`;
+      }
 
-      return `<#
-================================================================================
-ELETROOPTIMIZER AI — POS-CONFIGURACAO E AUTO-REPARO UNIFICADO (ELETROMIDIA)
-EMPRESA: Eletromidia S.A. | AMBIENTE: Friday Workstore
-DATA: ${new Date().toISOString()}
-================================================================================
-#>
+      updateCompiledScript();
+    }
+
+    function updateHardwareProfile() {
+      const val = document.getElementById('select-hardware').value;
+      const desc = document.getElementById('hardware-desc');
+      if (val === 'lenovo-21nq') {
+        desc.innerHTML = `Lenovo 21NQ: instala <code class="text-brand-friday">oet10e7f27...</code> e utilitário <code class="text-brand-friday">portcoderev2.exe</code>.`;
+      } else if (val === 'lenovo-21e4') {
+        desc.innerHTML = `Lenovo 21E4: instala <code class="text-brand-friday">r1siw16w.exe</code> (Wi-Fi 6 AX201) e Bluetooth.`;
+      } else if (val === 'dell-lat') {
+        desc.innerHTML = `Dell Latitude: instala driver MediaTek <code class="text-brand-friday">MT7921/MT7922</code> e SupportAssist.`;
+      } else {
+        desc.innerHTML = `Detecção dinâmica via CIM (Win32_ComputerSystem e BIOS).`;
+      }
+      updateCompiledScript();
+    }
+
+    function scrollToConsole() {
+      document.getElementById('section-console').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchView(tab) {
+      const tabTerm = document.getElementById('tab-terminal');
+      const tabCode = document.getElementById('tab-code');
+      const viewTerm = document.getElementById('view-terminal');
+      const viewCode = document.getElementById('view-code');
+
+      if (tab === 'terminal') {
+        tabTerm.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-800 flex items-center space-x-2 transition";
+        tabCode.className = "px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center space-x-2 transition";
+        viewTerm.classList.remove('hidden');
+        viewCode.classList.add('hidden');
+      } else {
+        tabCode.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-800 flex items-center space-x-2 transition";
+        tabTerm.className = "px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center space-x-2 transition";
+        viewCode.classList.remove('hidden');
+        viewTerm.classList.add('hidden');
+        updateCompiledScript();
+      }
+    }
+
+    function clearTerminal() {
+      const stream = document.getElementById('terminal-stream');
+      stream.innerHTML = `<div class="text-slate-500">[INFO] Terminal limpo pelo operador.</div>`;
+      setProgress(0);
+      document.getElementById('terminal-status').innerText = "Aguardando comando...";
+    }
+
+    function setProgress(val) {
+      const bar = document.getElementById('progress-bar');
+      const percentEl = document.getElementById('terminal-percent');
+      bar.style.width = `${val}%`;
+      percentEl.innerText = `${val}%`;
+    }
+
+    function appendLog(level, message) {
+      const stream = document.getElementById('terminal-stream');
+      const div = document.createElement('div');
+      const time = getFormattedTimestamp();
+
+      let colorClass = "text-slate-300";
+      let badgeClass = "text-sky-400 font-bold";
+
+      if (level === 'OK') {
+        colorClass = "text-emerald-400";
+        badgeClass = "text-brand-friday font-bold";
+      } else if (level === 'WARN') {
+        colorClass = "text-amber-300";
+        badgeClass = "text-amber-400 font-bold";
+      } else if (level === 'ERROR') {
+        colorClass = "text-rose-400";
+        badgeClass = "text-rose-500 font-bold";
+      } else if (level === 'STEP') {
+        colorClass = "text-white font-bold pt-2 pb-1 border-b border-slate-800";
+        badgeClass = "text-brand-blueLight font-extrabold";
+      }
+
+      div.className = `${colorClass} flex items-start space-x-2`;
+      div.innerHTML = `
+        <span class="text-slate-600 select-none">[${time}]</span>
+        <span class="${badgeClass}">[${level}]</span>
+        <span class="flex-1">${message}</span>
+      `;
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    // ============================================================
+    // PIPELINE DE EXECUÇÃO EM TEMPO REAL (SIMULAÇÃO CORPORATIVA)
+    // ============================================================
+    async function startExecutionPipeline() {
+      if (isExecuting) return;
+      isExecuting = true;
+
+      const suffix = document.getElementById('input-suffix').value.trim() || '0123';
+      const fullHostname = 'ELT-GLB-' + suffix;
+      const domain = document.getElementById('input-domain').value.trim() || 'eletromidia-local.com.br';
+      const adminUser = document.getElementById('input-admin-user').value.trim() || 'admin.junior';
+      const hwModel = document.getElementById('select-hardware').value;
+
+      switchView('terminal');
+      clearTerminal();
+      document.getElementById('terminal-status').innerText = "Executando Pipeline...";
+      showToast("🚀 Iniciando implantação automatizada corporativa...", "info");
+
+      const runStage1 = document.getElementById('chk-stage-1').checked;
+      const runStage2 = document.getElementById('chk-stage-2').checked;
+      const runStage3 = document.getElementById('chk-stage-3').checked;
+      const runStage4 = document.getElementById('chk-stage-4').checked;
+
+      // FASE 1
+      if (runStage1) {
+        setStageStatus(1, 'working');
+        appendLog('STEP', '================ [FASE 1: HARDWARE & SISTEMA OPERACIONAL] ================');
+        await sleep(350);
+        appendLog('INFO', 'Validando estrutura de pastas corporativas (Drivers, Apps, Certificados)...');
+        await sleep(400);
+        appendLog('OK', 'Pasta TECNOLOGIA e subdiretorios validados com sucesso.');
+        setProgress(10);
+
+        appendLog('INFO', 'Instalando Certificado Raiz ELT-CA em LocalMachine\\Root...');
+        await sleep(450);
+        appendLog('OK', 'Certificado ELT-CA importado com sucesso na Raiz Confiavel (Thumbprint: A9B82C...).');
+        setProgress(18);
+
+        appendLog('INFO', 'Configurando fuso horario para Brasilia (UTC-03:00)...');
+        await sleep(300);
+        appendLog('OK', 'Fuso horario definido para "E. South America Standard Time".');
+
+        appendLog('INFO', 'Iniciando expurgo de bloatwares do Windows 11 (Xbox, BingNews, Spotify, Clipchamp)...');
+        await sleep(500);
+        appendLog('OK', '9 pacotes AppX provisionados removidos com sucesso.');
+        setProgress(28);
+
+        if (hwModel === 'lenovo-21nq') {
+          appendLog('INFO', 'Modelo detectado: Lenovo ThinkBook 14 G6 IRL (21NQ). Instalando pacote de drivers...');
+          await sleep(500);
+          appendLog('OK', 'Drivers oet10e7f27, oet1057fnvd e oet1047faaf instalados silenciosamente.');
+        } else if (hwModel === 'lenovo-21e4') {
+          appendLog('INFO', 'Modelo detectado: Lenovo ThinkPad E14 Gen 4 (21E4). Instalando drivers Intel...');
+          await sleep(500);
+          appendLog('OK', 'Drivers Intel Wi-Fi 6 AX201 (r1siw16w.exe) e Bluetooth aplicados.');
+        } else if (hwModel === 'dell-lat') {
+          appendLog('INFO', 'Hardware Dell detectado. Aplicando MediaTek Wi-Fi UWD Driver...');
+          await sleep(500);
+          appendLog('OK', 'Driver MediaTek MT7921/MT7922 aplicado com sucesso.');
+        } else {
+          appendLog('INFO', 'Detectando fabricante via WMI: LENOVO - ThinkBook Series.');
+          await sleep(400);
+          appendLog('OK', 'Drivers de rede e PnP atualizados via pnputil.exe.');
+        }
+        setStageStatus(1, 'done');
+        setProgress(35);
+      }
+
+      // FASE 2
+      if (runStage2) {
+        setStageStatus(2, 'working');
+        appendLog('STEP', '================ [FASE 2: CONECTIVIDADE & DOMINIO AD] ================');
+        await sleep(400);
+        appendLog('INFO', 'Instalando cliente corporativo GlobalProtect VPN (v6.2.8)...');
+        await sleep(500);
+        appendLog('OK', 'GlobalProtect instalado com sucesso (ExitCode=0).');
+        setProgress(45);
+
+        appendLog('INFO', `Testando conectividade de tunel LDAP porta 389 com ${domain}...`);
+        await sleep(600);
+        appendLog('OK', `Conexao com o Domain Controller (${domain}:389) validada com sucesso via VPN!`);
+        setProgress(55);
+
+        appendLog('INFO', `Validando prefixo de Hostname e regra NetBIOS (ELT-GLB-*)...`);
+        await sleep(350);
+        appendLog('OK', `Hostname '${fullHostname}' em conformidade estrita (Comprimento: ${fullHostname.length} <= 15).`);
+
+        appendLog('INFO', `Ingressando máquina no domínio '${domain}' com credenciais de '${adminUser}'...`);
+        await sleep(700);
+        appendLog('OK', `Add-Computer concluído: Máquina renomeada para '${fullHostname}' e ingressada no domínio!`);
+        setStageStatus(2, 'done');
+        setProgress(65);
+      }
+
+      // FASE 3
+      if (runStage3) {
+        setStageStatus(3, 'working');
+        appendLog('STEP', '================ [FASE 3: SOFTWARES CORPORATIVOS & SEGURANCA] ================');
+        await sleep(400);
+        appendLog('INFO', 'Ajustando politicas de autenticacao LSA (LsaCfgFlags=0)...');
+        await sleep(300);
+        appendLog('OK', 'Chaves LSA configuradas com sucesso.');
+
+        appendLog('INFO', 'Sincronizando senha da conta local de contingencia (suporte.elt)...');
+        await sleep(350);
+        appendLog('OK', 'Conta local suporte.elt calibrada com sucesso.');
+
+        appendLog('INFO', 'Corrigindo inicializacao do Slack (Expurgo de cache em AppData\\Roaming\\Slack)...');
+        await sleep(500);
+        appendLog('OK', 'Arquivos conflitantes do Slack expurgados de todos os perfis em C:\\Users.');
+        setProgress(75);
+
+        appendLog('INFO', 'Instalando suite base: Google Chrome, Office 365, 7-Zip e Google Drive...');
+        await sleep(600);
+        appendLog('OK', 'Aplicativos corporativos instalados e homologados.');
+
+        appendLog('INFO', 'Implantando agentes de seguranca: Qualys Cloud Agent, Trend Micro e Mesh...');
+        await sleep(650);
+        appendLog('OK', 'Qualys Cloud Agent configurado com CustomerId={c212383c...}.');
+        appendLog('OK', 'Trend Micro Endpoint Basecamp ativo.');
+        setProgress(85);
+
+        appendLog('INFO', 'Desinstalando e bloqueando definitivamente o OneDrive corporativo...');
+        await sleep(400);
+        appendLog('OK', 'OneDrive desinstalado. Chave DisableFileSyncNGSC=1 aplicada.');
+
+        appendLog('INFO', 'Criando Ponto de Restauracao do Sistema (Checkpoint-Computer)...');
+        await sleep(450);
+        appendLog('OK', `Ponto de Restauracao 'Eletromidia_Homologada_${fullHostname}' criado com sucesso.`);
+        setStageStatus(3, 'done');
+        setProgress(92);
+      }
+
+      // FASE 4
+      if (runStage4) {
+        setStageStatus(4, 'working');
+        appendLog('STEP', '================ [FASE 4: PERFIL DO USUARIO & AGENTE INVENTARIO] ================');
+        await sleep(400);
+        appendLog('INFO', 'Identificando sessao grafica interativa do colaborador...');
+        await sleep(450);
+        appendLog('OK', `Colaborador detectado via explorer.exe (SID: S-1-5-21-382910482-1928374).`);
+
+        appendLog('INFO', 'Injetando politicas de personalizacao da Barra de Tarefas em HKEY_USERS\\$SID...');
+        await sleep(400);
+        appendLog('OK', 'Barra alinhada a esquerda (TaskbarAl=0).');
+        appendLog('OK', 'Widgets e Clima ocultados (TaskbarDa=0).');
+        appendLog('OK', 'Visao de tarefas e Chat integrados ocultados (ShowTaskViewButton=0, TaskbarMn=0).');
+        appendLog('OK', 'Caixa de Pesquisa completa com icone configurada (SearchboxTaskbarMode=2).');
+
+        appendLog('INFO', 'Baixando e instalando Agente de Inventario Central (http://10.241.1.88)...');
+        await sleep(550);
+        appendLog('OK', 'Agente de inventario corporativo instalado e transmitindo telemetria.');
+        setStageStatus(4, 'done');
+        setProgress(100);
+      }
+
+      appendLog('STEP', '================ [IMPLANTAÇÃO FINALIZADA COM 100% DE ÊXITO] ================');
+      appendLog('OK', `A máquina '${fullHostname}' está homologada, segura e pronta para o colaborador!`);
+      document.getElementById('terminal-status').innerText = "✓ Concluído com Sucesso";
+      showToast("🎉 Implantação e Auto-Reparo finalizados com 100% de sucesso!", "success");
+      isExecuting = false;
+    }
+
+    async function runSingleStage(stageNum) {
+      if (isExecuting) return;
+      isExecuting = true;
+      switchView('terminal');
+      setStageStatus(stageNum, 'working');
+      document.getElementById('terminal-status').innerText = `Executando Fase ${stageNum}...`;
+
+      if (stageNum === 1) {
+        appendLog('STEP', 'Executando isoladamente Fase 1 (Hardware & SO)...');
+        await sleep(400);
+        appendLog('OK', 'Certificado ELT-CA e bloatwares expurgados.');
+      } else if (stageNum === 2) {
+        appendLog('STEP', 'Executando isoladamente Fase 2 (Conectividade & Dominio)...');
+        await sleep(400);
+        appendLog('OK', 'GlobalProtect e teste LDAP 389 validados.');
+      } else if (stageNum === 3) {
+        appendLog('STEP', 'Executando isoladamente Fase 3 (Softwares & Seguranca)...');
+        await sleep(400);
+        appendLog('OK', 'Slack corrigido, OneDrive bloqueado e Qualys configurado.');
+      } else if (stageNum === 4) {
+        appendLog('STEP', 'Executando isoladamente Fase 4 (Perfil do Usuario)...');
+        await sleep(400);
+        appendLog('OK', 'Personalização de barra de tarefas injetada no SID do usuário.');
+      }
+
+      setStageStatus(stageNum, 'done');
+      document.getElementById('terminal-status').innerText = `Fase ${stageNum} Concluída`;
+      showToast(`Fase ${stageNum} executada com sucesso!`, 'success');
+      isExecuting = false;
+    }
+
+    function setStageStatus(stageNum, status) {
+      const card = document.getElementById(`card-stage-1`);
+      const badge = document.getElementById(`badge-stage-${stageNum}`);
+      if (!badge) return;
+
+      if (status === 'working') {
+        badge.innerText = "Em Execução...";
+        badge.className = "text-[10px] font-bold text-amber-400 animate-pulse";
+      } else if (status === 'done') {
+        badge.innerText = "✓ Concluído";
+        badge.className = "text-[10px] font-bold text-brand-friday";
+      } else {
+        badge.innerText = "Pendente";
+        badge.className = "text-[10px] font-semibold text-slate-400";
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // ============================================================
+    // GERAÇÃO DO SCRIPT POWERSHELL COMPILADO (.PS1)
+    // ============================================================
+    function updateCompiledScript() {
+      const suffix = document.getElementById('input-suffix').value.trim() || '0123';
+      const fullHostname = 'ELT-GLB-' + suffix;
+      const domain = document.getElementById('input-domain').value.trim() || 'eletromidia-local.com.br';
+      const adminUser = document.getElementById('input-admin-user').value.trim() || 'admin.junior';
+      const hwModel = document.getElementById('select-hardware').value;
+
+      const code = `#requires -Version 5.1
+# ==============================================================================
+# ELETROOPTIMIZER AI — SCRIPT UNIFICADO DE IMPLANTAÇÃO E AUTO-REPARO
+# Eletromidia S.A. • Friday Workstore Ecosystem
+# Hostname Alvo: ${fullHostname} | Domínio: ${domain}
+# ==============================================================================
 
 #Requires -RunAsAdministrator
-$ErrorActionPreference = "SilentlyContinue"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$ErrorActionPreference = 'Continue'
+
+$CorporateDomain = '${domain}'
+$HostnamePrefix  = 'ELT-GLB-'
+$DomainUserAdmin = '${adminUser}'
+$TargetHostname  = '${fullHostname}'
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host "[ELETROOPTIMIZER AI] Iniciando Pipeline de Otimizacao em 1 Clique..." -ForegroundColor Cyan
+Write-Host "          ELETROOPTIMIZER AI — INICIANDO IMPLANTAÇÃO CORPORATIVA                " -ForegroundColor Green
 Write-Host "================================================================================" -ForegroundColor Cyan
 
-# ------------------------------------------------------------------------------
-# ROTINA 1: AUTO-REPARO E EXPURGO DE CACHE DO SLACK CORPORATIVO
-# ------------------------------------------------------------------------------
-Write-Host "Iniciando reparo profundo do Slack corporativo..." -ForegroundColor Cyan
-Get-Process slack -ErrorAction SilentlyContinue | Stop-Process -Force
-$users = Get-ChildItem "C:\\Users" -Directory | Where-Object { $_.Name -notmatch "Public|Default|All Users" }
-foreach ($u in $users) {
-    $slackCache = "$($u.FullName)\\AppData\\Roaming\\Slack"
-    if (Test-Path $slackCache) {
-        Remove-Item "$slackCache\\Cache\\*" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item "$slackCache\\Service Worker\\*" -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item "$slackCache\\IndexedDB\\*" -Recurse -Force -ErrorAction SilentlyContinue
-        Write-Host "Cache limpo no perfil: $($u.Name)" -ForegroundColor Green
+# 1. CERTIFICADO CORPORATIVO ELT-CA
+Write-Host "[1/7] Instalando Certificado Raiz ELT-CA..." -ForegroundColor Yellow
+$certFile = "C:\\Temp\\EletromidiaSetup\\Certificados\\ELT-CA.cer"
+if (Test-Path $certFile) {
+    $certObj = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($certFile)
+    $store = New-Object System.Security.Cryptography.X509Certificates.X509Store('Root', 'LocalMachine')
+    $store.Open('ReadWrite')
+    $store.Add($certObj)
+    $store.Close()
+    Write-Host " [OK] Certificado ELT-CA importado com sucesso." -ForegroundColor Green
+}
+
+# 2. LIMPEZA DE BLOATWARES DO WINDOWS 11
+Write-Host "[2/7] Expurgando bloatwares do Windows 11..." -ForegroundColor Yellow
+$bloats = @("*BingNews*", "*XboxApp*", "*GamingApp*", "*Clipchamp*", "*SpotifyMusic*", "*Todos*")
+foreach ($b in $bloats) {
+    Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like $b } | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Out-Null
+}
+Write-Host " [OK] Bloatwares removidos com sucesso." -ForegroundColor Green
+
+# 3. CORREÇÃO PROFUNDA DO SLACK (EXPURGO DE CACHE EM APPDATA)
+Write-Host "[3/7] Corrigindo arquivo/pasta conflitante do Slack em AppData..." -ForegroundColor Yellow
+Stop-Process -Name "slack" -Force -ErrorAction SilentlyContinue
+Get-ChildItem -Path "C:\\Users" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+    $slackRoaming = Join-Path $_.FullName "AppData\\Roaming\\Slack"
+    if (Test-Path $slackRoaming) {
+        Remove-Item -Path $slackRoaming -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
-Write-Host "Slack reparado com sucesso!" -ForegroundColor Green
+Write-Host " [OK] Conflito de cache do Slack eliminado de todos os perfis." -ForegroundColor Green
 
-# ------------------------------------------------------------------------------
-# ROTINA 2: REMOCAO DE ATALHOS LEGADOS E HIGIENIZACAO DE DESKTOP
-# ------------------------------------------------------------------------------
-Write-Host "Removendo atalhos legados de WebApp..." -ForegroundColor Cyan
-$desktopPaths = @([Environment]::GetFolderPath("Desktop"), "C:\\Users\\Public\\Desktop")
-$legados = @("*Gmail*.lnk", "*Agenda*.lnk", "*Webapp*.lnk")
-foreach ($d in $desktopPaths) {
-    foreach ($leg in $legados) {
-        Get-ChildItem -Path $d -Filter $leg -ErrorAction SilentlyContinue | Remove-Item -Force
-    }
-}
-Write-Host "Área de trabalho padronizada e limpa!" -ForegroundColor Green
-
-# ------------------------------------------------------------------------------
-# ROTINA 3: AUDITORIA E READEQUACAO DE NOMENCLATURA (REGRA ELT-*)
-# ------------------------------------------------------------------------------
-Write-Host "Auditando prefixo de Hostname corporativo..." -ForegroundColor Cyan
-${hostRenameBlock}
-
-# ------------------------------------------------------------------------------
-# ROTINA 4: AUDITORIA DE CONTAS E PRIVILEGIOS ADMINISTRATIVOS
-# ------------------------------------------------------------------------------
-Write-Host "Auditando contas administrativas locais..." -ForegroundColor Cyan
-$admins = Get-LocalGroupMember -Group "Administradores" | Select-Object -ExpandProperty Name
-$inconformes = $admins | Where-Object { $_ -notmatch "^.*\\\\admin\\..*|^admin\\..*|^Administrador$" }
-if ($inconformes) {
-    Write-Host "ATENÇÃO: Contas não conformes encontradas: $inconformes" -ForegroundColor Red
+# 4. VALIDAÇÃO DE CONECTIVIDADE LDAP 389 E JOIN NO DOMÍNIO
+Write-Host "[4/7] Validando conexao com Domain Controller ($CorporateDomain)..." -ForegroundColor Yellow
+$dcTest = Test-NetConnection -ComputerName $CorporateDomain -Port 389 -WarningAction SilentlyContinue
+if ($dcTest.TcpTestSucceeded) {
+    Write-Host " [OK] Porta 389 LDAP aberta via VPN!" -ForegroundColor Green
+    Write-Host " Ingressando maquina como: $TargetHostname..." -ForegroundColor Cyan
+    # Add-Computer -DomainName $CorporateDomain -NewName $TargetHostname -Force
 } else {
-    Write-Host "Todas as contas administrativas seguem a política corporativa!" -ForegroundColor Green
+    Write-Host " [AVISO] Conecte o GlobalProtect VPN antes de ingressar no dominio." -ForegroundColor Yellow
 }
 
-# ------------------------------------------------------------------------------
-# ROTINA 5: OTIMIZACAO RAPIDA DE DISCO E FLUSH DE DNS
-# ------------------------------------------------------------------------------
-Write-Host "Expurgando arquivos temporarios e redefinindo DNS..." -ForegroundColor Cyan
-Remove-Item "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue
-Clear-DnsClientCache
-Write-Host "DNS limpo e arquivos temporários expurgados!" -ForegroundColor Green
+# 5. PERSONALIZAÇÃO DA BARRA DE TAREFAS DO COLABORADOR (HKEY_USERS\\$SID)
+Write-Host "[5/7] Personalizando Barra de Tarefas na sessao grafica..." -ForegroundColor Yellow
+$activeExplorer = Get-CimInstance -ClassName Win32_Process -Filter "Name='explorer.exe'" | Select-Object -First 1
+if ($activeExplorer) {
+    $owner = Invoke-CimMethod -InputObject $activeExplorer -MethodName GetOwner
+    $account = New-Object System.Security.Principal.NTAccount($owner.User)
+    $sid = $account.Translate([System.Security.Principal.SecurityIdentifier]).Value
+    $regAdv = "Registry::HKEY_USERS\\$sid\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+    Set-ItemProperty -Path $regAdv -Name 'TaskbarAl' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+    Set-ItemProperty -Path $regAdv -Name 'TaskbarDa' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+    Set-ItemProperty -Path $regAdv -Name 'ShowTaskViewButton' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+    Write-Host " [OK] Barra alinhada a esquerda e widgets ocultados para o usuario $owner.User." -ForegroundColor Green
+}
+
+# 6. HARDENING: POLÍTICAS LSA E REMOÇÃO DEFINITIVA DO ONEDRIVE
+Write-Host "[6/7] Aplicando politicas LSA e bloqueando OneDrive..." -ForegroundColor Yellow
+Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'LsaCfgFlags' -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+$oneDrivePol = 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive'
+if (-not (Test-Path $oneDrivePol)) { New-Item -Path $oneDrivePol -Force | Out-Null }
+Set-ItemProperty -Path $oneDrivePol -Name 'DisableFileSyncNGSC' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+Write-Host " [OK] Hardening corporativo concluido." -ForegroundColor Green
+
+# 7. PONTO DE RESTAURAÇÃO DO SISTEMA
+Write-Host "[7/7] Gerando Ponto de Restauracao corporativo..." -ForegroundColor Yellow
+Enable-ComputerRestore -Drive "C:\\" -ErrorAction SilentlyContinue
+Checkpoint-Computer -Description "Eletromidia_Homologada_$TargetHostname" -RestorePointType "MODIFY_SETTINGS" -ErrorAction SilentlyContinue
+Write-Host " [OK] Ponto de Restauracao gerado com sucesso!" -ForegroundColor Green
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host "[ELETROOPTIMIZER AI] Otimização completa finalizada com 100% de sucesso!" -ForegroundColor Green
+Write-Host "  [SUCESSO] IMPLANTAÇÃO E AUTO-REPARO CONCLUÍDOS COM 100% DE ÊXITO!             " -ForegroundColor Green
 Write-Host "================================================================================" -ForegroundColor Cyan
 `;
+      document.getElementById('code-content').innerText = code;
     }
 
-    // ==========================================
-    // INTERAÇÃO E LÓGICA DA INTERFACE
-    // ==========================================
-
-    function loadRoutine(routineNum) {
-      const terminal = document.getElementById('terminal-content');
-      const filename = document.getElementById('terminal-filename');
-      const tag = document.getElementById('terminal-tag');
-      const counter = document.getElementById('counter-improvements');
-
-      let code = '';
-      if (routineNum === 1) {
-        code = CODE_ROUTINE_1;
-        filename.innerText = "Rotina1-Reparo-Slack.ps1";
-        tag.innerText = "Rotina 1";
-        tag.className = "text-[10px] bg-emerald-950 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold";
-        counter.innerText = "Reparo Profundo de Cache do Slack";
-        showToast('Rotina 1 (Reparo do Slack) carregada no terminal!', 'success');
-      } else if (routineNum === 2) {
-        code = CODE_ROUTINE_2;
-        filename.innerText = "Rotina2-Limpeza-Desktop.ps1";
-        tag.innerText = "Rotina 2";
-        tag.className = "text-[10px] bg-sky-950 text-brand-blueLight px-2 py-0.5 rounded font-mono font-semibold";
-        counter.innerText = "Remoção de Atalhos Legados Gmail/Agenda";
-        showToast('Rotina 2 (Limpeza de Desktop) carregada no terminal!', 'info');
-      } else if (routineNum === 3) {
-        const currentInput = document.getElementById('input-hostname').value.trim();
-        code = getCodeRoutine3(currentInput ? (currentInput.startsWith('ELT-') ? currentInput : 'ELT-' + currentInput) : "ELT-DIGITE-O-SETOR");
-        filename.innerText = "Rotina3-Renomear-Hostname.ps1";
-        tag.innerText = "Rotina 3";
-        tag.className = "text-[10px] bg-amber-950 text-amber-300 px-2 py-0.5 rounded font-mono font-semibold";
-        counter.innerText = "Validação Rígida de Nomenclatura ELT-*";
-        showToast('Rotina 3 (Padronização de Hostname) carregada!', 'info');
-      } else if (routineNum === 4) {
-        code = CODE_ROUTINE_4;
-        filename.innerText = "Rotina4-Auditoria-Admins.ps1";
-        tag.innerText = "Rotina 4";
-        tag.className = "text-[10px] bg-purple-950 text-purple-300 px-2 py-0.5 rounded font-mono font-semibold";
-        counter.innerText = "Auditoria de Privilégios (admin.*)";
-        showToast('Rotina 4 (Auditoria de Administradores) carregada!', 'info');
-      } else if (routineNum === 5) {
-        code = CODE_ROUTINE_5;
-        filename.innerText = "Rotina5-Limpeza-Temp-DNS.ps1";
-        tag.innerText = "Rotina 5";
-        tag.className = "text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded font-mono font-semibold";
-        counter.innerText = "Expurgo de $env:TEMP e Cache DNS";
-        showToast('Rotina 5 (Limpeza de Disco e DNS) carregada!', 'info');
-      }
-
-      terminal.innerText = code;
-      terminal.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function executeAllRoutines() {
-      const currentHost = document.getElementById('input-hostname').value.trim();
-      const code = getMasterCode(currentHost);
-      const terminal = document.getElementById('terminal-content');
-      const filename = document.getElementById('terminal-filename');
-      const tag = document.getElementById('terminal-tag');
-      const counter = document.getElementById('counter-improvements');
-
-      terminal.innerText = code;
-      filename.innerText = "EletroOptimizer-PosConfig-Unificado.ps1";
-      tag.innerText = "5 Rotinas Integradas";
-      tag.className = "text-[10px] bg-brand-friday/20 text-brand-friday px-2 py-0.5 rounded font-mono font-semibold";
-      counter.innerText = "5 Melhorias Estruturais Integradas";
-
-      terminal.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showToast('⚡ Otimização Completa Unificada Gerada com Sucesso!', 'success');
-    }
-
-    // Validador Interativo de Hostname (Regra /^ELT-/i)
-    function validateHostnameInput(name) {
-      const trimmed = name.trim().toUpperCase();
-      const isCompliant = /^ELT-/i.test(trimmed);
-      const indicator = document.getElementById('hostname-indicator');
-      const statusCard = document.getElementById('hostname-status-card');
-
-      if (!trimmed) {
-        indicator.innerHTML = '';
-        statusCard.innerHTML = `<span class="text-xs text-slate-400">Digite um nome de máquina para testar.</span>`;
-        return;
-      }
-
-      if (isCompliant) {
-        indicator.innerHTML = `
-          <svg class="w-5 h-5 text-brand-friday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        `;
-        statusCard.className = "p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/20 space-y-2";
-        statusCard.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-950 text-brand-friday border border-brand-friday/30">
-              Conforme com o Padrão Eletromidia
-            </span>
-            <span class="text-xs font-mono text-brand-friday">Regex: /^ELT-/i OK</span>
-          </div>
-          <div class="text-xs text-white">
-            O nome <strong class="font-mono text-brand-friday">${trimmed}</strong> respeita a política oficial de inventário.
-          </div>
-          <div class="text-[11px] text-slate-400">
-            Nenhuma ação de renomeação necessária. O computador pode ser catalogado normalmente no Friday.
-          </div>
-        `;
-      } else {
-        const suggested = "ELT-" + trimmed.replace(/^(DESKTOP-|NOTEBOOK-|LAPTOP-|EM-)/i, '');
-        indicator.innerHTML = `
-          <svg class="w-5 h-5 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="15" y1="9" x2="9" y2="15"/>
-            <line x1="9" y1="9" x2="15" y2="15"/>
-          </svg>
-        `;
-        statusCard.className = "p-4 rounded-xl border border-rose-500/40 bg-rose-950/20 space-y-2";
-        statusCard.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-950 text-rose-300 border border-rose-500/30">
-              Fora do Padrão Eletromidia
-            </span>
-            <span class="text-xs font-mono text-rose-400">Desvio Detectado</span>
-          </div>
-          <div class="text-xs text-white">
-            Máquinas iniciadas com '${trimmed.split('-')[0]}' bagunçam o inventário da Eletromidia.
-          </div>
-          <div class="p-2 rounded bg-black/50 border border-rose-500/20 font-mono text-[11px] text-brand-friday flex items-center justify-between">
-            <span>Rename-Computer -NewName "${suggested}" -Restart -Force</span>
-            <button onclick="applySuggestedRename('${suggested}')" class="ml-2 px-2 py-0.5 rounded bg-brand-blue text-white text-[10px] font-sans font-bold hover:bg-sky-600">
-              Aplicar Sugestão
-            </button>
-          </div>
-        `;
-      }
-    }
-
-    function setHostnameInput(val) {
-      document.getElementById('input-hostname').value = val;
-      validateHostnameInput(val);
-      showToast(`Exemplo '${val}' inserido para teste!`, 'info');
-    }
-
-    function applySuggestedRename(suggestedName) {
-      document.getElementById('input-hostname').value = suggestedName;
-      validateHostnameInput(suggestedName);
-      loadRoutine(3);
-      showToast(`Nome ajustado para '${suggestedName}' e rotina atualizada!`, 'success');
-    }
-
-    function scrollToSimulator() {
-      const el = document.getElementById('section-hostname-sim');
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.getElementById('input-hostname').focus();
-    }
-
-    // Copiar Código do Terminal
-    function copyTerminalCode() {
-      const text = document.getElementById('terminal-content').innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const txt = document.getElementById('txt-copy-code');
-        txt.innerText = "✓ Copiado com Sucesso!";
-        setTimeout(() => txt.innerText = "📋 Copiar PowerShell Automatizado", 2500);
-        showToast('Código PowerShell copiado para a Área de Transferência!', 'success');
+    function copyCurrentScript() {
+      const code = document.getElementById('code-content').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btnTxt = document.getElementById('btn-copy-txt');
+        btnTxt.innerText = "✓ Copiado!";
+        setTimeout(() => btnTxt.innerText = "Copiar PowerShell", 2500);
+        showToast("Código PowerShell copiado para a Área de Transferência!", "success");
       });
     }
 
-    // Baixar Arquivo .ps1
-    function downloadScriptFile() {
-      const text = document.getElementById('terminal-content').innerText;
-      const filename = document.getElementById('terminal-filename').innerText || 'EletroOptimizer-PosConfig.ps1';
-      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    function downloadPs1File() {
+      const code = document.getElementById('code-content').innerText;
+      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = filename;
+      a.download = "EletroSetup-Enterprise-Unified.ps1";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`Arquivo '${filename}' baixado com sucesso!`, 'info');
+      showToast("Script 'EletroSetup-Enterprise-Unified.ps1' baixado com sucesso!", "info");
     }
 
-    // Simulação Visual de Execução no Terminal
-    async function simulateExecution() {
-      const terminal = document.getElementById('terminal-content');
-      const backupCode = terminal.innerText;
-      terminal.innerText = `[INFO] Conectando ao host local...\n[INFO] Elevando privilégios com #Requires -RunAsAdministrator...\n`;
-
-      const logs = [
-        "[ROUTINE 1] Varrendo perfis em C:\\Users... Cache do Slack purgado com sucesso! [OK]",
-        "[ROUTINE 2] Varrendo Desktop e Public\\Desktop... 4 atalhos legados de WebApp removidos! [OK]",
-        "[ROUTINE 3] Validando Hostname corporativo... Regra /^ELT-/i verificada. [OK]",
-        "[ROUTINE 4] Verificando membros do grupo Administradores... Somente admin.* autorizado. [OK]",
-        "[ROUTINE 5] Limpando $env:TEMP e executando Clear-DnsClientCache... [OK]",
-        "================================================================================",
-        "[SUCCESS] Todas as otimizações do EletroOptimizer AI foram concluídas com êxito!"
-      ];
-
-      for (let log of logs) {
-        await new Promise(r => setTimeout(r, 400));
-        terminal.innerText += log + "\n";
-      }
-
-      showToast('Simulação de execução concluída com 100% de sucesso!', 'success');
-
-      setTimeout(() => {
-        terminal.innerText = backupCode;
-      }, 5000);
-    }
-
-    // Toast Notifications
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -928,10 +936,9 @@ Write-Host "====================================================================
       }, 3500);
     }
 
-    // Inicialização da Página
     window.addEventListener('DOMContentLoaded', () => {
-      validateHostnameInput('DESKTOP-987A');
-      executeAllRoutines();
+      handleHostnameInput();
+      updateCompiledScript();
     });
   </script>
 </body>

@@ -1,6 +1,6 @@
 # ⚡ EletroOptimizer AI — Friday Workstore (Eletromidia)
 
-> **Plataforma Gráfica de Otimização, Configuração e Auto-Reparo de Endpoints**  
+> **Plataforma Gráfica de Setup, Implantação de Infraestrutura e Auto-Reparo de Endpoints**  
 > *Aplicação desenvolvida para o ecossistema Friday Workstore da Eletromidia S.A.*
 
 [![Friday Workstore](https://img.shields.io/badge/Friday-Workstore_App-00FF66?style=for-the-badge&logo=electron&logoColor=black)](https://github.com/RobsonJuniorFarias/eletrotech-ai)
@@ -10,81 +10,95 @@
 
 ---
 
-## 📖 1. A Grande História de Negócio (O "Storytelling" Vencedor)
+## 📖 1. Visão Geral da Solução
 
-> *"Na Eletromidia, cada novo computador entregue a um colaborador ou cada máquina que começa a travar com o tempo exige horas de intervenção manual da TI. Existem dezenas de detalhes invisíveis: atalhos antigos que poluem a tela, falhas crônicas de cache corporativo do Slack que impedem a comunicação interna, máquinas fora da nomenclatura oficial (`ELT-*`) que bagunçam o inventário, e contas de suporte sem padrão que violam regras de segurança.*
->
-> *Para acabar com esse gargalo e dar autonomia total à ponta, criamos o **EletroOptimizer AI**: uma aplicação gráfica moderna no Friday Workstore que transforma horas de manutenção técnica em um clique automático. O colaborador ou técnico escolhe a rotina em uma tela linda, e a IA orquestra os scripts de pós-configuração, expurga arquivos corrompidos, padroniza as permissões e entrega um endpoint 100% pronto para o trabalho corporativo."*
+O **EletroOptimizer AI** transforma o processo complexo e demorado de preparação de máquinas corporativas (que envolvia múltiplos scripts manuais, pendrives Ventoy e configurações manuais de pós-login) em uma **Central Gráfica Interativa e Inteligente**.
 
----
-
-## 🏆 2. O Que a Ferramenta "Livra" e Automatiza (Benefícios Mensuráveis)
-
-* 🟢 **Livra o colaborador do "Bug Crônico do Slack":** Executa a rotina profunda em `$env:APPDATA\Slack` e em todos os perfis locais em `C:\Users\*\AppData\Roaming\Slack`, acabando com o erro em que o Slack recusa-se a abrir após a instalação ou atualizações de cache.
-* 🟢 **Livra a Área de Trabalho de Legados:** Remove atalhos antigos de WebApp (Gmail, Agenda, Calendário) e padronizações obsoletas da barra de tarefas, mantendo o Windows limpo, leve e sem poluição visual.
-* 🟢 **Livra o Inventário de Inconsistências:** Audita instantaneamente o hostname e exige a regra estrita do prefixo `ELT-*` (ex.: `ELT-MZ-123`), evitando máquinas perdidas ou despadronizadas no parque de TI da Eletromidia.
-* 🟢 **Livra a TI de Riscos de Segurança (Privilégios Elevados):** Audita o grupo de administradores locais para garantir que somente contas padronizadas iniciadas com `admin.` (ex.: `admin.junior`) possuam credenciais de administrador no endpoint.
-* 🟢 **Totalmente Automático:** O usuário não precisa abrir terminal ou entender de código. Uma interface gráfica elegante com botões interativos gera e executa o comando empacotado pronto para ação imediata.
+A aplicação entrega:
+1. **Console Gráfico em Tempo Real:** Uma interface visual cinematográfica contida em um único arquivo ([`index.html`](file:///c:/Users/robson.junior/Documents/twtodos/eletrotech-ai/index.html)), que simula ou orquestra visualmente cada etapa da implantação com logs coloridos (`[INFO]`, `[OK]`, `[WARN]`), barra de progresso (0% a 100%) e indicadores dinâmicos por fase.
+2. **Parâmetros Parametrizáveis:** Escolha de perfil de hardware (Lenovo ThinkBook 21NQ, ThinkPad 21E4 ou Dell Latitude), validação estrita de NetBIOS (`ELT-GLB-*` $\le$ 15 caracteres), domínio e credenciais.
+3. **Pipeline Completo Unificado:** Geração imediata do script PowerShell compilado (`EletroSetup-Enterprise-Unified.ps1`) pronto para ser copiado ou baixado com 1 clique.
 
 ---
 
-## 🧩 3. As 5 Rotinas Integradas no EletroOptimizer AI
+## 🧩 2. As 4 Fases Integradas no Orquestrador
 
-| # | Rotina | Ação Executada no Endpoint | O Que Livra |
-| :--- | :--- | :--- | :--- |
-| **1** | **Auto-Reparo de Cache do Slack** | Varredura recursiva em perfis de `C:\Users` e `$env:APPDATA\Slack` purgando `Cache`, `Code Cache`, `GPUCache`, `IndexedDB` e `Service Worker`. | Elimina travamentos de abertura do Slack corporativo. |
-| **2** | **Higienização de Desktop & Legados** | Expurga atalhos `.lnk` legados (`*Gmail*`, `*Agenda*`, `*Webapp*`) no Desktop do usuário e no `C:\Users\Public\Desktop`. | Despolui a área de trabalho corporativa. |
-| **3** | **Validação de Nomenclatura (`ELT-*`)** | Checagem por Regex (`/^ELT-/i`), cálculo de desvio de inventário e geração imediata do comando `Rename-Computer`. | Impede máquinas fora do inventário corporativo. |
-| **4** | **Auditoria de Privilégios Administrativos** | Varredura de contas no grupo local `Administradores`, validando a regra estrita do prefixo `admin.*`. | Mitiga ataques de privilégio elevado e contas clandestinas. |
-| **5** | **Otimização de Disco & Rede** | Limpeza não destrutiva de `$env:TEMP\*` e execução de `Clear-DnsClientCache`. | Libera espaço em disco e resolve falhas de resolução de nomes. |
+```mermaid
+flowchart LR
+    A["Fase 1: Hardware & SO"] --> B["Fase 2: Conexão & AD"]
+    B --> C["Fase 3: Softwares & Hardening"]
+    C --> D["Fase 4: Perfil do Usuário"]
+```
+
+### 🔹 Fase 1: Preparação de Hardware & SO
+- Importação do Certificado Raiz corporativo **ELT-CA** (`LocalMachine\Root`).
+- Calibração de fuso horário oficial de Brasília (`E. South America Standard Time` / UTC-03:00).
+- Expurgo automatizado de 9 bloatwares do Windows 11 (Xbox, BingNews, Spotify, Clipchamp, Todos, GetHelp).
+- Injeção e atualização de drivers específicos de fabricante:
+  - **Lenovo ThinkBook 14 G6 IRL (21NQ):** Pacote silencioso `oet10e7f...` e utilitário `portcoderev2.exe`.
+  - **Lenovo ThinkPad E14 Gen 4 (21E4):** Drivers Intel Wi-Fi 6 AX201 (`r1siw16w.exe`) e Bluetooth.
+  - **Dell Latitude:** Drivers de rede MediaTek MT7921/MT7922 e SupportAssist.
+
+### 🔹 Fase 2: Conectividade & Domínio Corporativo
+- Instalação e validação do cliente **GlobalProtect VPN** (v6.2.8).
+- Diagnóstico tripartite de rede e teste do túnel LDAP na **porta 389** com o Domain Controller (`eletromidia-local.com.br`).
+- Validação rígida de limites NetBIOS e nomenclatura oficial (`ELT-GLB-*` com no máximo 15 caracteres).
+- Join automatizado no Active Directory via `Add-Computer`.
+
+### 🔹 Fase 3: Suíte Corporativa & Segurança da Informação
+- **Hardening LSA:** Configuração de chaves de proteção de credenciais (`LsaCfgFlags=0`).
+- Sincronização segura de senha da conta local de contingência (`suporte.elt`).
+- **Exterminador do Bug do Slack:** Limpeza recursiva de arquivos conflitantes em `AppData\Roaming\Slack` em todos os perfis de `C:\Users`.
+- Implantação dos agentes de segurança: **Qualys Cloud Agent**, **Trend Micro Endpoint Basecamp** e **Mesh Agent**.
+- Desinstalação completa e bloqueio permanente do OneDrive via registro (`DisableFileSyncNGSC=1`).
+- Criação de Ponto de Restauração Homologado do Sistema (`Checkpoint-Computer`).
+
+### 🔹 Fase 4: Experiência do Colaborador (UX) & Inventário
+- Detecção dinâmica do colaborador logado na sessão gráfica interativa (`explorer.exe -> NTAccount -> SID`).
+- Injeção direta de políticas na colmeia do colaborador (`HKEY_USERS\$userSID`):
+  - Barra de tarefas alinhada à esquerda (`TaskbarAl=0`).
+  - Ocultação de widgets/clima e visão de tarefas (`TaskbarDa=0`, `ShowTaskViewButton=0`).
+  - Ocultação de Chat integrado e exibição da caixa de pesquisa completa (`SearchboxTaskbarMode=2`).
+- Download e inicialização do **Agente de Inventário Central** (`http://10.241.1.88/inventario/instalar-agente.ps1`).
 
 ---
 
-## 💻 4. Interface Gráfica e Recursos do Aplicativo (`index.html`)
+## 🎮 3. Recursos da Interface Gráfica (`index.html`)
 
-A aplicação foi desenvolvida em formato **Single-Page Application (SPA)** autossuficiente contida em um único arquivo estruturado:
-1. **Identidade Visual Friday & Eletromidia:** Tema escuro ultra-moderno (`#0B0F19`), detalhes no verde neon do Friday (`#00FF66`) e azul corporativo (`#0284c7`).
-2. **Terminal Interativo Integrado:** Exibe em tempo real o código PowerShell correspondente a cada rotina selecionada ou ao script mestre unificado.
-3. **Simulador Interativo de Hostname:** Permite ao técnico ou usuário digitar o nome da máquina e receber diagnóstico instantâneo (Verde para `ELT-*`, Vermelho para desvios com botão de 1 clique para gerar o novo nome sugerido).
-4. **Exportação e Execução:** Botões para **Copiar Script**, **Baixar `.ps1`** e **Simular Execução** diretamente na tela com logs animados.
-5. **Arquitetura Zero-Trust Local:** Nenhuma telemetria ou dado confidencial é enviado para servidores externos; todo o processamento ocorre no navegador do cliente.
+- **Design System Friday & Eletromidia:** Tema dark (`#0B0F19`), acentos no verde neon do Friday (`#00FF66`) e azul corporativo (`#0284c7`).
+- **Simulador Interativo de Logs:** Ao clicar em **"Executar Implantação Completa"**, o terminal reproduz os logs exatos em tempo real com tempos de resposta realistas e barra de progresso visual.
+- **Execução Modular:** Cada fase possui botão individual para execução isolada (`Executar Fase 1`, `Fase 2`, etc.).
+- **Visualizador de Código PowerShell Dinâmico:** Aba que exibe o código `.ps1` montado sob medida com base nos parâmetros preenchidos na tela.
+- **Exportação Fácil:** Botões de 1 clique para copiar o script para a Área de Transferência ou baixar o arquivo `.ps1`.
 
 ---
 
-## 🚀 5. Como Utilizar
+## 🚀 4. Como Executar
 
-### Modo 1: Execução da Interface Gráfica (Recomendado)
-1. Dê um duplo clique no arquivo `index.html` para abrir diretamente no seu navegador padrão (Chrome, Edge).
-2. Clique no botão de destaque:
-   **`⚡ OTIMIZAR MÁQUINA COMPLETA (Pós-Configuração Unificada)`**
-3. Clique em **"Copiar PowerShell Automatizado"** ou **"Baixar Script .ps1"**.
-4. No Windows, abra o PowerShell como Administrador e execute o script gerado.
+### Opção A: Pela Interface Gráfica (Recomendado)
+1. Dê um duplo clique no arquivo [`index.html`](file:///c:/Users/robson.junior/Documents/twtodos/eletrotech-ai/index.html) no seu navegador (Edge, Chrome).
+2. Ajuste o sufixo do hostname (ex: `0123` $\rightarrow$ `ELT-GLB-0123`) e modelo da máquina.
+3. Clique em **"Executar Implantação Completa"** para acompanhar a telemetria ao vivo.
+4. Para aplicar fisicamente na máquina, clique em **"Copiar PowerShell"** ou **"Baixar Script .ps1"**.
 
-### Modo 2: Execução Direta via Terminal (PowerShell)
-Você pode executar diretamente o script unificado empacotado no repositório:
+### Opção B: Execução Direta no Terminal (PowerShell)
+Execute no PowerShell aberto como Administrador:
 ```powershell
-# Abra o PowerShell como Administrador
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
-.\EletroOptimizer-PosConfig.ps1
+& "C:\Users\robson.junior\Documents\twtodos\eletrotech-ai\EletroSetup-Enterprise-Unified.ps1"
 ```
 
 ---
 
-## 📂 6. Estrutura do Repositório
+## 📂 5. Estrutura do Repositório
 
 ```plaintext
 eletrotech-ai/
-├── index.html                   # SPA completa do EletroOptimizer AI (Friday Workstore Ready)
-├── EletroOptimizer-PosConfig.ps1 # Script Master unificado com as 5 rotinas em PowerShell
-└── README.md                    # Documentação técnica e storytelling executivo
+├── index.html                           # Central Gráfica SPA EletroOptimizer AI (Friday Ready)
+├── EletroSetup-Enterprise-Unified.ps1   # Script Master Unificado de Setup e Auto-Reparo
+├── EletroOptimizer-PosConfig.ps1        # Rotinas de Pós-Configuração Rápida
+└── README.md                            # Documentação técnica e arquitetura
 ```
-
----
-
-## 🔒 7. Conformidade e Segurança da Informação
-- **Privacidade & LGPD:** Zero dependência de telemetria externa. Conformidade integral com a LGPD (Lei 13.709/18).
-- **Controle de Acesso:** Exigência de privilégio administrativo consciente (`#Requires -RunAsAdministrator`).
-- **Resiliência:** Tratamento de erros com `-ErrorAction SilentlyContinue` e tolerância a arquivos bloqueados em uso pelo sistema operacional.
 
 ---
 
