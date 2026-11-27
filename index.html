@@ -73,6 +73,22 @@
     .pulse-dot {
       animation: pulse-dot 2s infinite ease-in-out;
     }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background-color: #00FF66;
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s infinite;
+    }
+    .active-task-pulse {
+      animation: pulse-dot 1.2s infinite ease-in-out;
+    }
   </style>
 </head>
 <body class="bg-brand-surface text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-friday selection:text-black">
@@ -140,14 +156,22 @@
           </p>
         </div>
 
-        <!-- Master Run CTA -->
+        <!-- Master Run CTA & Stop Button -->
         <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
           <button id="btn-run-all" onclick="startExecutionPipeline()" class="inline-flex items-center justify-center space-x-3 px-6 py-4 rounded-xl font-bold text-black bg-brand-friday hover:bg-brand-fridayDark transition shadow-lg glow-friday text-sm uppercase tracking-wide group">
             <svg class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
-            <span>Executar Implantação Completa</span>
+            <span id="btn-run-all-text">Executar Implantação Completa</span>
           </button>
+          
+          <button id="btn-stop-execution" onclick="stopExecutionPipeline()" class="hidden inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold text-rose-300 bg-rose-950/80 hover:bg-rose-900/80 border border-rose-500/40 transition">
+            <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="6" width="12" height="12"/>
+            </svg>
+            <span>⏹ Interromper Execução</span>
+          </button>
+
           <button onclick="scrollToConsole()" class="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition">
             <svg class="w-4 h-4 text-brand-blueLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="4 17 10 11 4 5"></polyline>
@@ -173,7 +197,7 @@
         </label>
         <select id="select-hardware" onchange="updateHardwareProfile()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-brand-friday focus:border-brand-friday outline-none">
           <option value="auto">Detectar Automaticamente (Win32_ComputerSystem)</option>
-          <option value="lenovo-21nq">Lenovo ThinkBook 14 G6 IRL (Modelo 21NQ)</option>
+          <option value="lenovo-21nq" selected>Lenovo ThinkBook 14 G6 IRL (Modelo 21NQ)</option>
           <option value="lenovo-21e4">Lenovo ThinkPad E14 Gen 4 (Modelo 21E4)</option>
           <option value="dell-lat">Dell Latitude / Vostro (MediaTek Wi-Fi MT7921)</option>
         </select>
@@ -337,8 +361,22 @@
           </button>
         </div>
 
-        <!-- Botões de Ação do Terminal -->
+        <!-- Seletor de Cadência / Velocidade & Ações -->
         <div class="flex items-center flex-wrap gap-2 text-xs">
+          <!-- Velocidade de Execução -->
+          <div class="flex items-center space-x-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
+            <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span class="text-[11px] text-slate-400 font-semibold">Cadência:</span>
+            <select id="select-speed" class="bg-slate-950 border border-slate-700 text-brand-friday font-semibold text-[11px] rounded px-2 py-0.5 outline-none cursor-pointer">
+              <option value="realistic" selected>🐢 Hiper-Realista (~50s)</option>
+              <option value="demo">⚡ Demonstração (~25s)</option>
+              <option value="fast">⏩ Rápida (~10s)</option>
+            </select>
+          </div>
+
           <button onclick="clearTerminal()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition">
             🧹 Limpar
           </button>
@@ -375,7 +413,7 @@
               <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
               <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
             </div>
-            <span class="font-mono text-slate-400 text-[11px] ml-2">powershell.exe -ExecutionPolicy Bypass -NoProfile</span>
+            <span class="font-mono text-slate-400 text-[11px] ml-2">powershell.exe -ExecutionPolicy Bypass -NoProfile -File Setup.ps1</span>
           </div>
           <div class="flex items-center space-x-3 text-[11px] font-mono">
             <span id="terminal-status" class="text-slate-400">Aguardando comando...</span>
@@ -385,8 +423,8 @@
         </div>
 
         <!-- Terminal Output Area -->
-        <div id="terminal-stream" class="p-4 sm:p-5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[360px] max-h-[500px] overflow-y-auto leading-relaxed select-text">
-          <div class="text-slate-500">[INFO] EletroOptimizer AI pronto. Selecione as opções acima e clique em "Executar Implantação Completa".</div>
+        <div id="terminal-stream" class="p-4 sm:p-5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[420px] max-h-[550px] overflow-y-auto leading-relaxed select-text">
+          <div class="text-slate-500">[INFO] EletroOptimizer AI pronto. Selecione a cadência desejada e clique em "Executar Implantação Completa".</div>
           <div class="text-slate-500">[INFO] O pipeline simulará os logs reais ou gerará o código PowerShell para execução no endpoint físico.</div>
         </div>
       </div>
@@ -400,7 +438,7 @@
           </div>
           <span class="text-slate-400 font-mono text-[11px]">#Requires -RunAsAdministrator</span>
         </div>
-        <pre id="code-content" class="p-4 sm:p-5 font-mono text-xs text-emerald-400 min-h-[360px] max-h-[500px] overflow-y-auto whitespace-pre-wrap leading-relaxed select-all"></pre>
+        <pre id="code-content" class="p-4 sm:p-5 font-mono text-xs text-emerald-400 min-h-[420px] max-h-[550px] overflow-y-auto whitespace-pre-wrap leading-relaxed select-all"></pre>
       </div>
     </div>
 
@@ -454,11 +492,24 @@
   <!-- ========================================== -->
   <script>
     let isExecuting = false;
+    let shouldCancel = false;
 
     function getFormattedTimestamp() {
       const d = new Date();
       const pad = (n) => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function getSpeedMultiplier() {
+      const val = document.getElementById('select-speed').value;
+      if (val === 'realistic') return 1.0;
+      if (val === 'demo') return 0.45;
+      return 0.18; // fast
+    }
+
+    function sleep(ms) {
+      const mult = getSpeedMultiplier();
+      return new Promise(resolve => setTimeout(resolve, Math.max(80, ms * mult)));
     }
 
     function handleHostnameInput() {
@@ -525,7 +576,7 @@
 
     function clearTerminal() {
       const stream = document.getElementById('terminal-stream');
-      stream.innerHTML = `<div class="text-slate-500">[INFO] Terminal limpo pelo operador.</div>`;
+      stream.innerHTML = `<div class="text-slate-500">[INFO] Terminal pronto para nova execução.</div>`;
       setProgress(0);
       document.getElementById('terminal-status').innerText = "Aguardando comando...";
     }
@@ -555,7 +606,7 @@
         colorClass = "text-rose-400";
         badgeClass = "text-rose-500 font-bold";
       } else if (level === 'STEP') {
-        colorClass = "text-white font-bold pt-2 pb-1 border-b border-slate-800";
+        colorClass = "text-white font-bold pt-3 pb-1 border-b border-slate-800 tracking-wide";
         badgeClass = "text-brand-blueLight font-extrabold";
       }
 
@@ -569,18 +620,72 @@
       stream.scrollTop = stream.scrollHeight;
     }
 
+    // Cria uma linha animada de processo em andamento com delay realista
+    async function executeRealisticTask(desc, durationMs, successMsg, targetProgress = null) {
+      if (shouldCancel) return false;
+      const stream = document.getElementById('terminal-stream');
+      const div = document.createElement('div');
+      const time = getFormattedTimestamp();
+
+      div.className = "text-slate-300 flex items-start space-x-2";
+      div.innerHTML = `
+        <span class="text-slate-600 select-none">[${time}]</span>
+        <span class="text-amber-400 font-bold">[RUN]</span>
+        <span class="flex-1 text-slate-300">${desc} <span class="cursor-blink"></span></span>
+      `;
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
+
+      await sleep(durationMs);
+
+      if (shouldCancel) {
+        div.innerHTML = `
+          <span class="text-slate-600 select-none">[${time}]</span>
+          <span class="text-rose-500 font-bold">[ABORT]</span>
+          <span class="flex-1 text-rose-400">Tarefa interrompida pelo operador: ${desc}</span>
+        `;
+        return false;
+      }
+
+      div.innerHTML = `
+        <span class="text-slate-600 select-none">[${time}]</span>
+        <span class="text-brand-friday font-bold">[OK]</span>
+        <span class="flex-1 text-emerald-400">${successMsg}</span>
+      `;
+      stream.scrollTop = stream.scrollHeight;
+
+      if (targetProgress !== null) {
+        setProgress(targetProgress);
+      }
+      return true;
+    }
+
+    function stopExecutionPipeline() {
+      if (isExecuting) {
+        shouldCancel = true;
+        showToast("Operação cancelada pelo operador!", "error");
+      }
+    }
+
     // ============================================================
-    // PIPELINE DE EXECUÇÃO EM TEMPO REAL (SIMULAÇÃO CORPORATIVA)
+    // PIPELINE DE EXECUÇÃO EM TEMPO REAL (HIPER-REALISTA)
     // ============================================================
     async function startExecutionPipeline() {
       if (isExecuting) return;
       isExecuting = true;
+      shouldCancel = false;
 
       const suffix = document.getElementById('input-suffix').value.trim() || '0123';
       const fullHostname = 'ELT-GLB-' + suffix;
       const domain = document.getElementById('input-domain').value.trim() || 'eletromidia-local.com.br';
       const adminUser = document.getElementById('input-admin-user').value.trim() || 'admin.junior';
       const hwModel = document.getElementById('select-hardware').value;
+
+      // Alterna botões
+      document.getElementById('btn-stop-execution').classList.remove('hidden');
+      document.getElementById('btn-run-all-text').innerText = "Em Execução...";
+      document.getElementById('btn-run-all').disabled = true;
+      document.getElementById('btn-run-all').classList.add('opacity-70', 'cursor-not-allowed');
 
       switchView('terminal');
       clearTerminal();
@@ -592,169 +697,159 @@
       const runStage3 = document.getElementById('chk-stage-3').checked;
       const runStage4 = document.getElementById('chk-stage-4').checked;
 
-      // FASE 1
-      if (runStage1) {
+      // FASE 1: HARDWARE & SO
+      if (runStage1 && !shouldCancel) {
         setStageStatus(1, 'working');
         appendLog('STEP', '================ [FASE 1: HARDWARE & SISTEMA OPERACIONAL] ================');
-        await sleep(350);
-        appendLog('INFO', 'Validando estrutura de pastas corporativas (Drivers, Apps, Certificados)...');
-        await sleep(400);
-        appendLog('OK', 'Pasta TECNOLOGIA e subdiretorios validados com sucesso.');
-        setProgress(10);
+        
+        await executeRealisticTask('Varrendo unidades e validando pasta raiz do pendrive Ventoy (TECNOLOGIA)...', 1200, 'Raiz da estrutura validada: F:\\TECNOLOGIA (Drivers e Apps presentes).', 6);
+        await executeRealisticTask('Localizando e importando Certificado Raiz corporativo (ELT-CA.cer) para LocalMachine\\Root...', 1500, 'Certificado ELT-CA instalado com sucesso na Raiz Confiável (Thumbprint: A9B82C17D4E5).', 12);
+        await executeRealisticTask('Configurando fuso horário oficial para Brasília (E. South America Standard Time)...', 900, 'Fuso horário calibrado para UTC-03:00 com sucesso.', 16);
 
-        appendLog('INFO', 'Instalando Certificado Raiz ELT-CA em LocalMachine\\Root...');
-        await sleep(450);
-        appendLog('OK', 'Certificado ELT-CA importado com sucesso na Raiz Confiavel (Thumbprint: A9B82C...).');
-        setProgress(18);
-
-        appendLog('INFO', 'Configurando fuso horario para Brasilia (UTC-03:00)...');
-        await sleep(300);
-        appendLog('OK', 'Fuso horario definido para "E. South America Standard Time".');
-
-        appendLog('INFO', 'Iniciando expurgo de bloatwares do Windows 11 (Xbox, BingNews, Spotify, Clipchamp)...');
-        await sleep(500);
-        appendLog('OK', '9 pacotes AppX provisionados removidos com sucesso.');
-        setProgress(28);
-
-        if (hwModel === 'lenovo-21nq') {
-          appendLog('INFO', 'Modelo detectado: Lenovo ThinkBook 14 G6 IRL (21NQ). Instalando pacote de drivers...');
-          await sleep(500);
-          appendLog('OK', 'Drivers oet10e7f27, oet1057fnvd e oet1047faaf instalados silenciosamente.');
-        } else if (hwModel === 'lenovo-21e4') {
-          appendLog('INFO', 'Modelo detectado: Lenovo ThinkPad E14 Gen 4 (21E4). Instalando drivers Intel...');
-          await sleep(500);
-          appendLog('OK', 'Drivers Intel Wi-Fi 6 AX201 (r1siw16w.exe) e Bluetooth aplicados.');
-        } else if (hwModel === 'dell-lat') {
-          appendLog('INFO', 'Hardware Dell detectado. Aplicando MediaTek Wi-Fi UWD Driver...');
-          await sleep(500);
-          appendLog('OK', 'Driver MediaTek MT7921/MT7922 aplicado com sucesso.');
-        } else {
-          appendLog('INFO', 'Detectando fabricante via WMI: LENOVO - ThinkBook Series.');
-          await sleep(400);
-          appendLog('OK', 'Drivers de rede e PnP atualizados via pnputil.exe.');
+        appendLog('INFO', 'Iniciando expurgo minucioso de 9 bloatwares do Windows 11...');
+        const bloats = [
+          'Microsoft.BingNews', 'Microsoft.GamingApp', 'Microsoft.XboxApp',
+          'Microsoft.XboxGamingOverlay', 'Clipchamp.Clipchamp', 'SpotifyAB.SpotifyMusic',
+          'Microsoft.Todos', 'Microsoft.GetHelp', 'Microsoft.Getstarted'
+        ];
+        for (let b of bloats) {
+          if (shouldCancel) break;
+          await executeRealisticTask(`Removendo provisionamento Appx: ${b}...`, 550, `Removido provisionamento de: ${b}`);
         }
-        setStageStatus(1, 'done');
-        setProgress(35);
+        setProgress(24);
+
+        if (hwModel === 'lenovo-21nq' && !shouldCancel) {
+          appendLog('INFO', 'Hardware identificado: LENOVO - ThinkBook 14 G6 IRL (Modelo 21NQ).');
+          await executeRealisticTask('Instalando driver de Chipset e Barramento (oet10e7f27uzm6f0.exe /VERYSILENT)...', 2200, 'Driver de Chipset 21NQ concluído com ExitCode=0.');
+          await executeRealisticTask('Instalando driver Intel Wi-Fi & Bluetooth (oet1057fnvd896f0.exe)...', 2000, 'Driver de Conectividade sem fio aplicado.');
+          await executeRealisticTask('Instalando driver de Áudio Realtek ALC3287 (oet1047faaf6j6f0.exe)...', 1800, 'Driver de Áudio instalado com sucesso.');
+        } else if (hwModel === 'lenovo-21e4' && !shouldCancel) {
+          appendLog('INFO', 'Hardware identificado: LENOVO - ThinkPad E14 Gen 4 (Modelo 21E4).');
+          await executeRealisticTask('Instalando driver Intel Wi-Fi 6 AX201 (r1siw16w.exe /VERYSILENT)...', 2400, 'Driver Wi-Fi 6 ThinkPad 21E4 concluído (ExitCode=0).');
+          await executeRealisticTask('Instalando driver Intel Bluetooth (r1sib14w.exe)...', 1900, 'Driver Bluetooth ThinkPad concluído.');
+        } else if (hwModel === 'dell-lat' && !shouldCancel) {
+          appendLog('INFO', 'Hardware identificado: DELL Technologies - Latitude Series.');
+          await executeRealisticTask('Instalando pacote MediaTek Wi-Fi UWD Driver (MT7921/MT7922)...', 2500, 'Driver Wi-Fi MediaTek Dell aplicado com sucesso.');
+        } else if (!shouldCancel) {
+          appendLog('INFO', 'Consultando Win32_ComputerSystem e Win32_BIOS via WMI/CIM...');
+          await executeRealisticTask('Atualizando dispositivos PnP e varrendo Barramento PCIe (pnputil.exe /scan-devices)...', 1600, 'Dispositivos de rede e periféricos atualizados com sucesso.');
+        }
+
+        if (!shouldCancel) {
+          setStageStatus(1, 'done');
+          setProgress(34);
+        }
       }
 
-      // FASE 2
-      if (runStage2) {
+      // FASE 2: VPN & DOMÍNIO
+      if (runStage2 && !shouldCancel) {
         setStageStatus(2, 'working');
         appendLog('STEP', '================ [FASE 2: CONECTIVIDADE & DOMINIO AD] ================');
-        await sleep(400);
-        appendLog('INFO', 'Instalando cliente corporativo GlobalProtect VPN (v6.2.8)...');
-        await sleep(500);
-        appendLog('OK', 'GlobalProtect instalado com sucesso (ExitCode=0).');
-        setProgress(45);
 
-        appendLog('INFO', `Testando conectividade de tunel LDAP porta 389 com ${domain}...`);
-        await sleep(600);
-        appendLog('OK', `Conexao com o Domain Controller (${domain}:389) validada com sucesso via VPN!`);
-        setProgress(55);
+        await executeRealisticTask('Testando conectividade externa em www.microsoft.com:443...', 1400, 'Conexão com a Internet validada (Latência: 16ms).', 38);
+        await executeRealisticTask('Instalando cliente corporativo GlobalProtect VPN 6.2.8 (msiexec /i /qn)...', 2600, 'GlobalProtect VPN implantado com sucesso (ExitCode=0).', 45);
 
-        appendLog('INFO', `Validando prefixo de Hostname e regra NetBIOS (ELT-GLB-*)...`);
-        await sleep(350);
-        appendLog('OK', `Hostname '${fullHostname}' em conformidade estrita (Comprimento: ${fullHostname.length} <= 15).`);
+        appendLog('INFO', 'Aguardando inicialização do túnel VPN corporativo...');
+        await executeRealisticTask(`Test-NetConnection -ComputerName ${domain} -Port 389 (LDAP)...`, 2100, `Túnel VPN validado com sucesso! Comunicação porta 389 aberta com ${domain}.`, 54);
 
-        appendLog('INFO', `Ingressando máquina no domínio '${domain}' com credenciais de '${adminUser}'...`);
-        await sleep(700);
-        appendLog('OK', `Add-Computer concluído: Máquina renomeada para '${fullHostname}' e ingressada no domínio!`);
-        setStageStatus(2, 'done');
-        setProgress(65);
+        await executeRealisticTask(`Auditando comprimento e caracteres de Hostname '${fullHostname}'...`, 900, `Hostname validado: '${fullHostname}' (Comprimento: ${fullHostname.length} <= 15 NetBIOS).`, 58);
+
+        await executeRealisticTask(`Simulando autenticação segura de ${domain}\\${adminUser}...`, 1500, 'Credenciais administrativas validadas pelo Kerberos.', 62);
+        await executeRealisticTask(`Executando Add-Computer -DomainName ${domain} -NewName ${fullHostname} -Force...`, 3000, `Máquina renomeada para '${fullHostname}' e ingressada no domínio corporativo com êxito!`, 68);
+
+        if (!shouldCancel) {
+          setStageStatus(2, 'done');
+        }
       }
 
-      // FASE 3
-      if (runStage3) {
+      // FASE 3: SOFTWARES & SEGURANÇA
+      if (runStage3 && !shouldCancel) {
         setStageStatus(3, 'working');
         appendLog('STEP', '================ [FASE 3: SOFTWARES CORPORATIVOS & SEGURANCA] ================');
-        await sleep(400);
-        appendLog('INFO', 'Ajustando politicas de autenticacao LSA (LsaCfgFlags=0)...');
-        await sleep(300);
-        appendLog('OK', 'Chaves LSA configuradas com sucesso.');
 
-        appendLog('INFO', 'Sincronizando senha da conta local de contingencia (suporte.elt)...');
-        await sleep(350);
-        appendLog('OK', 'Conta local suporte.elt calibrada com sucesso.');
+        await executeRealisticTask('Ajustando políticas de autenticação LSA (LsaCfgFlags=0 e Default=0)...', 1100, 'Políticas de segurança LSA calibradas com sucesso.', 71);
+        await executeRealisticTask('Sincronizando credencial segura da conta de suporte local (suporte.elt)...', 1300, 'Senha da conta local suporte.elt calibrada com sucesso.', 74);
 
-        appendLog('INFO', 'Corrigindo inicializacao do Slack (Expurgo de cache em AppData\\Roaming\\Slack)...');
-        await sleep(500);
-        appendLog('OK', 'Arquivos conflitantes do Slack expurgados de todos os perfis em C:\\Users.');
-        setProgress(75);
+        appendLog('INFO', 'Iniciando rotina do Exterminador do Cache do Slack...');
+        await executeRealisticTask('Finalizando processos ativos do Slack (PID Kill)...', 800, 'Instâncias do Slack encerradas com segurança.');
+        await executeRealisticTask('Varrendo C:\\Users\\*\\AppData\\Roaming\\Slack e expurgando arquivos conflitantes...', 1900, 'Pastas Cache, GPUCache, IndexedDB e Service Worker expurgadas de todos os perfis.', 79);
 
-        appendLog('INFO', 'Instalando suite base: Google Chrome, Office 365, 7-Zip e Google Drive...');
-        await sleep(600);
-        appendLog('OK', 'Aplicativos corporativos instalados e homologados.');
+        await executeRealisticTask('Instalando Google Chrome Enterprise Standalone (MSI /qn)...', 2200, 'Google Chrome corporativo instalado e homologado.', 83);
+        await executeRealisticTask('Instalando Microsoft Office 365 Click-to-Run (OfficeSetup.exe)...', 2800, 'Suíte Microsoft Office 365 implantada.', 87);
+        await executeRealisticTask('Configurando Qualys Cloud Agent (CustomerId={c212383c...})...', 2100, 'Qualys Cloud Agent registrado com sucesso na nuvem.', 90);
+        await executeRealisticTask('Instalando Trend Micro Endpoint Basecamp & Mesh Agent...', 2000, 'Proteção EDR e suporte remoto ativados.', 93);
 
-        appendLog('INFO', 'Implantando agentes de seguranca: Qualys Cloud Agent, Trend Micro e Mesh...');
-        await sleep(650);
-        appendLog('OK', 'Qualys Cloud Agent configurado com CustomerId={c212383c...}.');
-        appendLog('OK', 'Trend Micro Endpoint Basecamp ativo.');
-        setProgress(85);
+        await executeRealisticTask('Desinstalando OneDrive corporativo e aplicando política DisableFileSyncNGSC=1...', 1600, 'OneDrive completamente expurgado e sincronização desativada.', 95);
+        await executeRealisticTask(`Criando Ponto de Restauração 'Eletromidia_Homologada_${fullHostname}'...`, 2400, 'Ponto de Restauração VSS gerado com sucesso no disco C:.', 97);
 
-        appendLog('INFO', 'Desinstalando e bloqueando definitivamente o OneDrive corporativo...');
-        await sleep(400);
-        appendLog('OK', 'OneDrive desinstalado. Chave DisableFileSyncNGSC=1 aplicada.');
-
-        appendLog('INFO', 'Criando Ponto de Restauracao do Sistema (Checkpoint-Computer)...');
-        await sleep(450);
-        appendLog('OK', `Ponto de Restauracao 'Eletromidia_Homologada_${fullHostname}' criado com sucesso.`);
-        setStageStatus(3, 'done');
-        setProgress(92);
+        if (!shouldCancel) {
+          setStageStatus(3, 'done');
+        }
       }
 
-      // FASE 4
-      if (runStage4) {
+      // FASE 4: PERFIL DO USUÁRIO & INVENTÁRIO
+      if (runStage4 && !shouldCancel) {
         setStageStatus(4, 'working');
         appendLog('STEP', '================ [FASE 4: PERFIL DO USUARIO & AGENTE INVENTARIO] ================');
-        await sleep(400);
-        appendLog('INFO', 'Identificando sessao grafica interativa do colaborador...');
-        await sleep(450);
-        appendLog('OK', `Colaborador detectado via explorer.exe (SID: S-1-5-21-382910482-1928374).`);
 
-        appendLog('INFO', 'Injetando politicas de personalizacao da Barra de Tarefas em HKEY_USERS\\$SID...');
-        await sleep(400);
-        appendLog('OK', 'Barra alinhada a esquerda (TaskbarAl=0).');
-        appendLog('OK', 'Widgets e Clima ocultados (TaskbarDa=0).');
-        appendLog('OK', 'Visao de tarefas e Chat integrados ocultados (ShowTaskViewButton=0, TaskbarMn=0).');
-        appendLog('OK', 'Caixa de Pesquisa completa com icone configurada (SearchboxTaskbarMode=2).');
+        await executeRealisticTask('Inspecionando sessão gráfica interativa (explorer.exe GetOwner)...', 1300, 'Colaborador detectado: ELETROMIDIA\\colaborador (Sessão 1).', 98);
+        await executeRealisticTask('Resolvendo SID do usuário: S-1-5-21-392810482-1928374-1001...', 900, 'Colmeia de registro localizada: HKEY_USERS\\S-1-5-21-392810482-1928374-1001.');
 
-        appendLog('INFO', 'Baixando e instalando Agente de Inventario Central (http://10.241.1.88)...');
-        await sleep(550);
-        appendLog('OK', 'Agente de inventario corporativo instalado e transmitindo telemetria.');
-        setStageStatus(4, 'done');
-        setProgress(100);
+        appendLog('INFO', 'Injetando personalizações da Barra de Tarefas no perfil do colaborador:');
+        await executeRealisticTask('Injetando TaskbarAl=0 (Alinhar barra à esquerda)...', 600, 'Barra alinhada à esquerda com sucesso.');
+        await executeRealisticTask('Injetando TaskbarDa=0 (Ocultar Widgets e Clima)...', 500, 'Widgets de notícias e clima desativados.');
+        await executeRealisticTask('Injetando ShowTaskViewButton=0 e TaskbarMn=0 (Ocultar Visão de Tarefas e Chat)...', 500, 'Chat e Visão de Tarefas ocultados.');
+        await executeRealisticTask('Injetando SearchboxTaskbarMode=2 (Caixa de Pesquisa completa com ícone)...', 600, 'Caixa de busca completa configurada.');
+
+        await executeRealisticTask('Baixando script do inventário central de http://10.241.1.88/inventario/instalar-agente.ps1...', 1900, 'Agente de Inventário Central instalado e transmitindo telemetria.', 100);
+
+        if (!shouldCancel) {
+          setStageStatus(4, 'done');
+        }
       }
 
-      appendLog('STEP', '================ [IMPLANTAÇÃO FINALIZADA COM 100% DE ÊXITO] ================');
-      appendLog('OK', `A máquina '${fullHostname}' está homologada, segura e pronta para o colaborador!`);
-      document.getElementById('terminal-status').innerText = "✓ Concluído com Sucesso";
-      showToast("🎉 Implantação e Auto-Reparo finalizados com 100% de sucesso!", "success");
+      if (!shouldCancel) {
+        appendLog('STEP', '================ [IMPLANTAÇÃO FINALIZADA COM 100% DE ÊXITO] ================');
+        appendLog('OK', `A máquina '${fullHostname}' está homologada, segura e pronta para entrega ao colaborador!`);
+        document.getElementById('terminal-status').innerText = "✓ Concluído com Sucesso";
+        showToast("🎉 Implantação e Auto-Reparo finalizados com 100% de sucesso!", "success");
+      } else {
+        appendLog('WARN', 'Execução interrompida antes da conclusão.');
+        document.getElementById('terminal-status').innerText = "Interrompido";
+      }
+
+      // Restaura botões
+      document.getElementById('btn-stop-execution').classList.add('hidden');
+      document.getElementById('btn-run-all-text').innerText = "Executar Implantação Completa";
+      document.getElementById('btn-run-all').disabled = false;
+      document.getElementById('btn-run-all').classList.remove('opacity-70', 'cursor-not-allowed');
       isExecuting = false;
     }
 
     async function runSingleStage(stageNum) {
       if (isExecuting) return;
       isExecuting = true;
+      shouldCancel = false;
       switchView('terminal');
       setStageStatus(stageNum, 'working');
       document.getElementById('terminal-status').innerText = `Executando Fase ${stageNum}...`;
 
       if (stageNum === 1) {
         appendLog('STEP', 'Executando isoladamente Fase 1 (Hardware & SO)...');
-        await sleep(400);
-        appendLog('OK', 'Certificado ELT-CA e bloatwares expurgados.');
+        await executeRealisticTask('Instalando Certificado ELT-CA...', 1200, 'Certificado ELT-CA instalado.');
+        await executeRealisticTask('Expurgando bloatwares do Windows 11...', 1500, 'Bloatwares removidos com sucesso.');
       } else if (stageNum === 2) {
         appendLog('STEP', 'Executando isoladamente Fase 2 (Conectividade & Dominio)...');
-        await sleep(400);
-        appendLog('OK', 'GlobalProtect e teste LDAP 389 validados.');
+        await executeRealisticTask('Instalando GlobalProtect VPN...', 1400, 'GlobalProtect instalado.');
+        await executeRealisticTask('Testando porta 389 LDAP...', 1600, 'Comunicação LDAP 389 validada com sucesso.');
       } else if (stageNum === 3) {
         appendLog('STEP', 'Executando isoladamente Fase 3 (Softwares & Seguranca)...');
-        await sleep(400);
-        appendLog('OK', 'Slack corrigido, OneDrive bloqueado e Qualys configurado.');
+        await executeRealisticTask('Expurgando arquivos conflitantes do Slack...', 1400, 'Cache do Slack limpo em todos os perfis.');
+        await executeRealisticTask('Desinstalando e bloqueando OneDrive...', 1200, 'OneDrive desinstalado e bloqueado.');
       } else if (stageNum === 4) {
         appendLog('STEP', 'Executando isoladamente Fase 4 (Perfil do Usuario)...');
-        await sleep(400);
-        appendLog('OK', 'Personalização de barra de tarefas injetada no SID do usuário.');
+        await executeRealisticTask('Detectando sessão gráfica do colaborador...', 900, 'Colaborador localizado no Explorer.');
+        await executeRealisticTask('Injetando personalizações da barra de tarefas no SID...', 1300, 'Barra alinhada à esquerda e widgets ocultados.');
       }
 
       setStageStatus(stageNum, 'done');
@@ -764,7 +859,6 @@
     }
 
     function setStageStatus(stageNum, status) {
-      const card = document.getElementById(`card-stage-1`);
       const badge = document.getElementById(`badge-stage-${stageNum}`);
       if (!badge) return;
 
@@ -778,10 +872,6 @@
         badge.innerText = "Pendente";
         badge.className = "text-[10px] font-semibold text-slate-400";
       }
-    }
-
-    function sleep(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
     }
 
     // ============================================================
